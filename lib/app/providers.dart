@@ -1,0 +1,13 @@
+import 'package:audingo/common/data_provider.dart';
+import 'package:audingo/core/di/di.dart';
+import 'package:audingo/modules/bottom_nav_bar/presentation/cubits/layout_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
+
+List<SingleChildWidget> get providers => [
+      ChangeNotifierProvider(create: (_) => DataProvider()),
+      BlocProvider(create: (_) => getIt<LayoutCubit>()),
+      // BlocProvider(create: (_) => getIt<AuthenticationBloc>()),
+      // BlocProvider(create: (_) => getIt<HomeCubit>()),
+    ];

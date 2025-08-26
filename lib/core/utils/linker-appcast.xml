@@ -1,0 +1,30 @@
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Linker Changelog</title>
+        <item>
+            <title>Version 0.6.0-dev</title>
+            <sparkle:tags>
+                <sparkle:criticalUpdate />
+            </sparkle:tags>
+            <description>We've made some improvements to make your experience even better. Update
+                the app now!
+            </description>
+            <pubDate>Tue, 10 June 2025 03:00:00 +0200</pubDate>
+            <enclosure url="https://apps.apple.com/us/app/app-name" sparkle:os="ios"
+                sparkle:version="0.6.0-dev" />
+        </item>
+        <item>
+            <title>Version 0.6.0-dev</title>
+            <sparkle:tags>
+                <sparkle:criticalUpdate />
+            </sparkle:tags>
+            <description>We've made some improvements to make your experience even better. Update
+                the app now!
+            </description>
+            <pubDate>Mon, 10 June 2025 03:00:00 +0200</pubDate>
+            <enclosure
+                url="https://appdistribution.firebase.google.com/testerapps/1:674115988340:android:41adafd362d675da291a21/releases/7ntiqd9ju79t8?utm_source=firebase-console"
+                sparkle:os="android" sparkle:version="0.6.0-dev" />
+        </item>
+    </channel>
+</rss>
