@@ -14,6 +14,9 @@ void main() {
 
 Future<void> _initializeApp() async {
   try {
+    // Initialize Fimber for logging
+    Fimber.plantTree(DebugTree());
+
     // Initialize dependencies first
     await configureDependencies();
 

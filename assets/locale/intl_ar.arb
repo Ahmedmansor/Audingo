@@ -505,5 +505,15 @@
   "reset": "إعادة ضبط",
   "anErrorOccurredWhileLoadingData": "حدث خطأ أثناء تحميل البيانات. يرجى المحاولة مرة أخرى.",
   "chooseCitiesToFilter": "اختر المدن للتصفية",
-  "chooseAreasToFilter": "اختر المناطق المراد تصفيتها"
+  "chooseAreasToFilter": "اختر المناطق المراد تصفيتها",
+  "hint": "تلميح",
+  "showAnswer": "إظهار الإجابة",
+  "answer": "الإجابة",
+  "questionOfLength": "السؤال {currentQuestion} من {length}",
+  "questionNotAvailable": "السؤال غير متاح",
+  "startQuiz": "ابدأ الاختبار",
+  "pleaseSelectThreeWordsAtLeast": "الرجاء اختيار 3 كلمات على الأقل",
+  "listen": "استماع",
+  "congratulations": "تهاني!",
+  "quizCompleted": "🎉 اكتمل الاختبار! 🎉"
 }

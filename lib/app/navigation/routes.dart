@@ -1,4 +1,6 @@
 import 'package:audingo/modules/bottom_nav_bar/presentation/screens/layout_screen_view.dart';
+import 'package:audingo/modules/quiz/presentation/screens/quiz_screen.dart';
+import 'package:audingo/modules/home/presentation/screens/words_translation_screen.dart';
 import 'package:audingo/modules/splash/presentation/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,4 +26,25 @@ class LayoutRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const LayoutScreenView();
+}
+
+@TypedGoRoute<WordsTranslationRoute>(
+    path: '/words_translation', name: 'words_translation_screen')
+class WordsTranslationRoute extends GoRouteData {
+  final WordsTranslationArgs $extra;
+  const WordsTranslationRoute({required this.$extra});
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      WordsTranslationScreen(
+        args: $extra,
+      );
+}
+
+@TypedGoRoute<QuizRoute>(path: '/quiz', name: 'quiz_screen')
+class QuizRoute extends GoRouteData {
+  const QuizRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => QuizScreen();
 }

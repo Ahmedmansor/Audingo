@@ -70,6 +70,13 @@ dependencies:
   syncfusion_flutter_pdfviewer: ^24.2.8
   shimmer: ^3.0.0
   lottie: ^3.0.0  
+  flutter_animate: ^4.5.0
+  vibration: ^1.9.0
+  remove_diacritic: ^0.9.0
+  audioplayers: ^6.1.0
+  flutter_awesome_bottom_sheet: ^0.0.2
+  flutter_stepindicator: ^0.1.7
+
 
 dev_dependencies:
   flutter_test:
@@ -115,7 +122,8 @@ flutter:
   assets:
     - assets/icons/svg/
     - assets/images/
-    # - assets/animation/
+    - assets/sounds/
+    - assets/animation/
 
   fonts:
     - family: DaggerSquare

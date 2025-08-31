@@ -29,7 +29,9 @@ ThemeData get appTheme => ThemeData.from(
     ).copyWith(
       appBarTheme: const AppBarTheme(
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        iconTheme: IconThemeData(color: Colors.black), // White back button/icon
+        iconTheme: IconThemeData(color: AppColors.textPrimary),
+        backgroundColor: AppColors.offWhiteLightGrey,
+        foregroundColor: AppColors.textPrimary,
       ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       textButtonTheme: TextButtonThemeData(
@@ -39,37 +41,68 @@ ThemeData get appTheme => ThemeData.from(
     );
 
 ThemeData lightTheme(BuildContext context) => ThemeData(
-    colorScheme: lightColorScheme,
-    textTheme: Theme.of(context).textTheme.apply(
-          displayColor: Colors.black,
-          bodyColor: Colors.black,
-          fontFamily: AppFonts.inter,
+      colorScheme: lightColorScheme,
+      textTheme: Theme.of(context).textTheme.apply(
+            displayColor: AppColors.textPrimary,
+            bodyColor: AppColors.textPrimary,
+            fontFamily: AppFonts.inter,
+          ),
+      useMaterial3: true,
+      scaffoldBackgroundColor: AppColors.offWhiteLightGrey,
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.onPrimary,
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
         ),
-    useMaterial3: true,
-    scaffoldBackgroundColor: const Color(0xFFFDF0F9),
-    elevatedButtonTheme:
-        ElevatedButtonThemeData(style: ElevatedButton.styleFrom()),
-    visualDensity: VisualDensity.adaptivePlatformDensity,
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-    ),
-    iconTheme: const IconThemeData(color: Colors.black),
-    inputDecorationTheme: textFieldDecoration(context),
-    progressIndicatorTheme: progressIndicator,
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: Colors.white,
-      selectedItemColor: AppColors.accent2,
-      unselectedItemColor: lightColorScheme.outline,
-    ));
+      ),
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
+      iconTheme: const IconThemeData(color: AppColors.textPrimary),
+      inputDecorationTheme: textFieldDecoration(context),
+      progressIndicatorTheme: progressIndicator,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: AppColors.white,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.mediumGray,
+        type: BottomNavigationBarType.fixed,
+        elevation: 8,
+      ),
+      cardTheme: CardTheme(
+        color: AppColors.white,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        shadowColor: AppColors.darkGrey.withOpacity(0.1),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.offWhiteLightGrey,
+        foregroundColor: AppColors.textPrimary,
+        elevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
+      ),
+      dividerTheme: DividerThemeData(
+        color: AppColors.dividerColor,
+        thickness: 1,
+        space: 1,
+      ),
+    );
 
 BoxDecoration containerBoxDecoration(BuildContext context) => BoxDecoration(
-      color: Theme.of(context).dialogTheme.backgroundColor,
+      color: AppColors.white,
       borderRadius: BorderRadius.circular(5),
       boxShadow: [
         BoxShadow(
-          color: Theme.of(context).hintColor.withValues(alpha: 0.15),
+          color: AppColors.darkGrey.withOpacity(0.15),
           offset: const Offset(0, 3),
           blurRadius: 10,
         ),
@@ -80,30 +113,44 @@ final borderRadius = BorderRadius.circular(Dimensions.dp8);
 
 InputDecorationTheme textFieldDecoration(BuildContext context) =>
     InputDecorationTheme(
-      hintStyle:
-          TextStyle(color: lightColorScheme.outlineVariant, fontSize: 13),
+      hintStyle: TextStyle(color: AppColors.mediumGray, fontSize: 13),
       helperStyle: Theme.of(context)
           .textTheme
           .headlineSmall!
-          .copyWith(color: lightColorScheme.outlineVariant),
+          .copyWith(color: AppColors.mediumGray),
       errorMaxLines: 8,
       helperMaxLines: 8,
       contentPadding: const EdgeInsets.all(10),
       counterStyle: const TextStyle(height: double.minPositive),
-      border: OutlineInputBorder(borderRadius: borderRadius),
+      border: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.borderColor),
+      ),
       focusedBorder: OutlineInputBorder(
         borderRadius: borderRadius,
-        borderSide: BorderSide(color: lightColorScheme.primary),
+        borderSide: BorderSide(color: AppColors.primary, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: borderRadius,
-        borderSide: BorderSide(color: lightColorScheme.outlineVariant),
+        borderSide: BorderSide(color: AppColors.lightGray),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: borderRadius,
-        borderSide: BorderSide(color: lightColorScheme.surfaceContainerHighest),
+        borderSide: BorderSide(color: AppColors.borderColor),
       ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.error),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.error, width: 2),
+      ),
+      filled: true,
+      fillColor: AppColors.white,
     );
 
-const ProgressIndicatorThemeData progressIndicator =
-    ProgressIndicatorThemeData(circularTrackColor: Color(0xFFEC5F55));
+const ProgressIndicatorThemeData progressIndicator = ProgressIndicatorThemeData(
+  circularTrackColor: AppColors.lightGray,
+  color: AppColors.primary,
+);

@@ -15,7 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 8000), () {
+    Future.delayed(const Duration(milliseconds: 500), () {
       if (!mounted) return;
       const LayoutRoute().go(context);
     });
