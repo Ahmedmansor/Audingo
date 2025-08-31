@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:audingo/modules/bottom_nav_bar/presentation/cubits/layout_cubit.dart';
 import 'package:audingo/modules/bottom_nav_bar/presentation/cubits/layout_state.dart';
 import 'package:audingo/modules/bottom_nav_bar/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:audingo/modules/home/presentation/screens/discover_screen.dart';
 
 class LayoutScreenView extends StatefulWidget {
   const LayoutScreenView({super.key});
@@ -14,7 +15,7 @@ class LayoutScreenView extends StatefulWidget {
 class _LayoutScreenViewState extends State<LayoutScreenView>
     with AutomaticKeepAliveClientMixin {
   final List<Widget> _screens = const [
-    _HomeStub(),
+    DiscoverScreen(),
     _ProfileStub(),
   ];
 
@@ -55,17 +56,6 @@ class _LayoutScreenViewState extends State<LayoutScreenView>
     if (!layoutCubit.isClosed) {
       layoutCubit.changeScreen(index);
     }
-  }
-}
-
-class _HomeStub extends StatelessWidget {
-  const _HomeStub();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Home')),
-    );
   }
 }
 

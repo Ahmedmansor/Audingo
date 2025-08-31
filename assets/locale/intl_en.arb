@@ -512,5 +512,15 @@
     "reset": "Reset",
     "anErrorOccurredWhileLoadingData": "An error occurred while loading data. Please try again.",
     "chooseCitiesToFilter": "Choose Cities To Filter",
-    "chooseAreasToFilter": "Choose Areas To Filter"
+    "chooseAreasToFilter": "Choose Areas To Filter",
+    "hint": "Hint",
+    "showAnswer": "Show Answer",
+    "answer": "Answer",
+    "questionOfLength": "Question {currentQuestion} of {length}",
+    "questionNotAvailable": "Question not available",
+    "startQuiz": "Start Quiz",
+    "pleaseSelectThreeWordsAtLeast": "Please Select 3 Words at Least",
+    "listen": "Listen",
+    "congratulations": "Congratulations!",
+    "quizCompleted": "🎉 Quiz Completed! 🎉"
 }

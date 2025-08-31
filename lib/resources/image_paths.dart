@@ -49,6 +49,7 @@ abstract class ImagePaths {
   static const icPending = _iconsSvg + 'ic_pending.svg';
   static const icRejected = _iconsSvg + 'ic_rejected.svg';
   static const icClose = _iconsSvg + 'ic_close.svg';
+  static const icLight = _iconsSvg + 'ic_light.svg';
 
   static const icUpload = _iconsSvg + 'ic_upload.svg';
   static const icVerified = _iconsSvg + 'ic_verified.svg';
