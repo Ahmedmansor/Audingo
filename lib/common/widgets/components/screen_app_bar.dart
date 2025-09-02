@@ -29,7 +29,8 @@ class ScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       centerTitle: isCenterTitle,
-      backgroundColor: backgroundColor ?? AppColors.white,
+      backgroundColor:
+          backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
       elevation: hasElevation ? 1 : 0,
       surfaceTintColor: Colors.transparent,
       shadowColor: shadowColor ?? AppColors.paleSlateGray.withAlpha(80),
@@ -45,7 +46,7 @@ class ScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
               : Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    CircularBackButton(),
+                    CircularBackButton(color: AppColors.white,),
                   ],
                 )),
       actions: actions,

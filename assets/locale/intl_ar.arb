@@ -515,5 +515,6 @@
   "pleaseSelectThreeWordsAtLeast": "الرجاء اختيار 3 كلمات على الأقل",
   "listen": "استماع",
   "congratulations": "تهاني!",
-  "quizCompleted": "🎉 اكتمل الاختبار! 🎉"
+  "quizCompleted": "🎉 اكتمل الاختبار! 🎉",
+  "darkMode": "الوضع المظلم"
 }

@@ -97,6 +97,63 @@ ThemeData lightTheme(BuildContext context) => ThemeData(
       ),
     );
 
+ThemeData darkTheme(BuildContext context) => ThemeData(
+      colorScheme: darkColorScheme,
+      textTheme: Theme.of(context).textTheme.apply(
+            displayColor: AppColors.white,
+            bodyColor: AppColors.white,
+            fontFamily: AppFonts.inter,
+          ),
+      useMaterial3: true,
+      scaffoldBackgroundColor: AppColors.darkGreyDarker,
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.onPrimary,
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+      ),
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
+      iconTheme: const IconThemeData(color: AppColors.white),
+      inputDecorationTheme: textFieldDecorationDark(context),
+      progressIndicatorTheme: progressIndicator,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: AppColors.darkGreyDark,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.mediumGray,
+        type: BottomNavigationBarType.fixed,
+        elevation: 8,
+      ),
+      cardTheme: CardTheme(
+        color: AppColors.darkGreyLight,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        shadowColor: AppColors.black.withOpacity(0.3),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.darkGreyDarker,
+        foregroundColor: AppColors.white,
+        elevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+      ),
+      dividerTheme: DividerThemeData(
+        color: AppColors.darkGreyLight,
+        thickness: 1,
+        space: 1,
+      ),
+    );
+
 BoxDecoration containerBoxDecoration(BuildContext context) => BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(5),
@@ -148,6 +205,45 @@ InputDecorationTheme textFieldDecoration(BuildContext context) =>
       ),
       filled: true,
       fillColor: AppColors.white,
+    );
+
+InputDecorationTheme textFieldDecorationDark(BuildContext context) =>
+    InputDecorationTheme(
+      hintStyle: TextStyle(color: AppColors.mediumGray, fontSize: 13),
+      helperStyle: Theme.of(context)
+          .textTheme
+          .headlineSmall!
+          .copyWith(color: AppColors.mediumGray),
+      errorMaxLines: 8,
+      helperMaxLines: 8,
+      contentPadding: const EdgeInsets.all(10),
+      counterStyle: const TextStyle(height: double.minPositive),
+      border: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.darkGreyLight),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.primary, width: 2),
+      ),
+      disabledBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.darkGrey),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.darkGreyLight),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.error),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: borderRadius,
+        borderSide: BorderSide(color: AppColors.error, width: 2),
+      ),
+      filled: true,
+      fillColor: AppColors.darkGreyLight,
     );
 
 const ProgressIndicatorThemeData progressIndicator = ProgressIndicatorThemeData(

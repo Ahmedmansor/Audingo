@@ -522,5 +522,6 @@
     "pleaseSelectThreeWordsAtLeast": "Please Select 3 Words at Least",
     "listen": "Listen",
     "congratulations": "Congratulations!",
-    "quizCompleted": "🎉 Quiz Completed! 🎉"
+    "quizCompleted": "🎉 Quiz Completed! 🎉",
+    "darkMode": "Dark Mode"
 }

@@ -1,6 +1,7 @@
 import 'package:audingo/modules/bottom_nav_bar/presentation/screens/layout_screen_view.dart';
 import 'package:audingo/modules/quiz/presentation/screens/quiz_screen.dart';
 import 'package:audingo/modules/home/presentation/screens/words_translation_screen.dart';
+import 'package:audingo/modules/settings/presentation/screens/settings_screen.dart';
 import 'package:audingo/modules/splash/presentation/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -47,4 +48,12 @@ class QuizRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => QuizScreen();
+}
+
+@TypedGoRoute<SettingsRoute>(path: '/settings', name: 'settings_screen')
+class SettingsRoute extends GoRouteData {
+  const SettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => SettingScreen();
 }

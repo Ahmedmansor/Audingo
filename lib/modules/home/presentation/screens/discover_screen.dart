@@ -15,11 +15,9 @@ class DiscoverScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var singleEducationNavigateToCubit = QuizCubit.get(context);
     return Scaffold(
-      backgroundColor: AppColors.white,
       appBar: AppBar(
         title: SvgAsset(ImagePaths.icAudingoLogo, iconSize: 30),
         centerTitle: false,
-        backgroundColor: AppColors.white,
         shadowColor: AppColors.paleSlateGray.withAlpha(80),
         surfaceTintColor: Colors.transparent,
         elevation: 1,

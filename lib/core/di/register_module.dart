@@ -3,6 +3,7 @@ import 'package:audingo/core/config/app_config.dart';
 import 'package:audingo/core/network/config/network_config.dart';
 import 'package:audingo/core/network/config/network_config_interface.dart';
 import 'package:audingo/core/supabase/supabase_service.dart';
+import 'package:audingo/core/tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -26,4 +27,10 @@ abstract class RegisterModule {
 
   @singleton
   Supabase get supabase => Supabase.instance;
+
+  @preResolve
+  Future<TtsService> get ttsService async {
+    await TtsService.initialize();
+    return TtsService.instance;
+  }
 }
