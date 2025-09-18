@@ -3,7 +3,7 @@ import 'package:audingo/modules/home/domain/entity/education_item_model.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/home/presentation/widgets/education_list_view_item.dart';
 import 'package:audingo/modules/home/presentation/widgets/title_and_see_all_bar_widget.dart';
-import 'package:audingo/modules/home/presentation/screens/words_translation_screen.dart';
+import 'package:audingo/modules/words_translation/presentation/screens/words_translation_screen.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 

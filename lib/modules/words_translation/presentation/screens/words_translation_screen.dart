@@ -1,10 +1,10 @@
-import 'package:audingo/app/theme/app_colors.dart';
+import 'package:audingo/app/navigation/routes.dart';
 import 'package:audingo/common/widgets/components/screen_app_bar.dart';
 import 'package:audingo/common/widgets/svg_asset.dart';
 import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
-import 'package:audingo/modules/home/presentation/widgets/words_translation_bottom_nav_bar.dart';
-import 'package:audingo/modules/home/presentation/widgets/word_translation_list_item.dart';
+import 'package:audingo/modules/words_translation/presentation/widgets/word_translation_list_item.dart';
+import 'package:audingo/modules/words_translation/presentation/widgets/words_translation_bottom_nav_bar.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:audingo/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -107,7 +107,6 @@ class _WordsTranslationScreenState extends State<WordsTranslationScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.white,
         bottomNavigationBar: WordsTranslationBottomNavBar(
           title: widget.args.title,
           cubit: cubit,
@@ -131,14 +130,10 @@ class _WordsTranslationScreenState extends State<WordsTranslationScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: IconButton(
-                onPressed: () {
-                  // NavigationUtils.goTo(
-                  //   context,
-                  //   const SettingScreen(),
-                  // );
-                },
+                onPressed: () => SettingsRoute().push(context),
                 icon: SvgAsset(
                   ImagePaths.icSettings,
+                  color: Theme.of(context).iconTheme.color,
                 ),
               ),
             )
