@@ -516,5 +516,7 @@
   "listen": "استماع",
   "congratulations": "تهاني!",
   "quizCompleted": "🎉 اكتمل الاختبار! 🎉",
-  "darkMode": "الوضع المظلم"
+  "darkMode": "الوضع المظلم",
+  "selectVoice": "اختر صوت",
+  "voices": "الأصوات"
 }

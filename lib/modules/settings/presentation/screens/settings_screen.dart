@@ -49,7 +49,7 @@ class SettingScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       SettingsItem(
-                        text: 'Voices',
+                        text:  Localization.keys.voices,
                         icon: Icons.mic,
                         widget: state.isVoiceChanging
                             ? LoadingIndicatorWidget(
@@ -138,6 +138,7 @@ class SettingScreen extends StatelessWidget {
       int? selectedVoiceIndex) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         decoration: BoxDecoration(
@@ -159,7 +160,7 @@ class SettingScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  'Select Voice',
+                  Localization.keys.selectVoice,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

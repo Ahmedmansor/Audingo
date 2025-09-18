@@ -3,6 +3,7 @@ import 'package:audingo/core/tts/flutter_tts.dart';
 import 'package:audingo/modules/settings/data/local_data_source/settings_local_data_source.dart';
 import 'package:audingo/modules/settings/domain/entity/real_voices.dart';
 import 'package:audingo/modules/settings/domain/entity/voice_mapping.dart';
+import 'package:fimber/fimber.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: SettingsLocalDataSource)
@@ -249,9 +250,29 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
 
   @override
   Future<Map<dynamic, dynamic>?> getCurrentVoice() async {
-    final selectedVoiceIndex = _appPrefs.getIntVal('selectedVoiceIndex');
+    // 1) Preferred: restore by persisted name/locale (stable across restarts)
+    final savedVoice = _appPrefs.getJsonAsMap('selectedVoice');
     final availableVoices = await getAvailableVoices();
 
+    if (savedVoice != null) {
+      final String? savedName = savedVoice['name'] as String?;
+      final String? savedLocale = savedVoice['locale'] as String?;
+
+      if (savedName != null && savedLocale != null) {
+        final match = availableVoices.cast<Map<dynamic, dynamic>>().firstWhere(
+              (v) =>
+                  (v['name']?.toString() == savedName) &&
+                  (v['locale']?.toString() == savedLocale),
+              orElse: () => {},
+            );
+        if (match.isNotEmpty) {
+          return match;
+        }
+      }
+    }
+
+    // 2) Fallback: use stored index if present and valid
+    final selectedVoiceIndex = _appPrefs.getIntVal('selectedVoiceIndex');
     if (selectedVoiceIndex < availableVoices.length) {
       return availableVoices[selectedVoiceIndex];
     }
@@ -270,6 +291,17 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
 
   @override
   Future<void> saveCurrentVoice(Map<dynamic, dynamic> voice, int index) async {
+    // Persist stable identifiers
+    final String? name = voice['name']?.toString();
+    final String? locale = voice['locale']?.toString();
+    if (name != null && locale != null) {
+      _appPrefs.setMapAsJson('selectedVoice', {
+        'name': name,
+        'locale': locale,
+      });
+    }
+
+    // Backward compatibility
     _appPrefs.setIntVal('selectedVoiceIndex', index);
     _appPrefs.setIntVal('isSelectedVoiceItem', index);
   }
@@ -282,12 +314,12 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
   // Debug method to see the actual voice mappings
   Future<void> debugVoiceMappings() async {
     final mappings = await getVoiceMappings();
-    print('=== VOICE MAPPING DEBUG ===');
+    Fimber.d('=== VOICE MAPPING DEBUG ===');
     for (final mapping in mappings) {
       final ttsGender = _detectTtsVoiceGender(mapping.ttsVoice);
-      print(
+      Fimber.d(
           '${mapping.realVoice.name} (${mapping.realVoice.sex}) -> ${mapping.ttsName} (${ttsGender})');
     }
-    print('========================');
+    Fimber.d('========================');
   }
 }

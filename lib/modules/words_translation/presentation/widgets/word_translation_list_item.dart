@@ -1,15 +1,16 @@
 import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/core/extension/text_theme.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
-import 'package:audingo/modules/home/presentation/widgets/word_translation_check_box.dart';
-import 'package:audingo/modules/home/presentation/widgets/audingo_animate_icon.dart';
+import 'package:audingo/modules/settings/presentation/cubit/settings_cubit.dart';
+import 'package:audingo/modules/words_translation/presentation/widgets/audingo_animate_icon.dart';
+import 'package:audingo/modules/words_translation/presentation/widgets/word_translation_check_box.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_awesome_bottom_sheet/flutter_awesome_bottom_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
-class WordTranslationListItem extends StatelessWidget {
+class WordTranslationListItem extends StatefulWidget {
   const WordTranslationListItem({
     super.key,
     required this.words,
@@ -19,10 +20,34 @@ class WordTranslationListItem extends StatelessWidget {
   final List<Map> words;
   final int index;
 
+  static const List<double> _speechRates = [0.4, 0.5, 0.6, 0.7];
+
+  @override
+  State<WordTranslationListItem> createState() =>
+      _WordTranslationListItemState();
+}
+
+class _WordTranslationListItemState extends State<WordTranslationListItem> {
+  int _tapCount = 0;
+  bool _isLongPress = false;
+
+  void _handleTap() {
+    setState(() {
+      _tapCount = (_tapCount + 1) % WordTranslationListItem._speechRates.length;
+      _isLongPress = false;
+    });
+  }
+
+  void _handleLongPress() {
+    setState(() {
+      _isLongPress = true;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     var singleEducationNavigateToCubit = QuizCubit.get(context);
-
+    var settingsCubit = SettingsCubit.get(context);
     final AwesomeBottomSheet awesomeBottomSheet = AwesomeBottomSheet();
 
     return SizedBox(
@@ -37,9 +62,10 @@ class WordTranslationListItem extends StatelessWidget {
               onTap: () {
                 awesomeBottomSheet.show(
                   context: context,
-                  title: Text(words[index]['english'] ?? 'Default Title'),
-                  description:
-                      Text(words[index]['Example'] ?? 'No example provided.'),
+                  title: Text(
+                      widget.words[widget.index]['english'] ?? 'Default Title'),
+                  description: Text(widget.words[widget.index]['Example'] ??
+                      'No example provided.'),
                   color: CustomSheetColor(
                     mainColor: Colors.black,
                     accentColor: AppColors.primary,
@@ -60,7 +86,7 @@ class WordTranslationListItem extends StatelessWidget {
                 );
               },
               child: AutoSizeText(
-                words[index]['english'],
+                widget.words[widget.index]['english'],
                 style: context.textTheme.titleMedium!.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
@@ -78,7 +104,7 @@ class WordTranslationListItem extends StatelessWidget {
           Expanded(
             flex: 3,
             child: AutoSizeText(
-              words[index]['Arabic'],
+              widget.words[widget.index]['Arabic'],
               style: context.textTheme.titleMedium!.copyWith(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -89,40 +115,39 @@ class WordTranslationListItem extends StatelessWidget {
             ),
           ),
 
-          // Spacing between text and controls
-
           // Checkbox and icon - fixed width, positioned on the right
           Row(
-            // mainAxisSize: MainAxisSize.min,
             children: [
               BlocBuilder<QuizCubit, QuizState>(
                 builder: (context, state) {
                   // Simple boolean check instead of complex state.when()
-                  bool isSelected =
-                      state.selectedQuestions.contains(words[index]['Arabic']);
+                  bool isSelected = state.selectedQuestions
+                      .contains(widget.words[widget.index]['Arabic']);
 
                   return WordTranslationCheckBox(
                     value: isSelected,
                     onChanged: (newValue) {
                       singleEducationNavigateToCubit.updateValue(
-                          newValue!, words[index]['Arabic']);
+                          newValue!, widget.words[widget.index]['Arabic']);
                     },
                   );
                 },
               ),
-              GestureDetector(
-                onLongPress: () {
-                  // BlocProvider.of<SettingsCubit>(context).setSpeed(0.1);
-                  // BlocProvider.of<SettingsCubit>(context)
-                  //     .speak(words[index]['english']);
+              AudingoLogoAnimation(
+                word: widget.words[widget.index]['english'],
+                speechRate: WordTranslationListItem._speechRates[_tapCount],
+                isLongPress: _isLongPress,
+                onTap: () {
+                  _handleTap();
+                  settingsCubit.setSpeed(
+                      WordTranslationListItem._speechRates[_tapCount]);
+                  settingsCubit.speak(widget.words[widget.index]['english']);
                 },
-                child: IconButton(
-                    onPressed: () {
-                      // BlocProvider.of<SettingsCubit>(context).setSpeed(0.5);
-                      // BlocProvider.of<SettingsCubit>(context)
-                      //     .speak(words[index]['english']);
-                    },
-                    icon: AudingoLogoAnimation()),
+                onLongPress: () {
+                  _handleLongPress();
+                  settingsCubit.setSpeed(0.1);
+                  settingsCubit.speak(widget.words[widget.index]['english']);
+                },
               ),
             ],
           ),
