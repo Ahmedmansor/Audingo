@@ -77,6 +77,8 @@ dependencies:
   flutter_awesome_bottom_sheet: ^0.0.2
   flutter_stepindicator: ^0.1.7
   flutter_tts: ^4.0.2
+  translator: ^1.0.0
+  scrollable_positioned_list: ^0.3.8
 
 
 dev_dependencies:
@@ -125,6 +127,8 @@ flutter:
     - assets/images/
     - assets/sounds/
     - assets/animation/
+    - assets/srts/
+    - assets/songs/
 
   fonts:
     - family: DaggerSquare

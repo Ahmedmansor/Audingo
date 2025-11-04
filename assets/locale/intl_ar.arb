@@ -518,5 +518,9 @@
   "quizCompleted": "🎉 اكتمل الاختبار! 🎉",
   "darkMode": "الوضع المظلم",
   "selectVoice": "اختر صوت",
-  "voices": "الأصوات"
+  "voices": "الأصوات",
+  "increase": "زيادة",
+  "decrease": "انخفاض",
+  "defaultText": "النص الافتراضي",
+  "fontSize": "حجم الخط{fontSize}"
 }

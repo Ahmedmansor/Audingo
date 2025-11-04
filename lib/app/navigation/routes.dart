@@ -1,4 +1,5 @@
 import 'package:audingo/modules/bottom_nav_bar/presentation/screens/layout_screen_view.dart';
+import 'package:audingo/modules/listen/presentation/screens/listen_screen.dart';
 import 'package:audingo/modules/quiz/presentation/screens/quiz_screen.dart';
 import 'package:audingo/modules/settings/presentation/screens/settings_screen.dart';
 import 'package:audingo/modules/splash/presentation/screens/splash_screen.dart';
@@ -56,4 +57,15 @@ class SettingsRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => SettingScreen();
+}
+
+@TypedGoRoute<ListenRoute>(path: '/listen', name: 'listen_screen')
+class ListenRoute extends GoRouteData {
+  final ListenArgs $extra;
+  const ListenRoute({required this.$extra});
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => ListenScreen(
+        args: $extra,
+      );
 }

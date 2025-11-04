@@ -2,8 +2,10 @@ import 'package:audingo/app/navigation/routes.dart';
 import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/common/widgets/buttons/custom_general_button.dart';
 import 'package:audingo/localization/localization.dart';
+import 'package:audingo/modules/listen/presentation/screens/listen_screen.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/quiz/presentation/widgets/custom_quiz_button.dart';
+import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -67,7 +69,6 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                     color: AppColors.primary,
                     borderRadius: videoId == null || subtitleFile != null
                         ? const BorderRadius.only(
-                            // topLeft: Radius.circular(8),
                             bottomLeft: Radius.circular(24),
                           )
                         : BorderRadius.circular(8),
@@ -98,28 +99,24 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                     },
                   ),
                 ),
+                Gaps.dp2,
                 if (subtitleFile != null)
                   Expanded(
-                    child: CustomGeneralButton(
+                    child: CustomQuizButton(
                       textColor: Colors.black,
                       color: AppColors.primary,
-                      // radius: 8,
-                      // borderRadius: BorderRadius.only(
-                      //   topRight: videoId != null
-                      //       ? const Radius.circular(0)
-                      //       : const BorderRadius.circular(24),
-                      //   // bottomRight: Radius.circular(8),
-                      // ),
-                      title: Localization.keys.listen,
-                      onPressed: () {
-                        // TODO: Implement navigation
-                        // NavigationUtils.goTo(
-                        //     context,
-                        //     SongWithLyricsScreen(
-                        //       songUrl: songName,
-                        //       subtitleFile: subtitleFile,
-                        //       title: title,
-                        //     ));
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(24),
+                      ),
+                      text: Localization.keys.listen,
+                      onTap: () {
+                        ListenRoute(
+                          $extra: ListenArgs(
+                            title: title,
+                            songUrl: songName!,
+                            subtitleFile: subtitleFile!,
+                          ),
+                        ).push(context);
                       },
                     ),
                   ),

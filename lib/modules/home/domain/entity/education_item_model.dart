@@ -24,7 +24,7 @@ class EducationItemModel {
 List<EducationItemModel> englishSongs = [
   EducationItemModel(
     // subtitleFile: 'assets/lyrics/1-Intro MAIN.srt',
-    subtitleFile: 'assets/lyrics/Heartstrings and Goodbyes.srt',
+    subtitleFile: 'assets/srts/Heartstrings and Goodbyes.json',
 
     // songName: 'songs/Heartstrings and Goodbyes.mp3',
 

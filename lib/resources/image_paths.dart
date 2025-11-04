@@ -50,6 +50,11 @@ abstract class ImagePaths {
   static const icRejected = _iconsSvg + 'ic_rejected.svg';
   static const icClose = _iconsSvg + 'ic_close.svg';
   static const icLight = _iconsSvg + 'ic_light.svg';
+  static const icNextForward = _iconsSvg + 'ic_next_forward.svg';
+  static const icPreviousBackward = _iconsSvg + 'ic_previous_backward.svg';
+  static const icTranslate = _iconsSvg + 'ic_translate.svg';
+  static const icTranslateOne = _iconsSvg + 'ic_translate_one.svg';
+  static const icSpeedMeter = _iconsSvg + 'ic_speedometer.svg';
 
   static const icUpload = _iconsSvg + 'ic_upload.svg';
   static const icVerified = _iconsSvg + 'ic_verified.svg';
@@ -98,6 +103,11 @@ abstract class ImagePaths {
   static const icArrowDown = _iconsSvg + 'ic_arrow_down.svg';
   static const icDone = _iconsSvg + 'ic_done.svg';
   static const noItems = _iconsSvg + 'no_items.svg';
+  static const icPlay = _iconsSvg + 'ic_play.svg';
+  static const icGrammar = _iconsSvg + 'ic_grammar.svg';
+  static const icFontSize = _iconsSvg + 'ic_font_size.svg';
+  static const icFontDecrease = _iconsSvg + 'ic_font_decrease.svg';
+  static const icFontIncrease = _iconsSvg + 'ic_font_increase.svg';
 
   // images
   static const getStarted = _imageAssets + 'get_started.png';

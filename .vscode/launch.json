@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "audingo",
+      "request": "launch",
+      "type": "dart"
+    },
+    {
+      "name": "audingo (profile mode)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "audingo (release mode)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release"
+    },
+    // The Dev flavor is added here control+F5 to launch 👇
+    {
+      "name": "audingo (Dev Flavor)",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--flavor", "Dev"]
+    }
+  ]
+}
