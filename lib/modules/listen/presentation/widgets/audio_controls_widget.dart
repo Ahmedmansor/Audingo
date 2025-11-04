@@ -2,6 +2,7 @@ import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/common/widgets/svg_asset.dart';
 import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/listen/presentation/cubits/listen_cubit.dart';
+import 'package:audingo/resources/gaps.dart';
 import 'package:audingo/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 
@@ -51,7 +52,7 @@ class AudioControlsWidget extends StatelessWidget {
                 color: Theme.of(context).textTheme.bodyLarge?.color,
               ),
             ),
-            const SizedBox(height: 20),
+            Gaps.dp20,
             // Three buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -69,7 +70,7 @@ class AudioControlsWidget extends StatelessWidget {
                 _FontSizeButton(
                   icon: null,
                   label: Localization.keys.defaultText,
-                  fontSize: 16.0,
+                  fontSize: 14.0,
                   onTap: () {
                     cubit.resetFontSize();
                     Navigator.pop(context);

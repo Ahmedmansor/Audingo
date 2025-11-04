@@ -529,5 +529,6 @@
   "increase": "Increase",
   "decrease": "Decrease",
   "defaultText": "DefaultText",
-  "fontSize": "Font Size{fontSize}"
+  "fontSize": "Font Size {fontSize}",
+  "examples": "Examples:"
 }

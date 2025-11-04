@@ -6,6 +6,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'dart:convert';
 import '../../domain/models/subtitle.dart';
+import '../../domain/models/vocabulary.dart';
 import '../../data/cache/cache.dart';
 
 part 'listen_cubit.freezed.dart';
@@ -63,7 +64,7 @@ class ListenCubit extends Cubit<ListenState> {
   }
 
   void resetFontSize() {
-    emit(state.copyWith(fontSize: 16.0));
+    emit(state.copyWith(fontSize: 14.0));
   }
 
   Future<void> _loadSubtitles() async {
@@ -89,6 +90,15 @@ class ListenCubit extends Cubit<ListenState> {
       final arabicTranslation = item['arabicTranslation'] as String?;
       final grammarNote = item['grammarNote'] as String?;
 
+      // Parse vocabulary if it exists
+      List<Vocabulary>? vocabulary;
+      if (item['vocabulary'] != null) {
+        final vocabList = item['vocabulary'] as List<dynamic>;
+        vocabulary = vocabList
+            .map((v) => Vocabulary.fromJson(v as Map<String, dynamic>))
+            .toList();
+      }
+
       final start = _parseDurationFromJson(startTime);
       final end = _parseDurationFromJson(endTime);
 
@@ -98,6 +108,7 @@ class ListenCubit extends Cubit<ListenState> {
         text: englishLine,
         arabicTranslation: arabicTranslation,
         grammarNote: grammarNote,
+        vocabulary: vocabulary,
       ));
     }
 

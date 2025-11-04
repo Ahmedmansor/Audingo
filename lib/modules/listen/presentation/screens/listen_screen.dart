@@ -5,10 +5,10 @@ import 'package:audingo/modules/listen/presentation/widgets/grammar_button.dart'
 import 'package:audingo/modules/listen/presentation/widgets/lyrics_item_row.dart';
 import 'package:audingo/modules/listen/presentation/widgets/seek_bar_widget.dart';
 import 'package:audingo/modules/listen/presentation/widgets/translation_button.dart';
+import 'package:audingo/modules/listen/presentation/widgets/vocabulary_bubble_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-
 
 class ListenArgs {
   final String? title;
@@ -62,9 +62,10 @@ class ListenScreen extends StatelessWidget {
                     onNotification: (notification) {
                       if (notification is ScrollUpdateNotification ||
                           notification is ScrollStartNotification) {
-                        // Hide translation and grammar bubbles on scroll
+                        // Hide translation, grammar, and vocabulary bubbles on scroll
                         TranslationButton.hideAllTranslations();
                         GrammarButton.hideAllGrammarNotes();
+                        VocabularyBubbleWidget.hideAllVocabularyBubbles();
                       }
                       return false;
                     },

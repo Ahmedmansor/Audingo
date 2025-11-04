@@ -4,10 +4,14 @@ import 'package:flutter/material.dart';
 class GrammarBubblePainter extends CustomPainter {
   final double arrowSize;
   final double borderRadius;
+  final double arrowX; // Distance from right edge to arrow center
+  final bool arrowPointsDown;
 
   GrammarBubblePainter({
     this.arrowSize = 12,
     this.borderRadius = 8,
+    required this.arrowX, // Distance from right edge to arrow center
+    this.arrowPointsDown = false,
   });
 
   @override
@@ -25,14 +29,23 @@ class GrammarBubblePainter extends CustomPainter {
 
     path.addRRect(rect);
 
-    // Draw arrow pointing down from bottom-right (40px from right edge)
-    final arrowX = size.width - 40;
-    final arrowY = bubbleHeight;
+    // Calculate arrow position from right edge
+    // arrowX is the distance from right edge to arrow center
+    final arrowCenterX = size.width - arrowX;
+    final arrowY = arrowPointsDown ? 0 : bubbleHeight; // Top or bottom
 
-    // Create triangular arrow pointing down
-    path.moveTo(arrowX, arrowY);
-    path.lineTo(arrowX + arrowSize, arrowY);
-    path.lineTo(arrowX + arrowSize / 2, arrowY + arrowSize);
+    // Create triangular arrow
+    if (arrowPointsDown) {
+      // Arrow pointing down (at top of bubble)
+      path.moveTo((arrowCenterX - arrowSize / 2).toDouble(), arrowY.toDouble());
+      path.lineTo((arrowCenterX + arrowSize / 2).toDouble(), arrowY.toDouble());
+      path.lineTo(arrowCenterX.toDouble(), (arrowY + arrowSize).toDouble());
+    } else {
+      // Arrow pointing down (at bottom of bubble)
+      path.moveTo((arrowCenterX - arrowSize / 2).toDouble(), arrowY.toDouble());
+      path.lineTo((arrowCenterX + arrowSize / 2).toDouble(), arrowY.toDouble());
+      path.lineTo(arrowCenterX.toDouble(), (arrowY + arrowSize).toDouble());
+    }
     path.close();
 
     // Fill paint for background (using mutedPurpleLavender for different style)

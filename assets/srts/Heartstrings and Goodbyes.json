@@ -4,223 +4,715 @@
     "endTime": "00:00:16,000",
     "englishLine": "you did it on purpose I can see it in your eye.",
     "arabicTranslation": "لقد فعلت ذلك عن قصد، أستطيع أن أرى ذلك في عينيك.",
-    "grammarNote": "استخدام زمن الماضي البسيط (Past Simple) 'did' لحدث اكتمل. 'on purpose' هو مصطلح (idiom) يعني 'عمدًا'. 'can see' (Modal + verb) للتعبير عن القدرة الحالية."
+    "grammarNote": "استخدام زمن الماضي البسيط (Past Simple) 'did' لحدث اكتمل. 'on purpose' هو مصطلح (idiom) يعني 'عمدًا'. 'can see' (Modal + verb) للتعبير عن القدرة الحالية.",
+    "culturalNote": "عبارة 'on purpose' (عن قصد) لها ثقل عاطفي كبير، وغالبًا ما تحمل نبرة اتهام بأن الفعل لم يكن خطأ بل كان نية مبيتة للإيذاء.",
+    "vocabulary": [
+      {
+        "word": "purpose",
+        "arabic": "قصد / غرض",
+        "pronunciation": "/ˈpɜːrpəs/",
+        "examples": [
+          "What is the purpose of your visit?",
+          "He claims he broke it by accident, but I know he did it on purpose."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:16,000",
     "endTime": "00:00:22,133",
     "englishLine": "bona fide no disguise no more goodbyes",
     "arabicTranslation": "صدق، لا تمويه، لا مزيد من الوداع.",
-    "grammarNote": "'bona fide' هي عبارة لاتينية تُستخدم كصفة بمعنى 'حقيقي' أو 'أصلي'. الجملة عبارة عن شظايا (fragments) مكونة من أسماء (noun phrases) بدون فعل مكتمل."
+    "grammarNote": "'bona fide' هي عبارة لاتينية تُستخدم كصفة بمعنى 'حقيقي' أو 'أصلي'. الجملة عبارة عن شظايا (fragments) مكونة من أسماء (noun phrases) بدون فعل مكتمل.",
+    "vocabulary": [
+      {
+        "word": "bona fide",
+        "arabic": "حقيقي / أصلي",
+        "pronunciation": "/ˈboʊnə faɪd/",
+        "examples": [
+          "This is a bona fide antique from the 18th century.",
+          "Make sure you are dealing with a bona fide charity."
+        ]
+      },
+      {
+        "word": "disguise",
+        "arabic": "تمويه / تنكر",
+        "pronunciation": "/dɪsˈɡaɪz/",
+        "examples": [
+          "He wore a wig and glasses as a disguise.",
+          "She couldn't disguise her disappointment."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:22,133",
     "endTime": "00:00:27,133",
     "englishLine": "slurring your words like you didn't care",
     "arabicTranslation": "تتلعثم في كلماتك كأنك لم تهتم.",
-    "grammarNote": "'slurring' (Present Participle) يعمل كصفة تصف الفاعل (المفهوم ضمنًا 'you are'). 'like you didn't care' هي جملة تابعة (subordinate clause) تستخدم 'Past Simple (didn't care)' للمقارنة."
+    "grammarNote": "'slurring' (Present Participle) يعمل كصفة تصف الفاعل (المفهوم ضمنًا 'you are'). 'like you didn't care' هي جملة تابعة (subordinate clause) تستخدم 'Past Simple (didn't care)' للمقارنة.",
+    "culturalNote": "وصف شخص بأنه 'يتلعثم' (slurring) غالبًا ما يُستخدم للإشارة إلى أنه تحت تأثير الكحول أو الإرهاق الشديد، ويوحي بفقدان السيطرة وعدم الاكتراث.",
+    "vocabulary": [
+      {
+        "word": "slurring",
+        "arabic": "يتلعثم / يدغم الكلمات",
+        "pronunciation": "/ˈslɜːrɪŋ/",
+        "examples": [
+          "After the party, he was slurring his words.",
+          "The injury caused him to slur his speech."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:27,133",
     "endTime": "00:00:33,400",
     "englishLine": "notorious believing hearts in despair",
     "arabicTranslation": "سيئ السمعة، مصدقًا بقلوب يائسة.",
-    "grammarNote": "'notorious' (صفة) تعني 'سيئ السمعة'. 'believing' (Present Participle) يمكن أن تعمل كصفة أو جزء من جملة (fragment). 'in despair' (prepositional phrase) 'في يأس'."
+    "grammarNote": "'notorious' (صفة) تعني 'سيئ السمعة'. 'believing' (Present Participle) يمكن أن تعمل كصفة أو جزء من جملة (fragment). 'in despair' (prepositional phrase) 'في يأس'.",
+    "culturalNote": "كلمة 'Notorious' (سيئ السمعة) أقوى من 'famous'. هي شهرة ولكن لسبب سلبي. 'in despair' (في يأس) هي حالة عاطفية عميقة من فقدان الأمل التام.",
+    "vocabulary": [
+      {
+        "word": "notorious",
+        "arabic": "سيئ السمعة",
+        "pronunciation": "/noʊˈtɔːriəs/",
+        "examples": [
+          "The company is notorious for its poor customer service.",
+          "He was a notorious bank robber."
+        ]
+      },
+      {
+        "word": "despair",
+        "arabic": "يأس",
+        "pronunciation": "/dɪˈspɛr/",
+        "examples": [
+          "She fell into despair after losing her job.",
+          "A feeling of deep despair washed over him."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:33,400",
     "endTime": "00:00:39,100",
     "englishLine": "your index finger points blame at me",
     "arabicTranslation": "إصبع سبابتك يوجه اللوم إلي.",
-    "grammarNote": "استخدام (Present Simple) 'points' لوصف فعل متكرر أو حقيقة. 'points blame at' هو تعبير اصطلاحي يعني 'يلقي باللوم على'."
+    "grammarNote": "استخدام (Present Simple) 'points' لوصف فعل متكرر أو حقيقة. 'points blame at' هو تعبير اصطلاحي يعني 'يلقي باللوم على'.",
+    "culturalNote": "تجسيد 'إصبع السبابة' (index finger points blame) هو صورة بلاغية شائعة في الإنجليزية لوصف فعل إلقاء اللوم بشكل مباشر وعلني على شخص ما.",
+    "vocabulary": [
+      {
+        "word": "blame",
+        "arabic": "لوم",
+        "pronunciation": "/bleɪm/",
+        "examples": [
+          "Don't put the blame on me.",
+          "He took the blame for the mistake."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:39,100",
     "endTime": "00:00:45,866",
     "englishLine": "but it pacifies nothing can set me free",
     "arabicTranslation": "لكنه لا يهدئ شيئًا، لا شيء يمكن أن يحررني.",
-    "grammarNote": "جملتان. الأولى 'it pacifies nothing' (Present Simple). الثانية 'nothing can set me free' (Modal verb 'can' + base verb 'set'). 'set free' هو (phrasal verb)."
+    "grammarNote": "جملتان. الأولى 'it pacifies nothing' (Present Simple). الثانية 'nothing can set me free' (Modal verb 'can' + base verb 'set'). 'set free' هو (phrasal verb).",
+    "vocabulary": [
+      {
+        "word": "pacifies",
+        "arabic": "يهدئ",
+        "pronunciation": "/ˈpæsɪfaɪz/",
+        "examples": [
+          "The mother tried to pacify her crying child with a toy.",
+          "Music often pacifies an anxious mind."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:45,866",
     "endTime": "00:00:50,966",
     "englishLine": "and all fairness I tried my best",
     "arabicTranslation": "وبكل إنصاف، حاولت قصارى جهدي.",
-    "grammarNote": "'in all fairness' (الكلمة 'in' محذوفة ولكنها مفهومة) هي عبارة افتتاحية (introductory phrase). 'I tried my best' (Past Simple) لوصف حدث اكتمل في الماضي."
+    "grammarNote": "'in all fairness' (الكلمة 'in' محذوفة ولكنها مفهومة) هي عبارة افتتاحية (introductory phrase). 'I tried my best' (Past Simple) لوصف حدث اكتمل في الماضي.",
+    "culturalNote": "عبارة 'In all fairness' تُستخدم كبادرة لإظهار الموضوعية أو الاعتراف بنقطة لصالح الطرف الآخر، حتى لو كنت في خلاف معه. (بكل إنصاف... أريد أن أعترف بالحقيقة).",
+    "vocabulary": [
+      {
+        "word": "fairness",
+        "arabic": "إنصاف / عدل",
+        "pronunciation": "/ˈfɛrnəs/",
+        "examples": [
+          "In all fairness, we have to admit he tried.",
+          "The teacher is known for her fairness."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:00:50,966",
     "endTime": "00:01:00,133",
     "englishLine": "But delving too deep, it’s a heavy chest.",
     "arabicTranslation": "لكن التعمق أكثر من اللازم، إنه لصدر مُثقل (أو عبء ثقيل).",
-    "grammarNote": "'delving too deep' (Gerund phrase) تعمل كفاعل للجملة (أو كظرف حال). 'it's' (It is) - 'Present Simple'. 'heavy chest' كناية عن الحزن أو العبء."
+    "grammarNote": "'delving too deep' (Gerund phrase) تعمل كفاعل للجملة (أو كظرف حال). 'it's' (It is) - 'Present Simple'. 'heavy chest' كناية عن الحزن أو العبء.",
+    "culturalNote": "تعبير 'a heavy chest' (صدر ثقيل) هو استعارة (metaphor) شائعة جدًا لوصف الشعور بالحزن العميق أو العبء العاطفي. كأن هناك ثقل مادي يضغط على الصدر.",
+    "vocabulary": [
+      {
+        "word": "delving",
+        "arabic": "يتعمق / يبحث",
+        "pronunciation": "/ˈdɛlvɪŋ/",
+        "examples": [
+          "She is delving into the archives to find the information.",
+          "Delving too deep into the past can be painful."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:08,333",
     "endTime": "00:01:14,366",
     "englishLine": "Lunatic, you called me so sarcastically,",
     "arabicTranslation": "'مجنون'، هكذا ناديتني بسخرية شديدة،",
-    "grammarNote": "استخدام (Past Simple) 'called' لوصف حدث ماضٍ. 'sarcastically' (adverb - ظرف) يصف كيفية حدوث الفعل 'called'."
+    "grammarNote": "استخدام (Past Simple) 'called' لوصف حدث ماضٍ. 'sarcastically' (adverb - ظرف) يصف كيفية حدوث الفعل 'called'.",
+    "culturalNote": "كلمة 'Lunatic' (مجنون) هي كلمة قاسية جدًا. استخدامها (خاصة بسخرية) هو شكل من أشكال الهجوم العاطفي (Gaslighting)، ويهدف للتقليل من شأن مشاعر الطرف الآخر.",
+    "vocabulary": [
+      {
+        "word": "Lunatic",
+        "arabic": "مجنون",
+        "pronunciation": "/ˈluːnətɪk/",
+        "examples": [
+          "He was driving like a lunatic.",
+          "Only a lunatic would try that stunt."
+        ]
+      },
+      {
+        "word": "sarcastically",
+        "arabic": "بسخرية",
+        "pronunciation": "/sɑːrˈkæstɪkli/",
+        "examples": [
+          "'Great job,' he said sarcastically, as the glass shattered."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:14,366",
     "endTime": "00:01:20,300",
     "englishLine": "Belligerent words that burned so fiercely.",
     "arabicTranslation": "كلمات عدائية اشتعلت (أو أحرقت) بشراسة.",
-    "grammarNote": "'that burned so fiercely' هي (relative clause) تصف 'Belligerent words'. 'burned' (Past Simple). 'fiercely' (adverb) يصف الفعل 'burned'."
+    "grammarNote": "'that burned so fiercely' هي (relative clause) تصف 'Belligerent words'. 'burned' (Past Simple). 'fiercely' (adverb) يصف الفعل 'burned'.",
+    "culturalNote": "كلمة 'Belligerent' (عدائي) لا تعني مجرد 'غاضب'، بل تصف سلوكًا مستعدًا للشجار أو الحرب. هو وصف قوي جدًا للكلمات.",
+    "vocabulary": [
+      {
+        "word": "Belligerent",
+        "arabic": "عدائي / محارب",
+        "pronunciation": "/bəˈlɪdʒərənt/",
+        "examples": [
+          "He became belligerent after drinking too much.",
+          "The two nations are in a belligerent state."
+        ]
+      },
+      {
+        "word": "fiercely",
+        "arabic": "بشراسة / بقوة",
+        "pronunciation": "/ˈfɪrsli/",
+        "examples": [
+          "The lion defended its cubs fiercely.",
+          "She fiercely believes in her principles."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:20,300",
     "endTime": "00:01:26,033",
     "englishLine": "Snagged in the web of your unsightly lies,",
     "arabicTranslation": "عالقًا في شبكة أكاذيبك البشعة،",
-    "grammarNote": "'Snagged' (Past Participle) يُستخدم هنا كصفة (adjective) لوصف الفاعل (المفهوم 'I was'). 'unsightly' (صفة) تعني 'بشع' أو 'قبيح'."
+    "grammarNote": "'Snagged' (Past Participle) يُستخدم هنا كصفة (adjective) لوصف الفاعل (المفهوم 'I was'). 'unsightly' (صفة) تعني 'بشع' أو 'قبيح'.",
+    "culturalNote": "استعارة 'Snagged in the web' (عالق في الشبكة) هي صورة بلاغية كلاسيكية لوصف الشعور بالعجز والوقوع في فخ (في هذه الحالة، شبكة من الأكاذيب) لا يمكن الهروب منه.",
+    "vocabulary": [
+      {
+        "word": "Snagged",
+        "arabic": "عالق",
+        "pronunciation": "/snæɡd/",
+        "examples": [
+          "My sweater got snagged on a nail.",
+          "He was snagged by her clever trap."
+        ]
+      },
+      {
+        "word": "unsightly",
+        "arabic": "بشع / قبيح",
+        "pronunciation": "/ʌnˈsaɪtli/",
+        "examples": [
+          "The factory is an unsightly blot on the landscape.",
+          "He tried to hide the unsightly scar."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:26,033",
     "endTime": "00:01:34,866",
     "englishLine": "I couldn’t escape, no matter how hard I tried.",
     "arabicTranslation": "لم أستطع الهرب، مهما حاولت جاهدًا.",
-    "grammarNote": "'couldn’t escape' (Modal verb 'could' + not + base verb) للتعبير عن عدم القدرة في الماضي. 'no matter how...' (subordinating conjunction) لتقديم تناقض."
+    "grammarNote": "'couldn’t escape' (Modal verb 'could' + not + base verb) للتعبير عن عدم القدرة في الماضي. 'no matter how...' (subordinating conjunction) لتقديم تناقض.",
+    "vocabulary": [
+      {
+        "word": "escape",
+        "arabic": "يهرب / يفر",
+        "pronunciation": "/ɪˈskeɪp/",
+        "examples": [
+          "The prisoners tried to escape.",
+          "It's hard to escape the consequences of your actions."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:46,566",
     "endTime": "00:01:52,600",
     "englishLine": "My intestine twists, feels the threat,",
     "arabicTranslation": "أمعائي تلتوي، وتشعر بالتهديد،",
-    "grammarNote": "استخدام (Present Simple) 'twists', 'feels' لوصف شعور أو رد فعل جسدي فوري (vivid present) أو كحقيقة."
+    "grammarNote": "استخدام (Present Simple) 'twists', 'feels' لوصف شعور أو رد فعل جسدي فوري (vivid present) أو كحقيقة.",
+    "culturalNote": "هذا وصف جسدي قوي جدًا للشعور بالقلق أو الخوف الشديد. يُعرف هذا بـ 'gut feeling' (شعور المعدة)، وهو ربط الإحساس الجسدي بالعاطفة.",
+    "vocabulary": [
+      {
+        "word": "intestine",
+        "arabic": "أمعاء",
+        "pronunciation": "/ɪnˈtɛstɪn/",
+        "examples": [
+          "Food passes from the stomach to the small intestine."
+        ]
+      },
+      {
+        "word": "threat",
+        "arabic": "تهديد",
+        "pronunciation": "/θrɛt/",
+        "examples": [
+          "The storm poses a serious threat to the coastal towns.",
+          "He received a death threat."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:52,600",
     "endTime": "00:01:58,466",
     "englishLine": "Surplus pain is all I’ve accumulated yet.",
     "arabicTranslation": "الألم الفائض هو كل ما راكمته حتى الآن.",
-    "grammarNote": "'I've accumulated' (Present Perfect) لوصف فعل بدأ في الماضي وما زال له أثر حتى الحاضر. 'yet' تُستخدم غالبًا مع (Present Perfect)."
+    "grammarNote": "'I've accumulated' (Present Perfect) لوصف فعل بدأ في الماضي وما زال له أثر حتى الحاضر. 'yet' تُستخدم غالبًا مع (Present Perfect).",
+    "vocabulary": [
+      {
+        "word": "Surplus",
+        "arabic": "فائض",
+        "pronunciation": "/ˈsɜːrpləs/",
+        "examples": [
+          "The country has a trade surplus.",
+          "We have a surplus of food."
+        ]
+      },
+      {
+        "word": "accumulated",
+        "arabic": "تراكم / جمع",
+        "pronunciation": "/əˈkjuːmjəˌleɪtɪd/",
+        "examples": [
+          "He accumulated a large fortune.",
+          "Dust had accumulated on the shelves."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:01:58,466",
     "endTime": "00:02:03,866",
     "englishLine": "Your love was a weapon, used like a sword,",
     "arabicTranslation": "كان حبك سلاحًا، يُستخدم كالسيف،",
-    "grammarNote": "'was' (Past Simple). 'used like a sword' (Past Participle phrase) تعمل كصفة تصف 'a weapon'."
+    "grammarNote": "'was' (Past Simple). 'used like a sword' (Past Participle phrase) تعمل كصفة تصف 'a weapon'.",
+    "culturalNote": "هذه استعارة (metaphor) قوية جدًا. الحب الذي من المفترض أن يكون مصدر أمان، تحول إلى 'سلاح' (weapon) يُستخدم للإيذاء، مما يضاعف من ألم الخيانة.",
+    "vocabulary": [
+      {
+        "word": "weapon",
+        "arabic": "سلاح",
+        "pronunciation": "/ˈwɛpən/",
+        "examples": [
+          "The police are searching for the murder weapon.",
+          "Words can be a powerful weapon."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:03,866",
     "endTime": "00:02:10,833",
     "englishLine": "And I fiercely fought, but couldn’t afford it.",
     "arabicTranslation": "وقاتلت بشراسة، لكنني لم أستطع تحمله (أو تحمل تكلفته).",
-    "grammarNote": "'fought' (Past Simple). 'fiercely' (adverb). 'couldn't afford' (Modal verb 'could' + not + base verb) للتعبير عن عدم القدرة في الماضي."
+    "grammarNote": "'fought' (Past Simple). 'fiercely' (adverb). 'couldn't afford' (Modal verb 'could' + not + base verb) للتعبير عن عدم القدرة في الماضي.",
+    "culturalNote": "كلمة 'afford' (يتحمل) هنا لها معنى مزدوج. هي لا تعني فقط 'تحمل التكلفة المادية'، بل 'تحمل التكلفة العاطفية والنفسية' للمعركة.",
+    "vocabulary": [
+      {
+        "word": "afford",
+        "arabic": "يتحمل / يقدر على",
+        "pronunciation": "/əˈfɔːrd/",
+        "examples": [
+          "I can't afford a new car.",
+          "We can't afford to make any mistakes."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:10,833",
     "endTime": "00:02:15,800",
     "englishLine": "You were a storm, I was just the rain,",
     "arabicTranslation": "كنتِ عاصفة، وكنتُ أنا مجرد المطر،",
-    "grammarNote": "استخدام (Past Simple) 'were', 'was' للمقارنة الوصفية (metaphor) في الماضي."
+    "grammarNote": "استخدام (Past Simple) 'were', 'was' للمقارنة الوصفية (metaphor) في الماضي.",
+    "culturalNote": "استعارة قوية للمقارنة. 'العاصفة' (storm) مدمرة وقوية وعنيفة، بينما 'المطر' (rain) أضعف ويتم ابتلاعه بسهولة. هي تصف اختلال موازين القوى في العلاقة.",
+    "vocabulary": [
+      {
+        "word": "storm",
+        "arabic": "عاصفة",
+        "pronunciation": "/stɔːrm/",
+        "examples": [
+          "A heavy storm is expected tonight.",
+          "He burst into the room in a storm of anger."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:15,800",
     "endTime": "00:02:22,266",
     "englishLine": "Falling so hard, swallowed by the pain.",
     "arabicTranslation": "أتساقط بقوة، ويبتلعني الألم.",
-    "grammarNote": "'Falling...' (Present Participle) و 'swallowed...' (Past Participle) كلاهما (participle phrases) تصف حال الفاعل (I)."
+    "grammarNote": "'Falling...' (Present Participle) و 'swallowed...' (Past Participle) كلاهما (participle phrases) تصف حال الفاعل (I).",
+    "vocabulary": [
+      {
+        "word": "swallowed",
+        "arabic": "ابتلع",
+        "pronunciation": "/ˈswɒloʊd/",
+        "examples": [
+          "He swallowed the pill with some water.",
+          "The small boat was swallowed by the waves."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:22,266",
     "endTime": "00:02:27,533",
     "englishLine": "In all fairness, I thought we’d survive,",
     "arabicTranslation": "بكل إنصاف، ظننت أننا سننجو،",
-    "grammarNote": "'I thought' (Past Simple). 'we'd survive' (we would survive) - (conditional / future in the past) للتعبير عن اعتقاد في الماضي حول المستقبل."
+    "grammarNote": "'I thought' (Past Simple). 'we'd survive' (we would survive) - (conditional / future in the past) للتعبير عن اعتقاد في الماضي حول المستقبل.",
+    "culturalNote": "تكرار عبارة 'In all fairness' (بكل إنصاف) يؤكد أن المتحدث يحاول أن يكون موضوعيًا بالرغم من الألم، ويعترف بأنه كان لديه أمل في نجاة العلاقة.",
+    "vocabulary": [
+      {
+        "word": "survive",
+        "arabic": "ينجو / يبقى على قيد الحياة",
+        "pronunciation": "/sərˈvaɪv/",
+        "examples": [
+          "Only a few passengers survived the crash.",
+          "It's difficult to survive on such a low salary."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:27,533",
     "endTime": "00:02:36,466",
     "englishLine": "But delving too deep, I’m barely alive.",
     "arabicTranslation": "لكن بعد التعمق أكثر من اللازم، أنا بالكاد على قيد الحياة.",
-    "grammarNote": "'delving too deep' (Gerund/Participle phrase). 'I'm' (I am) - 'Present Simple'. 'barely' (adverb of degree) 'بالكاد'."
+    "grammarNote": "'delving too deep' (Gerund/Participle phrase). 'I'm' (I am) - 'Present Simple'. 'barely' (adverb of degree) 'بالكاد'.",
+    "culturalNote": "تعبير 'Barely alive' (بالكاد على قيد الحياة) هو مبالغة (hyperbole) شائعة تستخدم لوصف الإرهاق العاطفي أو الجسدي الشديد.",
+    "vocabulary": [
+      {
+        "word": "barely",
+        "arabic": "بالكاد",
+        "pronunciation": "/ˈbɛrli/",
+        "examples": [
+          "He was barely alive when they found him.",
+          "I barely had time to catch the train."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:45,000",
     "endTime": "00:02:50,700",
     "englishLine": "Lunatic, you called me so sarcastically,",
     "arabicTranslation": "'مجنون'، هكذا ناديتني بسخرية شديدة،",
-    "grammarNote": "(تكرار) 'Past Simple (called)' لوصف حدث ماضٍ. 'sarcastically' (adverb)."
+    "grammarNote": "(تكرار) 'Past Simple (called)' لوصف حدث ماضٍ. 'sarcastically' (adverb).",
+    "culturalNote": "كلمة 'Lunatic' (مجنون) هي كلمة قاسية جدًا. استخدامها (خاصة بسخرية) هو شكل من أشكال الهجوم العاطفي (Gaslighting)، ويهدف للتقليل من شأن مشاعر الطرف الآخر.",
+    "vocabulary": [
+      {
+        "word": "Lunatic",
+        "arabic": "مجنون",
+        "pronunciation": "/ˈluːnətɪk/",
+        "examples": [
+          "He was driving like a lunatic.",
+          "Only a lunatic would try that stunt."
+        ]
+      },
+      {
+        "word": "sarcastically",
+        "arabic": "بسخرية",
+        "pronunciation": "/sɑːrˈkæstɪkli/",
+        "examples": [
+          "'Great job,' he said sarcastically, as the glass shattered."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:50,700",
     "endTime": "00:02:56,733",
     "englishLine": "Belligerent words that burned so fiercely.",
     "arabicTranslation": "كلمات عدائية اشتعلت (أو أحرقت) بشراسة.",
-    "grammarNote": "(تكرار) 'that burned...' (relative clause) تصف 'words'. 'burned' (Past Simple)."
+    "grammarNote": "(تكرار) 'that burned...' (relative clause) تصف 'words'. 'burned' (Past Simple).",
+    "culturalNote": "كلمة 'Belligerent' (عدائي) لا تعني مجرد 'غاضب'، بل تصف سلوكًا مستعدًا للشجار أو الحرب. هو وصف قوي جدًا للكلمات.",
+    "vocabulary": [
+      {
+        "word": "Belligerent",
+        "arabic": "عدائي / محارب",
+        "pronunciation": "/bəˈlɪdʒərənt/",
+        "examples": [
+          "He became belligerent after drinking too much.",
+          "The two nations are in a belligerent state."
+        ]
+      },
+      {
+        "word": "fiercely",
+        "arabic": "بشراسة / بقوة",
+        "pronunciation": "/ˈfɪrsli/",
+        "examples": [
+          "The lion defended its cubs fiercely.",
+          "She fiercely believes in her principles."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:02:56,733",
     "endTime": "00:03:02,600",
     "englishLine": "Snagged in the web of your unsightly lies,",
     "arabicTranslation": "عالقًا في شبكة أكاذيبك البشعة،",
-    "grammarNote": "(تكرار) 'Snagged' (Past Participle) يُستخدم كصفة."
+    "grammarNote": "(تكرار) 'Snagged' (Past Participle) يُستخدم كصفة.",
+    "culturalNote": "استعارة 'Snagged in the web' (عالق في الشبكة) هي صورة بلاغية كلاسيكية لوصف الشعور بالعجز والوقوع في فخ (في هذه الحالة، شبكة من الأكاذيب) لا يمكن الهروب منه.",
+    "vocabulary": [
+      {
+        "word": "Snagged",
+        "arabic": "عالق",
+        "pronunciation": "/snæɡd/",
+        "examples": [
+          "My sweater got snagged on a nail.",
+          "He was snagged by her clever trap."
+        ]
+      },
+      {
+        "word": "unsightly",
+        "arabic": "بشع / قبيح",
+        "pronunciation": "/ʌnˈsaɪtli/",
+        "examples": [
+          "The factory is an unsightly blot on the landscape.",
+          "He tried to hide the unsightly scar."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:02,600",
     "endTime": "00:03:11,600",
     "englishLine": "I couldn’t escape, no matter how hard I tried.",
     "arabicTranslation": "لم أستطع الهرب، مهما حاولت جاهدًا.",
-    "grammarNote": "(تكرار) 'couldn't escape' (Modal verb) للتعبير عن عدم القدرة في الماضي."
+    "grammarNote": "(تكرار) 'couldn't escape' (Modal verb) للتعبير عن عدم القدرة في الماضي.",
+    "vocabulary": [
+      {
+        "word": "escape",
+        "arabic": "يهرب / يفر",
+        "pronunciation": "/ɪˈskeɪp/",
+        "examples": [
+          "The prisoners tried to escape.",
+          "It's hard to escape the consequences of your actions."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:26,066",
     "endTime": "00:03:31,800",
     "englishLine": "Now I’m left with the pieces, broken and torn,",
     "arabicTranslation": "الآن تُركتُ مع الأشلاء، محطمًا وممزقًا،",
-    "grammarNote": "'I'm left' (Present Simple Passive) 'أنا تُركت'. 'broken and torn' (Past Participles) تعمل كصفات (adjectives) تصف 'I' (أو 'the pieces')."
+    "grammarNote": "'I'm left' (Present Simple Passive) 'أنا تُركت'. 'broken and torn' (Past Participles) تعمل كصفات (adjectives) تصف 'I' (أو 'the pieces').",
+    "culturalNote": "تعبير 'left with the pieces' (تُركت مع الأشلاء/القطع) هو مصطلح (idiom) يعني أن شيئًا ما (مثل العلاقة) قد تحطم تمامًا، ولم يتبق سوى محاولة لملمة البقايا.",
+    "vocabulary": [
+      {
+        "word": "broken",
+        "arabic": "محطم",
+        "pronunciation": "/ˈbroʊkən/",
+        "examples": [
+          "The window is broken.",
+          "She was left with a broken heart."
+        ]
+      },
+      {
+        "word": "torn",
+        "arabic": "ممزق",
+        "pronunciation": "/tɔːrn/",
+        "examples": [
+          "His shirt was old and torn.",
+          "She felt torn between her family and her career."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:31,800",
     "endTime": "00:03:37,366",
     "englishLine": "Threats in your voice, so sharp and worn.",
     "arabicTranslation": "تهديدات في صوتك، حادة جدًا ومُنهكة (أو بالية).",
-    "grammarNote": "جملة اسمية (fragment). 'sharp and worn' (adjectives) تصف 'Threats' (أو 'your voice')."
+    "grammarNote": "جملة اسمية (fragment). 'sharp and worn' (adjectives) تصف 'Threats' (أو 'your voice').",
+    "culturalNote": "وصف الصوت بأنه 'sharp' (حاد) يعني أنه قاسٍ وغير لطيف. وصفه بأنه 'worn' (بالٍ) يعطي إحساسًا بالإرهاق والتعب، كأنه استُهلك.",
+    "vocabulary": [
+      {
+        "word": "sharp",
+        "arabic": "حاد",
+        "pronunciation": "/ʃɑːrp/",
+        "examples": [
+          "This knife is very sharp.",
+          "He has a sharp mind.",
+          "She gave me a sharp look."
+        ]
+      },
+      {
+        "word": "worn",
+        "arabic": "بالٍ / مُنهك",
+        "pronunciation": "/wɔːrn/",
+        "examples": [
+          "His clothes were old and worn.",
+          "Her face looked tired and worn."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:37,366",
     "endTime": "00:03:43,766",
     "englishLine": "Fiercely you held me, but let me fall,",
     "arabicTranslation": "أمسكت بي بقوة، لكنك تركتني أسقط،",
-    "grammarNote": "'Fiercely' (adverb) في بداية الجملة للتوكيد. 'held' و 'let' كلاهما (Past Simple). 'let me fall' (let + object + base verb)."
+    "grammarNote": "'Fiercely' (adverb) في بداية الجملة للتوكيد. 'held' و 'let' كلاهما (Past Simple). 'let me fall' (let + object + base verb).",
+    "culturalNote": "الفعل 'let me fall' (تركتني أسقط) أقوى من 'you dropped me' (أسقطتني). هو يعني أن الفاعل كان في يده القدرة على الإنقاذ ولكنه اختار بوعي أن يترك الطرف الآخر يسقط.",
+    "vocabulary": [
+      {
+        "word": "Fiercely",
+        "arabic": "بشراسة / بقوة",
+        "pronunciation": "/ˈfɪrsli/",
+        "examples": [
+          "The lion defended its cubs fiercely.",
+          "She fiercely believes in her principles."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:43,766",
     "endTime": "00:03:49,733",
     "englishLine": "Surplus heartache, I’ve lost it all.",
     "arabicTranslation": "وجع قلب فائض، لقد فقدت كل شيء.",
-    "grammarNote": "'I've lost' (Present Perfect) للتعبير عن حدث ماضٍ (الفقدان) نتيجته مستمرة في الحاضر."
+    "grammarNote": "'I've lost' (Present Perfect) للتعبير عن حدث ماضٍ (الفقدان) نتيجته مستمرة في الحاضر.",
+    "vocabulary": [
+      {
+        "word": "heartache",
+        "arabic": "حسرة / ألم القلب",
+        "pronunciation": "/ˈhɑːrt.eɪk/",
+        "examples": [
+          "She suffered a lot of heartache after the breakup.",
+          "It causes heartache to see them suffer."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:49,733",
     "endTime": "00:03:55,066",
     "englishLine": "You did it on purpose, you knew what you’d do,",
     "arabicTranslation": "لقد فعلت ذلك عن قصد، كنت تعلم ما ستفعله،",
-    "grammarNote": "'did' (Past Simple). 'knew' (Past Simple). 'you'd do' (you would do) - (Future in the Past) لوصف شيء كنت ستفعله في المستقبل من وجهة نظر الماضي."
+    "grammarNote": "'did' (Past Simple). 'knew' (Past Simple). 'you'd do' (you would do) - (Future in the Past) لوصف شيء كنت ستفعله في المستقبل من وجهة نظر الماضي.",
+    "culturalNote": "هذا السطر يؤكد على 'النية المبيتة' التي ذُكرت في أول الأغنية. 'you knew' (كنت تعلم) تحول الشك إلى يقين بخصوص التعمد.",
+    "vocabulary": [
+      {
+        "word": "purpose",
+        "arabic": "قصد / غرض",
+        "pronunciation": "/ˈpɜːrpəs/",
+        "examples": [
+          "What is the purpose of your visit?",
+          "He claims he broke it by accident, but I know he did it on purpose."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:03:55,066",
     "endTime": "00:04:01,633",
     "englishLine": "Accumulated sorrow, I can’t get through.",
     "arabicTranslation": "حزن متراكم، لا أستطيع تجاوزه.",
-    "grammarNote": "'Accumulated' (Past Participle) يعمل كصفة لـ 'sorrow'. 'can't get through' (Modal verb 'can' + not + phrasal verb 'get through')."
+    "grammarNote": "'Accumulated' (Past Participle) يعمل كصفة لـ 'sorrow'. 'can't get through' (Modal verb 'can' + not + phrasal verb 'get through').",
+    "culturalNote": "الفعل الاصطلاحي 'get through' (يتجاوز) يُستخدم بكثافة لوصف التغلب على فترة صعبة أو تجربة مؤلمة (مثل الحزن أو المرض).",
+    "vocabulary": [
+      {
+        "word": "sorrow",
+        "arabic": "حزن / أسى",
+        "pronunciation": "/ˈsɒroʊ/",
+        "examples": [
+          "She expressed her sorrow at his death.",
+          "He felt great sorrow for what he had done."
+        ]
+      },
+      {
+        "word": "get through",
+        "arabic": "يتجاوز / ينهي",
+        "pronunciation": "/ɡɛt θruː/",
+        "examples": [
+          "I don't know how I'll get through this difficult time.",
+          "We have a lot of work to get through."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:04:01,633",
     "endTime": "00:04:07,466",
     "englishLine": "In all fairness, I’m letting you go,",
     "arabicTranslation": "بكل إنصاف، أنا أتركك ترحل (أو أتخلى عنك)،",
-    "grammarNote": "'I'm letting' (Present Continuous) لوصف قرار أو فعل يحدث 'الآن' أو في المستقبل القريب. 'letting you go' (let + object + base verb)."
+    "grammarNote": "'I'm letting' (Present Continuous) لوصف قرار أو فعل يحدث 'الآن' أو في المستقبل القريب. 'letting you go' (let + object + base verb).",
+    "culturalNote": "تعبير 'Letting go' (التخلي أو الترك) هو مصطلح نفسي شائع جدًا يعني التوقف عن التمسك بشخص أو ذكرى مؤلمة، وهو قرار واعي بالتحرر والمضي قدمًا.",
+    "vocabulary": [
+      {
+        "word": "letting go",
+        "arabic": "يترك / يتخلى عن",
+        "pronunciation": "/ˈlɛtɪŋ ɡoʊ/",
+        "examples": [
+          "Sometimes you just have to learn to let go of the past.",
+          "He had trouble letting go of his anger."
+        ]
+      }
+    ]
   },
   {
     "startTime": "00:04:07,466",
     "endTime": "00:04:19,133",
     "englishLine": "But deep down, you’ll never know.",
     "arabicTranslation": "ولكن في أعماقك، لن تعرف أبدًا.",
-    "grammarNote": "'deep down' (idiom) 'في العمق'. 'you'll never know' (Future Simple 'will' + 'never') للتعبير عن نفي قاطع في المستقبل."
+    "grammarNote": "'deep down' (idiom) 'في العمق'. 'you'll never know' (Future Simple 'will' + 'never') للتعبير عن نفي قاطع في المستقبل.",
+    "culturalNote": "مصطلح 'Deep down' (في الأعماق) يُستخدم للإشارة إلى المشاعر أو الحقائق الحقيقية التي يخفيها الشخص، والتي قد تختلف عن مظهره الخارجي.",
+    "vocabulary": [
+      {
+        "word": "deep down",
+        "arabic": "في الأعماق / في قرارة نفسه",
+        "pronunciation": "/diːp daʊn/",
+        "examples": [
+          "Deep down, I knew he was right.",
+          "He seems happy, but deep down he's very lonely."
+        ]
+      }
+    ]
   }
 ]

@@ -522,5 +522,7 @@
   "increase": "زيادة",
   "decrease": "انخفاض",
   "defaultText": "النص الافتراضي",
-  "fontSize": "حجم الخط{fontSize}"
+  "fontSize": "حجم الخط {fontSize}",
+    "examples":"أمثلة:"
+
 }

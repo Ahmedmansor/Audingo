@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'vocabulary.dart';
 
 @immutable
 class Subtitle {
@@ -7,6 +8,7 @@ class Subtitle {
   final String text;
   final String? arabicTranslation;
   final String? grammarNote;
+  final List<Vocabulary>? vocabulary;
 
   const Subtitle({
     required this.start,
@@ -14,5 +16,6 @@ class Subtitle {
     required this.text,
     this.arabicTranslation,
     this.grammarNote,
+    this.vocabulary,
   });
 }

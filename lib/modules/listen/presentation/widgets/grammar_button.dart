@@ -76,7 +76,7 @@ class _GrammarButtonState extends State<GrammarButton>
 
     _iconColorAnimation = ColorTween(
       begin: Colors.grey,
-      end: AppColors.mutedPurpleLavender,
+      end: AppColors.mutedPurpleLavenderDarker,
     ).animate(
       CurvedAnimation(
         parent: _iconAnimationController,
@@ -122,62 +122,95 @@ class _GrammarButtonState extends State<GrammarButton>
       builder: (overlayContext) {
         final screenSize = MediaQuery.of(overlayContext).size;
         final screenWidth = screenSize.width;
+        final screenHeight = screenSize.height;
         final horizontalPadding = 16.0;
-        final maxWidth = screenWidth - (horizontalPadding * 2);
+        final verticalPadding = 16.0;
 
-        // Calculate bubble position - always align from right edge
-        // The bubble should always start from the right, with arrow pointing to icon
-        final buttonSize = renderBox.size;
-        final buttonCenterX = position.dx + buttonSize.width / 2;
+        // Get icon position and size
+        final iconSize = renderBox.size;
+        final iconCenterX = position.dx + iconSize.width / 2;
+        final iconTop = position.dy;
+        final iconBottom = position.dy + iconSize.height;
 
-        // The arrow is 40px from the right edge of the bubble
-        // We want the arrow to point to the center of the grammar icon
-        // Strategy: Position bubble from right edge, adjust so arrow points to button center
-        // bubbleRightEdge - 40 = buttonCenterX
-        // bubbleRightEdge = buttonCenterX + 40
-
-        // Start with bubble right edge aligned to screen right (with padding)
-        final preferredBubbleRightEdge = screenWidth - horizontalPadding;
-
-        // Calculate where arrow would be with preferred position
-        final preferredArrowPosition = preferredBubbleRightEdge - 40;
-
-        // Calculate offset needed to align arrow with button center
-        final arrowOffset = buttonCenterX - preferredArrowPosition;
-
-        // Adjust bubble right edge to align arrow with button center
-        final adjustedBubbleRightEdge = preferredBubbleRightEdge + arrowOffset;
-
-        // Ensure bubble doesn't go off screen on left side
-        // Minimum right position ensures bubble width doesn't exceed maxWidth
-        final minBubbleRight = horizontalPadding; // Minimum left padding
-        final maxBubbleRight =
-            screenWidth - horizontalPadding; // Maximum right padding
-
-        // Clamp bubble right edge to stay within screen bounds
-        final finalBubbleRightEdge = adjustedBubbleRightEdge.clamp(
-          minBubbleRight,
-          maxBubbleRight,
+        // Calculate bubble dimensions - constrain to 60% of screen width
+        final maxBubbleWidth = (screenWidth * 0.6).clamp(
+          200.0, // Minimum width
+          screenWidth - (horizontalPadding * 2), // Maximum width
         );
+        final estimatedBubbleWidth = maxBubbleWidth;
+
+        // Arrow should point to icon center
+        final arrowX =
+            40.0; // Distance from right edge of bubble to arrow center
+        final arrowSize = 12.0;
+
+        // Calculate bubble right edge position
+        // We want: bubbleRightEdge - arrowX = iconCenterX
+        // So: bubbleRightEdge = iconCenterX + arrowX
+        final desiredBubbleRightEdge = iconCenterX + arrowX;
+
+        // Ensure bubble doesn't overflow screen
+        final minBubbleRightEdge = horizontalPadding;
+        final maxBubbleRightEdge = screenWidth - horizontalPadding;
+
+        // Calculate actual bubble right edge (clamped)
+        double finalBubbleRightEdge;
+
+        if (desiredBubbleRightEdge > maxBubbleRightEdge) {
+          // Bubble would overflow on right, clamp to right edge
+          finalBubbleRightEdge = maxBubbleRightEdge;
+        } else if (desiredBubbleRightEdge <
+            minBubbleRightEdge + estimatedBubbleWidth) {
+          // Bubble would overflow on left, position from left edge
+          finalBubbleRightEdge = minBubbleRightEdge + estimatedBubbleWidth;
+          finalBubbleRightEdge = finalBubbleRightEdge.clamp(
+            minBubbleRightEdge + estimatedBubbleWidth,
+            maxBubbleRightEdge,
+          );
+        } else {
+          // Bubble fits perfectly
+          finalBubbleRightEdge = desiredBubbleRightEdge;
+        }
 
         // Calculate bubble right position (for Positioned widget)
         final bubbleRight = screenWidth - finalBubbleRightEdge;
 
-        // Small gap between bubble and icon
+        // Vertical positioning
         final verticalGap = 12.0;
         final arrowHeight = 12.0;
-        final estimatedBubbleHeight = 20.0;
+        final estimatedBubbleHeight =
+            200.0; // Will be measured, use generous estimate
         final requiredVerticalSpace =
             estimatedBubbleHeight + verticalGap + arrowHeight;
 
-        // Check if there's enough space above the icon
-        final spaceAbove = position.dy;
+        // Check space above and below
+        final spaceAbove = iconTop;
+        final spaceBelow = screenHeight - iconBottom;
 
-        // Position bubble above icon with small gap, always above if possible
-        final bubbleTop = spaceAbove > requiredVerticalSpace
-            ? position.dy - requiredVerticalSpace
-            : (position.dy - requiredVerticalSpace).clamp(
-                horizontalPadding, position.dy - 8); // Small minimum gap of 8px
+        double bubbleTop;
+        bool arrowPointsDown = false;
+
+        if (spaceAbove >= requiredVerticalSpace) {
+          // Position above icon
+          bubbleTop = iconTop - requiredVerticalSpace;
+        } else if (spaceBelow >= requiredVerticalSpace) {
+          // Position below icon
+          bubbleTop = iconBottom + verticalGap + arrowHeight;
+          arrowPointsDown = true;
+        } else {
+          // Not enough space either side, use available space
+          if (spaceAbove > spaceBelow) {
+            bubbleTop = verticalPadding;
+          } else {
+            bubbleTop = screenHeight - verticalPadding - estimatedBubbleHeight;
+          }
+        }
+
+        // Ensure bubble doesn't overflow vertically
+        bubbleTop = bubbleTop.clamp(
+          verticalPadding,
+          screenHeight - verticalPadding - estimatedBubbleHeight,
+        );
 
         return NotificationListener<ScrollNotification>(
           onNotification: (notification) {
@@ -200,43 +233,89 @@ class _GrammarButtonState extends State<GrammarButton>
               Positioned(
                 right: bubbleRight,
                 top: bubbleTop,
-                child: AnimatedBuilder(
-                  animation: _bubbleAnimationController,
-                  builder: (context, child) {
-                    return Opacity(
-                      opacity: _bubbleFadeAnimation.value,
-                      child: Transform.scale(
-                        scale: _bubbleScaleAnimation.value,
-                        child: Material(
-                          color: Colors.transparent,
-                          elevation: 4,
-                          child: GestureDetector(
-                            onTap: () {}, // Prevent tap from propagating
-                            child: IntrinsicWidth(
-                              child: CustomPaint(
-                                painter: GrammarBubblePainter(),
-                                child: Container(
-                                  constraints:
-                                      BoxConstraints(maxWidth: maxWidth),
-                                  padding: const EdgeInsets.fromLTRB(
-                                    12,
-                                    12,
-                                    12,
-                                    24, // Extra bottom padding for arrow space
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Recalculate icon position to ensure accuracy
+                    final RenderBox? currentRenderBox =
+                        _buttonKey.currentContext?.findRenderObject()
+                            as RenderBox?;
+                    final currentIconCenterX = currentRenderBox != null
+                        ? (currentRenderBox.localToGlobal(Offset.zero).dx +
+                            currentRenderBox.size.width / 2)
+                        : iconCenterX;
+
+                    // Recalculate arrow position to ensure it points to icon center
+                    // Calculate where bubble right edge actually is
+                    final actualBubbleRightEdge = screenWidth - bubbleRight;
+
+                    // Calculate distance from bubble right edge to icon center
+                    // This is the distance from the right edge where the arrow should be
+                    // If icon is to the left of bubble right edge, this will be positive
+                    final distanceFromRightEdge =
+                        actualBubbleRightEdge - currentIconCenterX;
+
+                    // Arrow should be positioned at this distance from the right edge
+                    // Clamp to stay within bubble bounds (arrowSize to maxBubbleWidth - arrowSize)
+                    final clampedArrowX = distanceFromRightEdge.clamp(
+                      arrowSize.toDouble(),
+                      (maxBubbleWidth - arrowSize).toDouble(),
+                    );
+
+                    return AnimatedBuilder(
+                      animation: _bubbleAnimationController,
+                      builder: (context, child) {
+                        return Opacity(
+                          opacity: _bubbleFadeAnimation.value,
+                          child: Transform.scale(
+                            scale: _bubbleScaleAnimation.value,
+                            child: Material(
+                              color: Colors.transparent,
+                              elevation: 4,
+                              child: GestureDetector(
+                                onTap: () {}, // Prevent tap from propagating
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: maxBubbleWidth,
+                                    maxHeight: screenHeight *
+                                        0.6, // Max 60% of screen height
                                   ),
-                                  decoration: const BoxDecoration(
-                                    color: Colors.transparent,
-                                  ),
-                                  child: Directionality(
-                                    textDirection: TextDirection.rtl,
-                                    child: _buildBulletPoints(grammarNote),
+                                  child: CustomPaint(
+                                    painter: GrammarBubblePainter(
+                                      arrowX: clampedArrowX,
+                                      arrowPointsDown: arrowPointsDown,
+                                    ),
+                                    child: Container(
+                                      width:
+                                          maxBubbleWidth, // Fixed width to ensure proper wrapping
+                                      constraints: BoxConstraints(
+                                        maxWidth: maxBubbleWidth,
+                                        maxHeight: screenHeight * 0.6,
+                                      ),
+                                      padding: EdgeInsets.fromLTRB(
+                                        12,
+                                        arrowPointsDown ? arrowHeight + 12 : 12,
+                                        12,
+                                        arrowPointsDown ? 12 : arrowHeight + 12,
+                                      ),
+                                      decoration: const BoxDecoration(
+                                        color: Colors.transparent,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        physics: const BouncingScrollPhysics(),
+                                        child: Directionality(
+                                          textDirection: TextDirection.rtl,
+                                          child:
+                                              _buildBulletPoints(grammarNote),
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     );
                   },
                 ),
@@ -265,6 +344,8 @@ class _GrammarButtonState extends State<GrammarButton>
           fontSize: 14,
         ),
         textAlign: TextAlign.right,
+        softWrap: true,
+        maxLines: null, // Allow multiple lines
       );
     }
 
@@ -299,6 +380,8 @@ class _GrammarButtonState extends State<GrammarButton>
                     fontSize: 14,
                   ),
                   textAlign: TextAlign.right,
+                  softWrap: true,
+                  maxLines: null, // Allow multiple lines
                 ),
               ),
             ],
