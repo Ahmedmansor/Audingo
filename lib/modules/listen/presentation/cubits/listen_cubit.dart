@@ -3,39 +3,44 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'dart:convert';
+import 'package:fimber/fimber.dart';
+import 'package:injectable/injectable.dart';
+import '../../domain/usecases/get_subtitles_usecase.dart';
 import '../../domain/models/subtitle.dart';
-import '../../domain/models/vocabulary.dart';
 import '../../data/cache/cache.dart';
 
 part 'listen_cubit.freezed.dart';
 part 'listen_state.dart';
 
+@injectable
 class ListenCubit extends Cubit<ListenState> {
-  ListenCubit(
-      {required String songUrl, required String subtitleFile, String? title})
+  ListenCubit(this._getSubtitlesUsecase)
       : _audioPlayer = AudioPlayer(),
         scrollController = ItemScrollController(),
-        super(ListenState(
-          songUrl: songUrl,
-          subtitleFile: subtitleFile,
-          title: title,
-          subtitles: const [],
-          currentIndex: 0,
-          duration: Duration.zero,
-          position: Duration.zero,
-          isPlaying: false,
-          isLoading: true,
-          playbackRate: 1.0,
-        )) {
-    _initialize();
-  }
+        super(const ListenState());
 
   final AudioPlayer _audioPlayer;
+  final GetSubtitlesUsecase _getSubtitlesUsecase;
   final ItemScrollController scrollController;
+  bool _isInitialized = false;
 
-  Future<void> _initialize() async {
+  /// Initialize the cubit with song and subtitle data
+  Future<void> initializeWithArgs({
+    required String songUrl,
+    required String educationItemId,
+    String? title,
+  }) async {
+    // Prevent multiple initializations
+    if (_isInitialized) {
+      Fimber.d('ListenCubit already initialized, skipping...');
+      return;
+    }
+
+    _isInitialized = true;
+
+    emit(state.copyWith(isLoading: true, hasError: false, errorMessage: null));
+
+    // Set up audio player listeners only once
     _audioPlayer.onPositionChanged.listen(_onAudioPositionChanged);
     _audioPlayer.onDurationChanged.listen((duration) {
       emit(state.copyWith(duration: duration));
@@ -45,95 +50,72 @@ class ListenCubit extends Cubit<ListenState> {
       emit(state.copyWith(isPlaying: isPlaying));
     });
 
-    await _loadSubtitles();
+    await loadSubtitles(
+        songUrl: songUrl, educationItemId: educationItemId, title: title);
   }
 
-  Future<void> setPlaybackRate(double rate) async {
-    await _audioPlayer.setPlaybackRate(rate);
-    emit(state.copyWith(playbackRate: rate));
-  }
-
-  void increaseFontSize() {
-    final newSize = state.fontSize + 1.0;
-    emit(state.copyWith(fontSize: newSize));
-  }
-
-  void decreaseFontSize() {
-    final newSize = (state.fontSize - 1.0).clamp(10.0, 30.0);
-    emit(state.copyWith(fontSize: newSize));
-  }
-
-  void resetFontSize() {
-    emit(state.copyWith(fontSize: 14.0));
-  }
-
-  Future<void> _loadSubtitles() async {
+  /// Load subtitles from Supabase
+  Future<void> loadSubtitles({
+    required String songUrl,
+    required String educationItemId,
+    String? title,
+  }) async {
     try {
-      emit(state.copyWith(isLoading: true, errorMessage: null));
-      // Load from assets path provided in pubspec (e.g., assets/srts/Heartstrings and Goodbyes.json)
-      final data = await rootBundle.loadString(state.subtitleFile!);
-      final parsed = _parseJson(data);
-      emit(state.copyWith(subtitles: parsed, isLoading: false));
-    } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
-    }
-  }
+      emit(
+          state.copyWith(isLoading: true, hasError: false, errorMessage: null));
 
-  List<Subtitle> _parseJson(String jsonData) {
-    final List<dynamic> jsonList = json.decode(jsonData);
-    final subtitles = <Subtitle>[];
+      final result = await _getSubtitlesUsecase.call(educationItemId);
 
-    for (final item in jsonList) {
-      final startTime = item['startTime'] as String;
-      final endTime = item['endTime'] as String;
-      final englishLine = item['englishLine'] as String;
-      final arabicTranslation = item['arabicTranslation'] as String?;
-      final grammarNote = item['grammarNote'] as String?;
+      result.fold(
+        (failure) {
+          Fimber.e('Error loading subtitles: ${failure.message}');
+          emit(state.copyWith(
+            isLoading: false,
+            hasError: true,
+            errorMessage: failure.message,
+          ));
+        },
+        (subtitles) {
+          Fimber.d('Loaded ${subtitles.length} subtitle entries');
+          emit(state.copyWith(
+            songUrl: songUrl,
+            subtitles: subtitles,
+            title: title,
+            isLoading: false,
+            hasError: false,
+            errorMessage: null,
+          ));
 
-      // Parse vocabulary if it exists
-      List<Vocabulary>? vocabulary;
-      if (item['vocabulary'] != null) {
-        final vocabList = item['vocabulary'] as List<dynamic>;
-        vocabulary = vocabList
-            .map((v) => Vocabulary.fromJson(v as Map<String, dynamic>))
-            .toList();
-      }
-
-      final start = _parseDurationFromJson(startTime);
-      final end = _parseDurationFromJson(endTime);
-
-      subtitles.add(Subtitle(
-        start: start,
-        end: end,
-        text: englishLine,
-        arabicTranslation: arabicTranslation,
-        grammarNote: grammarNote,
-        vocabulary: vocabulary,
+          // Preload audio to get duration before playback starts
+          _preloadAudio(songUrl);
+        },
+      );
+    } catch (e, stackTrace) {
+      Fimber.e('Unexpected error loading subtitles: $e',
+          ex: e, stacktrace: stackTrace);
+      emit(state.copyWith(
+        isLoading: false,
+        hasError: true,
+        errorMessage: 'An unexpected error occurred',
       ));
     }
-
-    return subtitles;
-  }
-
-  Duration _parseDurationFromJson(String time) {
-    // Format: "00:00:10,200"
-    final parts = time.split(':');
-    final secondsParts = parts[2].split(',');
-    return Duration(
-      hours: int.parse(parts[0]),
-      minutes: int.parse(parts[1]),
-      seconds: int.parse(secondsParts[0]),
-      milliseconds: int.parse(secondsParts[1]),
-    );
   }
 
   void _onAudioPositionChanged(Duration position) {
-    emit(state.copyWith(position: position));
-    for (var i = 0; i < state.subtitles.length; i++) {
-      final item = state.subtitles[i];
+    final currentState = state;
+    if (currentState.subtitles == null) return;
+
+    // Only emit position updates if duration is known (to prevent slider errors)
+    if (currentState.duration == Duration.zero) return;
+
+    emit(currentState.copyWith(position: position));
+
+    // Find current subtitle index
+    for (var i = 0; i < currentState.subtitles!.length; i++) {
+      final item = currentState.subtitles![i];
       if (position >= item.start && position <= item.end) {
-        if (state.currentIndex != i) {
-          emit(state.copyWith(currentIndex: i));
+        if (currentState.currentIndex != i) {
+          emit(currentState.copyWith(currentIndex: i));
           scrollController.scrollTo(
             index: i,
             duration: const Duration(milliseconds: 300),
@@ -145,25 +127,81 @@ class ListenCubit extends Cubit<ListenState> {
     }
   }
 
-  Future<void> togglePlayPause() async {
-    if (state.isPlaying) {
-      await _audioPlayer.pause();
-      emit(state.copyWith(isPlaying: false));
-    } else {
-      final urlOrAsset = state.songUrl!;
-      if (urlOrAsset.startsWith('http')) {
+  Future<void> setPlaybackRate(double rate) async {
+    await _audioPlayer.setPlaybackRate(rate);
+    emit(state.copyWith(playbackRate: rate));
+  }
+
+  void increaseFontSize() {
+    emit(state.copyWith(fontSize: state.fontSize + 1.0));
+  }
+
+  void decreaseFontSize() {
+    emit(state.copyWith(fontSize: (state.fontSize - 1.0).clamp(10.0, 30.0)));
+  }
+
+  void resetFontSize() {
+    emit(state.copyWith(fontSize: 14.0));
+  }
+
+  /// Preload audio source to get duration before playback
+  Future<void> _preloadAudio(String songUrl) async {
+    try {
+      Source source;
+      if (songUrl.startsWith('http')) {
         final cache = Cache();
-        final cachedFile = await cache.load(urlOrAsset);
-        if (cachedFile != null) {
-          await _audioPlayer.play(DeviceFileSource(cachedFile.path));
-        } else {
-          await _audioPlayer.play(UrlSource(urlOrAsset));
-          cache.load(urlOrAsset);
-        }
+        final cachedFile = await cache.load(songUrl);
+        source = cachedFile != null
+            ? DeviceFileSource(cachedFile.path)
+            : UrlSource(songUrl);
       } else {
-        await _audioPlayer.play(AssetSource(urlOrAsset));
+        source = AssetSource(songUrl);
       }
-      emit(state.copyWith(isPlaying: true));
+
+      // Set source without playing to get duration
+      await _audioPlayer.setSource(source);
+
+      // Wait a bit for duration to be available (onDurationChanged will fire)
+      await Future.delayed(const Duration(milliseconds: 100));
+
+      // Get duration directly if available
+      final duration = await _audioPlayer.getDuration();
+      if (duration != null) {
+        emit(state.copyWith(duration: duration));
+      }
+    } catch (e) {
+      Fimber.e('Error preloading audio: $e');
+      // Duration will be set when playback starts via onDurationChanged
+    }
+  }
+
+  Future<void> togglePlayPause() async {
+    final currentState = state;
+    if (currentState.songUrl == null) return;
+
+    if (currentState.isPlaying) {
+      await _audioPlayer.pause();
+      emit(currentState.copyWith(isPlaying: false));
+    } else {
+      // Try to resume if source is already set, otherwise play with source
+      try {
+        await _audioPlayer.resume();
+      } catch (e) {
+        // If resume fails, source might not be set yet, set it and play
+        final songUrl = currentState.songUrl!;
+        Source source;
+        if (songUrl.startsWith('http')) {
+          final cache = Cache();
+          final cachedFile = await cache.load(songUrl);
+          source = cachedFile != null
+              ? DeviceFileSource(cachedFile.path)
+              : UrlSource(songUrl);
+        } else {
+          source = AssetSource(songUrl);
+        }
+        await _audioPlayer.play(source);
+      }
+      emit(currentState.copyWith(isPlaying: true));
     }
   }
 
@@ -173,8 +211,13 @@ class ListenCubit extends Cubit<ListenState> {
   }
 
   Future<void> jumpToSubtitle(int index) async {
-    if (index < 0 || index >= state.subtitles.length) return;
-    await seekTo(state.subtitles[index].start);
+    final currentState = state;
+    if (currentState.subtitles == null ||
+        index < 0 ||
+        index >= currentState.subtitles!.length) {
+      return;
+    }
+    await seekTo(currentState.subtitles![index].start);
     scrollController.scrollTo(
       index: index,
       duration: const Duration(milliseconds: 300),
@@ -183,14 +226,20 @@ class ListenCubit extends Cubit<ListenState> {
   }
 
   Future<void> nextLine() async {
-    final next = state.currentIndex + 1;
-    if (next < state.subtitles.length) {
+    final currentState = state;
+    if (currentState.subtitles == null) return;
+
+    final next = currentState.currentIndex + 1;
+    if (next < currentState.subtitles!.length) {
       await jumpToSubtitle(next);
     }
   }
 
   Future<void> previousLine() async {
-    final prev = state.currentIndex - 1;
+    final currentState = state;
+    if (currentState.subtitles == null) return;
+
+    final prev = currentState.currentIndex - 1;
     if (prev >= 0) {
       await jumpToSubtitle(prev);
     }
@@ -198,13 +247,15 @@ class ListenCubit extends Cubit<ListenState> {
 
   Future<void> playLine(int index) async {
     await jumpToSubtitle(index);
-    if (!state.isPlaying) {
+    final currentState = state;
+    if (currentState.subtitles != null && !currentState.isPlaying) {
       await togglePlayPause();
     }
   }
 
   @override
   Future<void> close() {
+    _isInitialized = false;
     _audioPlayer.dispose();
     return super.close();
   }

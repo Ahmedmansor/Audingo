@@ -29,8 +29,10 @@ class EducationListViewItem extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.grey[700],
                       borderRadius: BorderRadius.circular(16),
-                      image: DecorationImage(
-                          image: AssetImage(image), fit: BoxFit.cover),
+                      image: image.isNotEmpty
+                          ? DecorationImage(
+                              image: NetworkImage(image), fit: BoxFit.cover)
+                          : null,
                     ),
                     height: 250,
                     width: 500),

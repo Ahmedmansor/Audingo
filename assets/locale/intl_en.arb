@@ -530,5 +530,7 @@
   "decrease": "Decrease",
   "defaultText": "DefaultText",
   "fontSize": "Font Size {fontSize}",
-  "examples": "Examples:"
+  "examples": "Examples:",
+  "errorLoadingSubtitles": "Error loading subtitles",
+  "retry": " Retry"
 }

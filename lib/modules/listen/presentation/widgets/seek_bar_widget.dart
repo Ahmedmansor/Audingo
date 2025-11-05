@@ -15,12 +15,23 @@ class SeekBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final positionMs = position.inMilliseconds.toDouble();
+    final durationMs = duration.inMilliseconds.toDouble();
+
+    // Only show slider when duration is known (real duration)
+    if (durationMs == 0) {
+      return const SizedBox.shrink();
+    }
+
+    // Clamp position to be within valid range
+    final clampedPosition = positionMs.clamp(0.0, durationMs);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Slider(
-        value: position.inMilliseconds.toDouble(),
+        value: clampedPosition,
         min: 0.0,
-        max: duration.inMilliseconds.toDouble(),
+        max: durationMs,
         onChanged: (double value) {
           final newPos = Duration(milliseconds: value.toInt());
           cubit.seekTo(newPos);

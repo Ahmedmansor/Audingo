@@ -1,3 +1,8 @@
+//       what the difference between "https://drive.google.com/file/d/1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4"
+// // and the url you brovided "https://drive.google.com/uc?export=download&id=1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4"
+// // this is the full url "https://drive.google.com/file/d/1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4/view?usp=drive_link"
+// // please difine the difference in datail please ?
+
 class EducationItemModel {
   final String title;
   final String image;
@@ -28,10 +33,6 @@ List<EducationItemModel> englishSongs = [
 
     // songName: 'songs/Heartstrings and Goodbyes.mp3',
 
-//       what the difference between "https://drive.google.com/file/d/1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4"
-// // and the url you brovided "https://drive.google.com/uc?export=download&id=1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4"
-// // this is the full url "https://drive.google.com/file/d/1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4/view?usp=drive_link"
-// // please difine the difference in datail please ?
     songUrl:
         'https://drive.google.com/uc?export=download&id=1j0lQ6uNZU_8OCBNly7dAccoanuXf-AQ4',
 

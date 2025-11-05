@@ -14,6 +14,7 @@ class LyricsItemRow extends StatefulWidget {
   final Subtitle subtitle;
   final int index;
   final int currentIndex;
+  final double fontSize;
   final ListenCubit cubit;
 
   const LyricsItemRow({
@@ -21,6 +22,7 @@ class LyricsItemRow extends StatefulWidget {
     required this.subtitle,
     required this.index,
     required this.currentIndex,
+    required this.fontSize,
     required this.cubit,
   });
 
@@ -113,7 +115,7 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
                             '$word ',
                             key: key,
                             style: TextStyle(
-                              fontSize: widget.cubit.state.fontSize,
+                              fontSize: widget.fontSize,
                               fontWeight: FontWeight
                                   .bold, // Always bold for vocabulary words
                               color: isActive
@@ -131,7 +133,7 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
                       return TextSpan(
                         text: '$word ',
                         style: TextStyle(
-                          fontSize: widget.cubit.state.fontSize,
+                          fontSize: widget.fontSize,
                           fontWeight:
                               isActive ? FontWeight.bold : FontWeight.w100,
                           color: isActive

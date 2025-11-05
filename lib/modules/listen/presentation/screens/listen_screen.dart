@@ -1,4 +1,6 @@
 import 'package:audingo/common/widgets/components/screen_app_bar.dart';
+import 'package:audingo/core/di/di.dart';
+import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/listen/presentation/cubits/listen_cubit.dart';
 import 'package:audingo/modules/listen/presentation/widgets/audio_controls_widget.dart';
 import 'package:audingo/modules/listen/presentation/widgets/grammar_button.dart';
@@ -6,6 +8,7 @@ import 'package:audingo/modules/listen/presentation/widgets/lyrics_item_row.dart
 import 'package:audingo/modules/listen/presentation/widgets/seek_bar_widget.dart';
 import 'package:audingo/modules/listen/presentation/widgets/translation_button.dart';
 import 'package:audingo/modules/listen/presentation/widgets/vocabulary_bubble_widget.dart';
+import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -13,9 +16,12 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 class ListenArgs {
   final String? title;
   final String songUrl;
-  final String subtitleFile;
-  const ListenArgs(
-      {this.title, required this.songUrl, required this.subtitleFile});
+  final String educationItemId;
+  const ListenArgs({
+    this.title,
+    required this.songUrl,
+    required this.educationItemId,
+  });
 }
 
 class ListenScreen extends StatelessWidget {
@@ -28,10 +34,12 @@ class ListenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ListenCubit(
+      create: (context) => getIt<ListenCubit>()
+        ..initializeWithArgs(
           songUrl: args.songUrl,
-          subtitleFile: args.subtitleFile,
-          title: args.title),
+          educationItemId: args.educationItemId,
+          title: args.title,
+        ),
       child: Scaffold(
         appBar: ScreenAppBar(
           args.title ?? '',
@@ -39,21 +47,62 @@ class ListenScreen extends StatelessWidget {
         ),
         body: BlocBuilder<ListenCubit, ListenState>(
           builder: (context, state) {
-            final cubit = context.read<ListenCubit>();
             if (state.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
             }
-            if (state.errorMessage != null) {
+
+            if (state.hasError) {
               return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    state.errorMessage!,
-                    textAlign: TextAlign.center,
-                  ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 64,
+                      color: Colors.red.shade300,
+                    ),
+                    Gaps.dp16,
+                    Text(
+                      Localization.keys.errorLoadingSubtitles,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Gaps.dp8,
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Text(
+                        state.errorMessage ?? Localization.keys.unknownError,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    Gaps.dp24,
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<ListenCubit>().loadSubtitles(
+                              songUrl: args.songUrl,
+                              educationItemId: args.educationItemId,
+                              title: args.title,
+                            );
+                      },
+                      child: Text(
+                        Localization.keys.retry,
+                      ),
+                    ),
+                  ],
                 ),
               );
             }
+
+            final subtitles = state.subtitles;
+            if (subtitles == null || subtitles.isEmpty) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+
+            final cubit = context.read<ListenCubit>();
             return Column(
               children: [
                 // Lyrics Display
@@ -70,13 +119,14 @@ class ListenScreen extends StatelessWidget {
                       return false;
                     },
                     child: ScrollablePositionedList.builder(
-                      itemCount: state.subtitles.length,
+                      itemCount: subtitles.length,
                       itemScrollController: cubit.scrollController,
                       itemBuilder: (context, index) {
                         return LyricsItemRow(
-                          subtitle: state.subtitles[index],
+                          subtitle: subtitles[index],
                           index: index,
                           currentIndex: state.currentIndex,
+                          fontSize: state.fontSize,
                           cubit: cubit,
                         );
                       },

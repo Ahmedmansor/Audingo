@@ -18,11 +18,13 @@ class Vocabulary {
     return Vocabulary(
       word: json['word'] as String,
       arabic: json['arabic'] as String,
-      pronunciation: json['pronunciation'] as String,
+      pronunciation: json['pronunciation'] as String? ?? '',
       examples: json['examples'] != null
-          ? (json['examples'] as List<dynamic>)
-              .map((e) => e.toString())
-              .toList()
+          ? (json['examples'] is List
+              ? (json['examples'] as List<dynamic>)
+                  .map((e) => e.toString())
+                  .toList()
+              : [json['examples'].toString()])
           : null,
     );
   }

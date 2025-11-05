@@ -523,6 +523,7 @@
   "decrease": "انخفاض",
   "defaultText": "النص الافتراضي",
   "fontSize": "حجم الخط {fontSize}",
-    "examples":"أمثلة:"
-
+  "examples": "أمثلة:",
+  "errorLoadingSubtitles": "حدث خطأ أثناء تحميل الترجمة",
+  "retry": "حاول مرة اخرى"
 }

@@ -100,7 +100,7 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                   ),
                 ),
                 Gaps.dp2,
-                if (subtitleFile != null)
+                if (songName != null && subtitleFile != null)
                   Expanded(
                     child: CustomQuizButton(
                       textColor: Colors.black,
@@ -110,11 +110,17 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                       ),
                       text: Localization.keys.listen,
                       onTap: () {
+                        // Extract educationItemId from subtitleFile (format: "supabase://{id}")
+                        final educationItemId =
+                            subtitleFile!.startsWith('supabase://')
+                                ? subtitleFile!.replaceFirst('supabase://', '')
+                                : subtitleFile!;
+
                         ListenRoute(
                           $extra: ListenArgs(
                             title: title,
                             songUrl: songName!,
-                            subtitleFile: subtitleFile!,
+                            educationItemId: educationItemId,
                           ),
                         ).push(context);
                       },
