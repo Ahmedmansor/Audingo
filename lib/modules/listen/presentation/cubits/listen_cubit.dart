@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -24,6 +25,11 @@ class ListenCubit extends Cubit<ListenState> {
   final ItemScrollController scrollController;
   bool _isInitialized = false;
 
+  // Store stream subscriptions to properly dispose them
+  StreamSubscription<Duration>? _positionSubscription;
+  StreamSubscription<Duration>? _durationSubscription;
+  StreamSubscription<PlayerState>? _playerStateSubscription;
+
   /// Initialize the cubit with song and subtitle data
   Future<void> initializeWithArgs({
     required String songUrl,
@@ -40,12 +46,14 @@ class ListenCubit extends Cubit<ListenState> {
 
     emit(state.copyWith(isLoading: true, hasError: false, errorMessage: null));
 
-    // Set up audio player listeners only once
-    _audioPlayer.onPositionChanged.listen(_onAudioPositionChanged);
-    _audioPlayer.onDurationChanged.listen((duration) {
+    // Set up audio player listeners only once and store subscriptions
+    _positionSubscription =
+        _audioPlayer.onPositionChanged.listen(_onAudioPositionChanged);
+    _durationSubscription = _audioPlayer.onDurationChanged.listen((duration) {
       emit(state.copyWith(duration: duration));
     });
-    _audioPlayer.onPlayerStateChanged.listen((playerState) {
+    _playerStateSubscription =
+        _audioPlayer.onPlayerStateChanged.listen((playerState) {
       final isPlaying = playerState == PlayerState.playing;
       emit(state.copyWith(isPlaying: isPlaying));
     });
@@ -256,7 +264,21 @@ class ListenCubit extends Cubit<ListenState> {
   @override
   Future<void> close() {
     _isInitialized = false;
+
+    // Cancel all stream subscriptions
+    _positionSubscription?.cancel();
+    _durationSubscription?.cancel();
+    _playerStateSubscription?.cancel();
+    _positionSubscription = null;
+    _durationSubscription = null;
+    _playerStateSubscription = null;
+
+    // Dispose audio player
     _audioPlayer.dispose();
+
+    // ItemScrollController doesn't need explicit disposal, but we can clear it
+    // Note: ScrollablePositionedList handles controller disposal
+
     return super.close();
   }
 }

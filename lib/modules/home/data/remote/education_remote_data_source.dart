@@ -8,4 +8,13 @@ abstract class EducationRemoteDataSource {
 
   /// Get a single education item by ID from Supabase
   Result<EducationItemDto> getEducationItemById(String id);
+
+  /// Get education items filtered by category
+  Result<List<EducationItemDto>> getEducationItemsByCategory(String category);
+
+  /// Get education items filtered by category and level tag
+  Result<List<EducationItemDto>> getEducationItemsByCategoryAndLevel(
+    String category,
+    String levelTag,
+  );
 }

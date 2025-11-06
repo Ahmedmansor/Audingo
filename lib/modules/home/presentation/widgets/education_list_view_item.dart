@@ -215,7 +215,7 @@ class LevelsOfTheAudio extends StatelessWidget {
           Text(
             alphabet,
             style: const TextStyle(
-              fontSize: 10,
+              fontSize: 8,
               fontWeight: FontWeight.bold,
               color: Colors.white,
               letterSpacing: 0.3,
@@ -235,7 +235,7 @@ class LevelsOfTheAudio extends StatelessWidget {
             child: Text(
               levelValue.toString(),
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 8,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),

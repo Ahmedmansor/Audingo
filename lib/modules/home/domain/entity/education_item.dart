@@ -13,6 +13,9 @@ class EducationItem with _$EducationItem {
     String? videoId,
     Map<String, String>?
         level, // Level distribution: {"A1": "5%", "A2": "10%", ...}
+    String? category, // Content type: "song", "listening_time", etc.
+    String?
+        levelTag, // Primary CEFR level tag: "A1", "A2", "B1", "B2" (for filtering)
     required List<VocabularyWord> vocabularyWords,
     required List<String> questions,
     required List<String> answers,

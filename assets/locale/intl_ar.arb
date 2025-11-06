@@ -525,5 +525,16 @@
   "fontSize": "حجم الخط {fontSize}",
   "examples": "أمثلة:",
   "errorLoadingSubtitles": "حدث خطأ أثناء تحميل الترجمة",
-  "retry": "حاول مرة اخرى"
+  "retry": "حاول مرة اخرى",
+  "chooseYourLevelForCategory": "اختر مستواك لـ {category}",
+  "selectLevel": "أختر مستوى",
+  "noItemsFound": "لم يتم العثور على عناصر لـ {category} على المستوى {levelTag}",
+  "errorLoadingContent": "حدث خطأ أثناء تحميل المحتوى",
+  "allSongs": "كل الأغاني",
+  "noSongsAvailable": "لا توجد أغاني متاحة",
+  "discover": "اكتشف",
+  "learnWithMusic": "تعلم بالموسيقى 🎵",
+  "errorLoadingEducationItems": "حدث خطأ أثناء تحميل العناصر التعليمية",
+  "listeningTime": "وقت الاستماع",
+  "practiceYourListeningSkillsWithAudioContent": "مارس مهارات الاستماع لديك باستخدام المحتوى الصوتي"
 }

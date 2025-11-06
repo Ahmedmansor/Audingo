@@ -1,5 +1,6 @@
 import 'package:audingo/app/navigation/routes.dart';
 import 'package:audingo/modules/home/domain/entity/education_item_model.dart';
+import 'package:audingo/modules/home/presentation/screens/see_all_songs_screen.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/home/presentation/widgets/education_list_view_item.dart';
 import 'package:audingo/modules/home/presentation/widgets/title_and_see_all_bar_widget.dart';
@@ -24,14 +25,14 @@ class SongsAndLyricsInDiscoverScreenView extends StatelessWidget {
     return Column(
       children: [
         TitleAndSeeAllBarWidget(
-            title: text,
-            onTap: () {
-              // NavigationUtils.goTo(
-              //           //     context,
-              //           //     SeeAllEducationScreen(
-              //           //       educationItems: educationItemsModel,
-              //           //     ));
-            }),
+          title: text,
+          onTap: () {
+            // Navigate to See All Songs screen
+            SeeAllSongsRoute(
+              $extra: SeeAllSongsArgs(educationItems: educationItemsModel),
+            ).push(context);
+          },
+        ),
         Gaps.dp16,
         SizedBox(
           // Height for 1:1 aspect ratio items (280px width + title space ~60px)
@@ -58,8 +59,6 @@ class SongsAndLyricsInDiscoverScreenView extends StatelessWidget {
                     songUrl: educationItemsModel[index].songUrl,
                   );
 
-                  // Navigate using GoRouter
-                  // GoRouter.of(context).push('/words_translation', extra: args);
                   WordsTranslationRoute($extra: args).push(context);
 
                   singleEducationNavigateToCubit.clearSelectedQuestions();

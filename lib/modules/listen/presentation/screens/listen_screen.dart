@@ -34,12 +34,15 @@ class ListenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<ListenCubit>()
-        ..initializeWithArgs(
+      create: (context) {
+        final cubit = getIt<ListenCubit>();
+        cubit.initializeWithArgs(
           songUrl: args.songUrl,
           educationItemId: args.educationItemId,
           title: args.title,
-        ),
+        );
+        return cubit;
+      },
       child: Scaffold(
         appBar: ScreenAppBar(
           args.title ?? '',
@@ -121,13 +124,18 @@ class ListenScreen extends StatelessWidget {
                     child: ScrollablePositionedList.builder(
                       itemCount: subtitles.length,
                       itemScrollController: cubit.scrollController,
+                      itemPositionsListener: ItemPositionsListener.create(),
                       itemBuilder: (context, index) {
-                        return LyricsItemRow(
-                          subtitle: subtitles[index],
-                          index: index,
-                          currentIndex: state.currentIndex,
-                          fontSize: state.fontSize,
-                          cubit: cubit,
+                        return SizedBox(
+                          width: double.infinity,
+                          child: LyricsItemRow(
+                            key: ValueKey('lyrics_row_$index'),
+                            subtitle: subtitles[index],
+                            index: index,
+                            currentIndex: state.currentIndex,
+                            fontSize: state.fontSize,
+                            cubit: cubit,
+                          ),
                         );
                       },
                     ),

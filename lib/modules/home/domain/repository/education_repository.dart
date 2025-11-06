@@ -9,4 +9,13 @@ abstract class EducationRepository {
 
   /// Get a single education item by ID
   Result<EducationItem> getEducationItemById(String id);
+
+  /// Get education items filtered by category
+  Result<List<EducationItem>> getEducationItemsByCategory(String category);
+
+  /// Get education items filtered by category and level tag
+  Result<List<EducationItem>> getEducationItemsByCategoryAndLevel(
+    String category,
+    String levelTag,
+  );
 }

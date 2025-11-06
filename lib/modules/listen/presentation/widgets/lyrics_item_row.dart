@@ -31,9 +31,18 @@ class LyricsItemRow extends StatefulWidget {
 }
 
 class _LyricsItemRowState extends State<LyricsItemRow> {
+  // State management
   final Map<String, GlobalKey> _wordKeys = {};
   final Map<String, Vocabulary> _vocabularyMap = {};
   Vocabulary? _selectedVocabulary;
+  GlobalKey? _selectedVocabularyKey;
+  bool _keysInitialized = false;
+
+  // Unique instance ID to prevent key conflicts across widget instances
+  late final String _instanceId =
+      '${widget.index}_${DateTime.now().microsecondsSinceEpoch}';
+
+  // Lifecycle methods
 
   @override
   void initState() {
@@ -41,20 +50,47 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
     _initializeVocabulary();
   }
 
-  void _initializeVocabulary() {
-    if (widget.subtitle.vocabulary != null) {
-      for (final vocab in widget.subtitle.vocabulary!) {
-        // Create a normalized key for matching (lowercase, no punctuation)
-        final normalizedWord = _normalizeWord(vocab.word);
-        _vocabularyMap[normalizedWord] = vocab;
-        // Create a unique key for each vocabulary word
-        _wordKeys[vocab.word] = GlobalKey();
-      }
+  @override
+  void didUpdateWidget(LyricsItemRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.subtitle != widget.subtitle) {
+      _resetVocabulary();
+      _initializeVocabulary();
     }
   }
 
+  @override
+  void dispose() {
+    _wordKeys.clear();
+    _vocabularyMap.clear();
+    super.dispose();
+  }
+
+  // Vocabulary initialization
+  void _resetVocabulary() {
+    _wordKeys.clear();
+    _vocabularyMap.clear();
+    _keysInitialized = false;
+  }
+
+  void _initializeVocabulary() {
+    if (_keysInitialized) return;
+
+    final vocabulary = widget.subtitle.vocabulary;
+    if (vocabulary == null) {
+      _keysInitialized = true;
+      return;
+    }
+
+    for (final vocab in vocabulary) {
+      final normalizedWord = _normalizeWord(vocab.word);
+      _vocabularyMap[normalizedWord] = vocab;
+    }
+    _keysInitialized = true;
+  }
+
+  // Word processing helpers
   String _normalizeWord(String word) {
-    // Remove punctuation and convert to lowercase for matching
     return word.toLowerCase().replaceAll(RegExp(r'[^\w\s]'), '');
   }
 
@@ -63,16 +99,94 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
     return _vocabularyMap[normalizedWord];
   }
 
+  String _getUniqueWordKey(String word) => '${_instanceId}_$word';
+
+  GlobalKey _getOrCreateWordKey(String uniqueKeyId) {
+    return _wordKeys.putIfAbsent(
+      uniqueKeyId,
+      () => GlobalKey(debugLabel: uniqueKeyId),
+    );
+  }
+
+  // Vocabulary bubble handling
   void _onVocabularyWordTap(Vocabulary vocabulary, GlobalKey key) {
     setState(() {
       _selectedVocabulary = vocabulary;
+      _selectedVocabularyKey = key;
     });
-    // Hide other bubbles first
     VocabularyBubbleWidget.hideAllVocabularyBubbles();
-    // Show vocabulary bubble
-    _showVocabularyBubble(vocabulary, key);
   }
 
+  void _dismissVocabularyBubble() {
+    setState(() {
+      _selectedVocabulary = null;
+      _selectedVocabularyKey = null;
+    });
+  }
+
+  // Text span builders
+  InlineSpan _buildTextSpan(String word, int wordIndex, bool isActive) {
+    final cleanWord = word.replaceAll(RegExp(r'[^\w\s]'), '');
+    final vocabulary = _findVocabularyForWord(cleanWord);
+
+    if (vocabulary != null) {
+      return _buildVocabularyTextSpan(word, vocabulary, wordIndex, isActive);
+    } else {
+      return _buildRegularTextSpan(word, isActive);
+    }
+  }
+
+  WidgetSpan _buildVocabularyTextSpan(
+    String word,
+    Vocabulary vocabulary,
+    int wordIndex,
+    bool isActive,
+  ) {
+    final uniqueKeyId = '${_getUniqueWordKey(vocabulary.word)}_pos$wordIndex';
+    final key = _getOrCreateWordKey(uniqueKeyId);
+
+    return WidgetSpan(
+      alignment: PlaceholderAlignment.baseline,
+      baseline: TextBaseline.alphabetic,
+      child: GestureDetector(
+        onTap: () => _onVocabularyWordTap(vocabulary, key),
+        child: Text(
+          '$word ',
+          key: key,
+          style: _getVocabularyTextStyle(isActive),
+        ),
+      ),
+    );
+  }
+
+  TextSpan _buildRegularTextSpan(String word, bool isActive) {
+    return TextSpan(
+      text: '$word ',
+      style: _getRegularTextStyle(isActive),
+    );
+  }
+
+  // Text styles
+  TextStyle _getVocabularyTextStyle(bool isActive) {
+    return TextStyle(
+      fontSize: widget.fontSize,
+      fontWeight: FontWeight.bold,
+      color: isActive ? Colors.white : AppColors.primary.withOpacity(0.5),
+      decoration: TextDecoration.underline,
+      decorationColor: AppColors.primary,
+      decorationThickness: 1.5,
+    );
+  }
+
+  TextStyle _getRegularTextStyle(bool isActive) {
+    return TextStyle(
+      fontSize: widget.fontSize,
+      fontWeight: isActive ? FontWeight.bold : FontWeight.w100,
+      color: isActive ? Colors.white : AppColors.primary.withOpacity(0.5),
+    );
+  }
+
+  // Build methods
   @override
   Widget build(BuildContext context) {
     final isActive = widget.currentIndex == widget.index;
@@ -82,72 +196,9 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-              onTap: () => widget.cubit.playLine(widget.index),
-              child: SvgAsset(
-                ImagePaths.icPlay,
-                iconSize: 20,
-                color: isActive ? AppColors.primary : AppColors.greyForText,
-              )),
+          _buildPlayButton(isActive),
           Gaps.dp8,
-          Expanded(
-            child: GestureDetector(
-              onTap: () => widget.cubit.jumpToSubtitle(widget.index),
-              child: RichText(
-                text: TextSpan(
-                  children: widget.subtitle.text.split(' ').map((word) {
-                    final cleanWord = word.replaceAll(RegExp(r'[^\w\s]'), '');
-                    final vocabulary = _findVocabularyForWord(cleanWord);
-
-                    if (vocabulary != null) {
-                      // This is a vocabulary word - underline it and make it clickable
-                      final key = _wordKeys[vocabulary.word] ?? GlobalKey();
-                      _wordKeys[vocabulary.word] = key;
-
-                      return WidgetSpan(
-                        alignment: PlaceholderAlignment.baseline,
-                        baseline: TextBaseline.alphabetic,
-                        child: GestureDetector(
-                          onTap: () {
-                            _onVocabularyWordTap(vocabulary, key);
-                          },
-                          child: Text(
-                            '$word ',
-                            key: key,
-                            style: TextStyle(
-                              fontSize: widget.fontSize,
-                              fontWeight: FontWeight
-                                  .bold, // Always bold for vocabulary words
-                              color: isActive
-                                  ? Colors.white
-                                  : AppColors.primary.withOpacity(0.5),
-                              decoration: TextDecoration.underline,
-                              decorationColor: AppColors.primary,
-                              decorationThickness: 1.5, // Single underline
-                            ),
-                          ),
-                        ),
-                      );
-                    } else {
-                      // Regular word - no underline
-                      return TextSpan(
-                        text: '$word ',
-                        style: TextStyle(
-                          fontSize: widget.fontSize,
-                          fontWeight:
-                              isActive ? FontWeight.bold : FontWeight.w100,
-                          color: isActive
-                              ? Colors.white
-                              : AppColors.primary.withOpacity(0.5),
-                        ),
-                      );
-                    }
-                  }).toList(),
-                ),
-              ),
-            ),
-          ),
-          //icGrammar icon
+          _buildLyricsText(isActive),
           Gaps.dp8,
           TranslationButton(
             subtitle: widget.subtitle,
@@ -158,38 +209,57 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
             subtitle: widget.subtitle,
             cubit: widget.cubit,
           ),
-          // Create vocabulary bubble widget offstage when needed
-          // It manages its own overlay
-          Offstage(
-            child: _selectedVocabulary != null &&
-                    _wordKeys.containsKey(_selectedVocabulary!.word)
-                ? VocabularyBubbleWidget(
-                    vocabulary: _selectedVocabulary!,
-                    wordKey: _wordKeys[_selectedVocabulary!.word]!,
-                    cubit: widget.cubit,
-                    onDismiss: () {
-                      // Reset state when bubble is dismissed
-                      setState(() {
-                        _selectedVocabulary = null;
-                      });
-                    },
-                  )
-                : const SizedBox.shrink(),
-          ),
+          _buildVocabularyBubble(),
         ],
       ),
     );
   }
 
-  void _showVocabularyBubble(Vocabulary vocabulary, GlobalKey key) {
-    // VocabularyBubbleWidget manages its own overlay
-    // We just need to create it in the widget tree (offstage) so it has context
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _wordKeys.containsKey(vocabulary.word)) {
-        setState(() {
-          // The widget will be created in build method if needed
-        });
-      }
-    });
+  Widget _buildPlayButton(bool isActive) {
+    return GestureDetector(
+      onTap: () => widget.cubit.playLine(widget.index),
+      child: SvgAsset(
+        ImagePaths.icPlay,
+        iconSize: 20,
+        color: isActive ? AppColors.primary : AppColors.greyForText,
+      ),
+    );
+  }
+
+  Widget _buildLyricsText(bool isActive) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => widget.cubit.jumpToSubtitle(widget.index),
+        child: RichText(
+          text: TextSpan(
+            children: widget.subtitle.text
+                .split(' ')
+                .asMap()
+                .entries
+                .map((entry) => _buildTextSpan(
+                      entry.value,
+                      entry.key,
+                      isActive,
+                    ))
+                .toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVocabularyBubble() {
+    if (_selectedVocabulary == null || _selectedVocabularyKey == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Offstage(
+      child: VocabularyBubbleWidget(
+        vocabulary: _selectedVocabulary!,
+        wordKey: _selectedVocabularyKey!,
+        cubit: widget.cubit,
+        onDismiss: _dismissVocabularyBubble,
+      ),
+    );
   }
 }

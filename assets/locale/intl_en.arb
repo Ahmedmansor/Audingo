@@ -532,5 +532,16 @@
   "fontSize": "Font Size {fontSize}",
   "examples": "Examples:",
   "errorLoadingSubtitles": "Error loading subtitles",
-  "retry": " Retry"
+  "retry": " Retry",
+  "chooseYourLevelForCategory": "Choose your level for {category}",
+  "selectLevel": "Select Level",
+  "noItemsFound": "No items found for {category} at level {levelTag}",
+  "errorLoadingContent": "Error loading content",
+  "allSongs":"All Songs",
+  "noSongsAvailable":"No songs available",
+  "discover":"Discover",
+  "learnWithMusic":"Learn with Music 🎵",
+  "errorLoadingEducationItems":"Error loading education items",
+  "listeningTime":"Listening Time",
+  "practiceYourListeningSkillsWithAudioContent":"Practice your listening skills with audio content"
 }

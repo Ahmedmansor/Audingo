@@ -13,10 +13,12 @@
 CREATE TABLE IF NOT EXISTS education_items (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
-    image TEXT NOT NULL,
+    image TEXT,
     song_url TEXT NOT NULL,
     video_id TEXT,
     level JSONB, -- Stores level distribution like: {"A1": "5%", "A2": "10%", ...}
+    category TEXT, -- Content type: "song", "listening_time", etc.
+    level_tag TEXT, -- Primary CEFR level tag: "A1", "A2", "B1", "B2" (for filtering)
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );

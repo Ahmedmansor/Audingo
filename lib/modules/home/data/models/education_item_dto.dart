@@ -13,6 +13,9 @@ class EducationItemDto {
   @JsonKey(name: 'video_id')
   final String? videoId;
   final Map<String, dynamic>? level;
+  final String? category;
+  @JsonKey(name: 'level_tag')
+  final String? levelTag;
   @JsonKey(name: 'vocabulary_words')
   final List<VocabularyWordDto>? vocabularyWords;
   @JsonKey(name: 'quiz_items')
@@ -25,6 +28,8 @@ class EducationItemDto {
     required this.songUrl,
     this.videoId,
     this.level,
+    this.category,
+    this.levelTag,
     this.vocabularyWords,
     this.quizItems,
   });
@@ -36,8 +41,9 @@ class EducationItemDto {
 
   /// Convert DTO to domain entity
   EducationItem toDomain() {
-    final levelMap = level?.map((key, value) => MapEntry(key, value.toString()));
-    
+    final levelMap =
+        level?.map((key, value) => MapEntry(key, value.toString()));
+
     return EducationItem(
       id: id,
       title: title,
@@ -45,14 +51,17 @@ class EducationItemDto {
       songUrl: songUrl,
       videoId: videoId,
       level: levelMap,
+      category: category,
+      levelTag: levelTag,
       vocabularyWords: vocabularyWords
-          ?.map((vw) => VocabularyWord(
-                id: vw.id,
-                arabic: vw.arabic,
-                english: vw.english,
-                example: vw.example,
-              ))
-          .toList() ?? [],
+              ?.map((vw) => VocabularyWord(
+                    id: vw.id,
+                    arabic: vw.arabic,
+                    english: vw.english,
+                    example: vw.example,
+                  ))
+              .toList() ??
+          [],
       questions: quizItems?.questions ?? [],
       answers: quizItems?.answers ?? [],
     );
@@ -96,4 +105,3 @@ class QuizItemsDto {
 
   Map<String, dynamic> toJson() => _$QuizItemsDtoToJson(this);
 }
-

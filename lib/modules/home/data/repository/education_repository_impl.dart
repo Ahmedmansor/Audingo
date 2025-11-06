@@ -29,5 +29,32 @@ class EducationRepositoryImpl implements EducationRepository {
       (dto) => Right(dto.toDomain()),
     );
   }
+
+  @override
+  Result<List<EducationItem>> getEducationItemsByCategory(
+      String category) async {
+    final result = await _remoteDataSource.getEducationItemsByCategory(category);
+    
+    return result.fold(
+      (failure) => Left(failure),
+      (dtos) => Right(dtos.map((dto) => dto.toDomain()).toList()),
+    );
+  }
+
+  @override
+  Result<List<EducationItem>> getEducationItemsByCategoryAndLevel(
+    String category,
+    String levelTag,
+  ) async {
+    final result = await _remoteDataSource.getEducationItemsByCategoryAndLevel(
+      category,
+      levelTag,
+    );
+    
+    return result.fold(
+      (failure) => Left(failure),
+      (dtos) => Right(dtos.map((dto) => dto.toDomain()).toList()),
+    );
+  }
 }
 
