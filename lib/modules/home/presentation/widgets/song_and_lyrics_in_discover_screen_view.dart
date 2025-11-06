@@ -34,10 +34,12 @@ class SongsAndLyricsInDiscoverScreenView extends StatelessWidget {
             }),
         Gaps.dp16,
         SizedBox(
+          // Height for 1:1 aspect ratio items (280px width + title space ~60px)
           height: 350,
           child: ListView.builder(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             itemCount: educationItemsModel.length,
             itemBuilder: (context, index) {
               return EducationListViewItem(

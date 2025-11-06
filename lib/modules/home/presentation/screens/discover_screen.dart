@@ -31,7 +31,8 @@ class DiscoverScreen extends StatelessWidget {
         centerTitle: false,
         shadowColor: AppColors.paleSlateGray.withAlpha(80),
         surfaceTintColor: Colors.transparent,
-        elevation: 1,
+        elevation: 2,
+        toolbarHeight: 60,
       ),
       body: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
@@ -49,15 +50,17 @@ class DiscoverScreen extends StatelessWidget {
                   .toList();
 
               return ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                 children: [
-                  Gaps.dp16,
+                  Gaps.dp24,
                   SongsAndLyricsInDiscoverScreenView(
                     singleEducationNavigateToCubit:
                         singleEducationNavigateToCubit,
                     text: 'Learn with Music 🎵',
                     educationItemsModel: educationItemsModel,
                   ),
+                  Gaps.dp32,
                 ],
               ).animate().fadeIn(duration: 600.ms, curve: Curves.easeIn);
             },
