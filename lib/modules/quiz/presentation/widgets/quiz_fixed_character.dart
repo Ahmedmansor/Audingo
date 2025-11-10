@@ -19,13 +19,13 @@ class QuizFixedCharacter extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             AppColors.primary,
-            AppColors.primary.withOpacity(0.8),
+            AppColors.primary.withAlpha(204),
           ],
         ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.3),
+            color: AppColors.primary.withAlpha(77),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -45,5 +45,3 @@ class QuizFixedCharacter extends StatelessWidget {
     );
   }
 }
-
-

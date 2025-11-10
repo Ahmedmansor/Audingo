@@ -40,6 +40,19 @@ class SvgAsset extends StatelessWidget {
       width: iconSize,
       colorFilter:
           color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
+      placeholderBuilder: (context) => SizedBox(
+        width: iconSize ?? 20,
+        height: iconSize ?? 20,
+        child: const Center(
+          child: SizedBox(
+            width: 12,
+            height: 12,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

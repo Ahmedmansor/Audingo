@@ -200,14 +200,23 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
           Gaps.dp8,
           _buildLyricsText(isActive),
           Gaps.dp8,
-          TranslationButton(
-            subtitle: widget.subtitle,
-            cubit: widget.cubit,
+          // Use SizedBox to reserve space for icons to prevent layout shift
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: TranslationButton(
+              subtitle: widget.subtitle,
+              cubit: widget.cubit,
+            ),
           ),
           Gaps.dp8,
-          GrammarButton(
-            subtitle: widget.subtitle,
-            cubit: widget.cubit,
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: GrammarButton(
+              subtitle: widget.subtitle,
+              cubit: widget.cubit,
+            ),
           ),
           _buildVocabularyBubble(),
         ],
@@ -216,12 +225,16 @@ class _LyricsItemRowState extends State<LyricsItemRow> {
   }
 
   Widget _buildPlayButton(bool isActive) {
-    return GestureDetector(
-      onTap: () => widget.cubit.playLine(widget.index),
-      child: SvgAsset(
-        ImagePaths.icPlay,
-        iconSize: 20,
-        color: isActive ? AppColors.primary : AppColors.greyForText,
+    return SizedBox(
+      width: 20,
+      height: 20,
+      child: GestureDetector(
+        onTap: () => widget.cubit.playLine(widget.index),
+        child: SvgAsset(
+          ImagePaths.icPlay,
+          iconSize: 20,
+          color: isActive ? AppColors.primary : AppColors.greyForText,
+        ),
       ),
     );
   }

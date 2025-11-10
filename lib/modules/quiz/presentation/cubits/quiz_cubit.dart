@@ -32,6 +32,7 @@ class QuizCubit extends Cubit<QuizState> {
           isIncorrect: false,
           showAnswer: false,
           isFinished: false,
+          currentLessonTitle: null,
         ));
 
   static QuizCubit get(context) => BlocProvider.of(context);
@@ -67,7 +68,7 @@ class QuizCubit extends Cubit<QuizState> {
 
   // Clear selected questions
   void clearSelectedQuestions() {
-    emit(const QuizState(
+    emit(QuizState(
       selectedQuestions: [],
       selectedAnswers: [],
       currentQuestionIndex: 0,
@@ -79,7 +80,35 @@ class QuizCubit extends Cubit<QuizState> {
       isIncorrect: false,
       showAnswer: false,
       isFinished: false,
+      currentLessonTitle: state.currentLessonTitle,
     ));
+  }
+
+  // Check if lesson has changed and clear selected questions if needed
+  void checkAndClearIfLessonChanged(String lessonTitle) {
+    if (state.currentLessonTitle != null &&
+        state.currentLessonTitle != lessonTitle) {
+      // Lesson has changed, clear selected questions
+      Fimber.d(
+          'Lesson changed from "${state.currentLessonTitle}" to "$lessonTitle". Clearing selected questions.');
+      emit(QuizState(
+        selectedQuestions: [],
+        selectedAnswers: [],
+        currentQuestionIndex: 0,
+        separatedChars: [],
+        controllers: [],
+        emptyIndexes: [],
+        focusNodes: [],
+        isCorrect: false,
+        isIncorrect: false,
+        showAnswer: false,
+        isFinished: false,
+        currentLessonTitle: lessonTitle,
+      ));
+    } else {
+      // Update current lesson title only
+      emit(state.copyWith(currentLessonTitle: lessonTitle));
+    }
   }
 
   // Get answers for selected questions
@@ -327,6 +356,7 @@ class QuizCubit extends Cubit<QuizState> {
       isIncorrect: false,
       showAnswer: false,
       isFinished: false,
+      currentLessonTitle: state.currentLessonTitle,
     ));
   }
 

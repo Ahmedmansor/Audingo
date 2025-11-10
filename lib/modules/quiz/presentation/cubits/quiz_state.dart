@@ -16,5 +16,6 @@ class QuizState with _$QuizState {
     required bool showAnswer,
     required bool isFinished,
     String? currentAnswer,
+    String? currentLessonTitle,
   }) = _QuizState;
 }

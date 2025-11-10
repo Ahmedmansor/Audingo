@@ -66,7 +66,7 @@ class QuizCharacterInputField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: Colors.white,
             letterSpacing: 1,
           ),
           decoration: const InputDecoration(

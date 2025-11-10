@@ -18,10 +18,17 @@ class QuizScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (bool didPop, dynamic result) {
+        if (!didPop) return;
+
         final cubit = QuizCubit.get(context);
-        cubit.resetQuiz();
-        debugPrint('Quiz reset on pop');
+        // Only reset if quiz is not finished (user pressed back button manually)
+        // If quiz is finished, let words_translation_screen handle the reset after celebration
+        if (!cubit.state.isFinished) {
+          cubit.resetQuiz();
+          debugPrint('Quiz reset on pop (user pressed back during quiz)');
+        }
+        // If quiz is finished, celebration will handle reset - no action needed here
       },
       child: Container(
         decoration: const BoxDecoration(
@@ -91,7 +98,9 @@ class CompleteStringQuizScreen extends StatelessWidget {
       listener: (context, state) {
         // Simple boolean checks instead of complex state.when()
         if (state.isFinished) {
-          cubit.resetQuiz();
+          debugPrint('QuizScreen: Quiz finished! Navigating back...');
+          // Navigate back without resetting quiz
+          // The words_translation_screen will handle showing celebration and resetting
           Navigator.pop(context);
         }
 

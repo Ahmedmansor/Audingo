@@ -1,4 +1,5 @@
 import 'package:audingo/app/navigation/routes.dart';
+import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/common/widgets/components/screen_app_bar.dart';
 import 'package:audingo/common/widgets/svg_asset.dart';
 import 'package:audingo/localization/localization.dart';
@@ -10,7 +11,8 @@ import 'package:audingo/resources/gaps.dart';
 import 'package:audingo/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lottie/lottie.dart';
+import 'package:dotlottie_loader/dotlottie_loader.dart';
+import 'package:lottie/lottie.dart' as lottie;
 
 class WordsTranslationArgs {
   final String title;
@@ -47,130 +49,173 @@ class WordsTranslationScreen extends StatefulWidget {
 
 class _WordsTranslationScreenState extends State<WordsTranslationScreen> {
   bool _showCelebration = false;
+  bool _hasShownCelebration = false;
 
   @override
   void initState() {
     super.initState();
-    // Check if we're returning from a completed quiz
+    // Check if lesson has changed and clear selected questions if needed
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final cubit = QuizCubit.get(context);
-      if (cubit.state.isFinished) {
+      cubit.checkAndClearIfLessonChanged(widget.args.title);
+    });
+  }
+
+  void _showCelebrationAnimation(QuizCubit cubit) {
+    if (_hasShownCelebration) return;
+
+    _hasShownCelebration = true;
+    setState(() {
+      _showCelebration = true;
+    });
+
+    // Hide celebration after 3 seconds and reset quiz
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
         setState(() {
-          _showCelebration = true;
+          _showCelebration = false;
         });
-        // Hide celebration after 3 seconds
-        Future.delayed(
-          const Duration(seconds: 3),
-          () {
-            if (mounted) {
-              setState(() {
-                _showCelebration = false;
-              });
-            }
-          },
-        );
+        // Reset quiz after celebration is hidden
+        cubit.resetQuiz();
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = QuizCubit.get(context);
-    return BlocListener<QuizCubit, QuizState>(
-      listener: (context, state) {
-        // Show celebration when returning from a completed quiz
-        if (state.isFinished && !_showCelebration) {
-          setState(() {
-            _showCelebration = true;
-          });
-          // Hide celebration after 3 seconds
-          Future.delayed(const Duration(seconds: 3), () {
-            if (mounted) {
-              setState(() {
-                _showCelebration = false;
-              });
+    final cubit = QuizCubit.get(context);
+    return BlocBuilder<QuizCubit, QuizState>(
+      builder: (context, state) {
+        // Check state on every build to catch quiz completion
+        // Use postFrameCallback to avoid setState during build
+        if (state.isFinished && !_hasShownCelebration) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && !_hasShownCelebration) {
+              _showCelebrationAnimation(cubit);
             }
           });
         }
-      },
-      child: Scaffold(
-        bottomNavigationBar: WordsTranslationBottomNavBar(
-          title: widget.args.title,
-          cubit: cubit,
-          allQuestionsList: widget.args.allQuestionsList,
-          allAnswersList: widget.args.allAnswersList,
-          videoId: widget.args.videoId,
-          subtitleFile: widget.args.subtitleFile,
-          songName: widget.args.songUrl,
-          ajEpisodeDetail: widget.args.ajEpisodeDetail,
-        ),
-        appBar: ScreenAppBar(
-          widget.args.title,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: IconButton(
-                onPressed: () => SettingsRoute().push(context),
-                icon: SvgAsset(
-                  ImagePaths.icSettings,
-                  color: Theme.of(context).iconTheme.color,
-                ),
-              ),
-            )
-          ],
-        ),
-        body: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: ListView.builder(
-                itemCount: widget.args.words.length,
-                itemBuilder: (context, index) {
-                  return WordTranslationListItem(
-                    words: widget.args.words,
-                    index: index,
-                  );
-                },
-              ),
-            ),
 
-            // Celebration overlay
-            if (_showCelebration)
-              Container(
-                color: Colors.black.withValues(alpha: 0.8),
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Lottie.asset(
-                        'assets/animation/Success_celebration.lottie',
-                        width: 200,
-                        height: 200,
-                        repeat: false,
-                      ),
-                      Gaps.dp20,
-                      Text(
-                        Localization.keys.quizCompleted,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Gaps.dp10,
-                      Text(
-                        Localization.keys.congratulations,
-                        style: TextStyle(
-                          color: Colors.yellow,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
+        return Scaffold(
+          bottomNavigationBar: WordsTranslationBottomNavBar(
+            title: widget.args.title,
+            cubit: cubit,
+            allQuestionsList: widget.args.allQuestionsList,
+            allAnswersList: widget.args.allAnswersList,
+            videoId: widget.args.videoId,
+            subtitleFile: widget.args.subtitleFile,
+            songName: widget.args.songUrl,
+            ajEpisodeDetail: widget.args.ajEpisodeDetail,
+          ),
+          appBar: ScreenAppBar(
+            widget.args.title,
+            actions: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: IconButton(
+                  onPressed: () => SettingsRoute().push(context),
+                  icon: SvgAsset(
+                    ImagePaths.icSettings,
+                    color: Theme.of(context).iconTheme.color,
                   ),
                 ),
+              )
+            ],
+          ),
+          body: Stack(
+            children: [
+              // Main content
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ListView.builder(
+                  itemCount: widget.args.words.length,
+                  itemBuilder: (context, index) {
+                    return WordTranslationListItem(
+                      words: widget.args.words,
+                      index: index,
+                    );
+                  },
+                ),
               ),
-          ],
-        ),
+
+              // Celebration overlay - must be on top
+              if (_showCelebration) _buildCelebrationOverlay(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCelebrationOverlay() {
+    final screenSize = MediaQuery.of(context).size;
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          // Lottie animation - centered on screen
+          Center(
+            child: DotLottieLoader.fromAsset(
+              'assets/animation/Success_celebration.lottie',
+              frameBuilder: (BuildContext context, DotLottie? dotlottie) {
+                if (dotlottie != null) {
+                  // Display the animation using Lottie.memory - centered
+                  return lottie.Lottie.memory(
+                    dotlottie.animations.values.single,
+                    width: screenSize.width,
+                    height: screenSize.height,
+                    repeat: false,
+                    fit: BoxFit.contain,
+                  );
+                } else {
+                  // Show loading indicator while loading
+                  return const CircularProgressIndicator(
+                    color: AppColors.primary,
+                  );
+                }
+              },
+            ),
+          ),
+          // Text overlay at the bottom
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.7),
+                  ],
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    Localization.keys.quizCompleted,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: AppColors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Gaps.dp10,
+                  Text(
+                    Localization.keys.congratulations,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
