@@ -1,6 +1,7 @@
 import 'package:audingo/app/theme/theme.dart';
 import 'package:audingo/modules/theme/presentation/cubit/theme_cubit.dart';
 import 'package:audingo/modules/theme/presentation/cubit/theme_state.dart';
+import 'package:audingo/modules/listen/presentation/widgets/connectivity_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
@@ -40,6 +41,12 @@ class _MyAppState extends State<MyApp> with RestorationMixin {
                   darkTheme: darkTheme(context),
                   themeMode:
                       themeState.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+                  builder: (context, child) {
+                    // Wrap the entire app with global connectivity banner
+                    return GlobalConnectivityBanner(
+                      child: child ?? const SizedBox.shrink(),
+                    );
+                  },
                 );
               },
             );

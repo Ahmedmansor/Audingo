@@ -536,5 +536,19 @@
   "learnWithMusic": "تعلم بالموسيقى 🎵",
   "errorLoadingEducationItems": "حدث خطأ أثناء تحميل العناصر التعليمية",
   "listeningTime": "وقت الاستماع",
-  "practiceYourListeningSkillsWithAudioContent": "مارس مهارات الاستماع لديك باستخدام المحتوى الصوتي"
+  "practiceYourListeningSkillsWithAudioContent": "مارس مهارات الاستماع لديك باستخدام المحتوى الصوتي",
+  "noInternet": "لا يوجد إنترنت",
+  "backOnline": "عودة الاتصال",
+  "noSectionsAvailable": "لا توجد أقسام متاحة",
+  "noAudioAvailable": "لا يوجد صوت متاح لـ {section}",
+  "@noAudioAvailable": {
+    "description": "رسالة خطأ عندما لا يكون الصوت متاحًا لقسم",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "errorLoadingAjEpisodes": "خطأ في تحميل حلقات AJ",
+  "noAjEpisodesAvailable": "لا توجد حلقات AJ Hoge متاحة"
 }

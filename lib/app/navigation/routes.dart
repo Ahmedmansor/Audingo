@@ -9,6 +9,8 @@ import 'package:audingo/modules/quiz/presentation/screens/quiz_screen.dart';
 import 'package:audingo/modules/settings/presentation/screens/settings_screen.dart';
 import 'package:audingo/modules/splash/presentation/screens/splash_screen.dart';
 import 'package:audingo/modules/words_translation/presentation/screens/words_translation_screen.dart';
+import 'package:audingo/modules/aj_hoge/presentation/screens/aj_episodes_screen.dart';
+import 'package:audingo/modules/aj_hoge/presentation/screens/aj_episode_stream_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -121,5 +123,26 @@ class SeeAllSongsRoute extends GoRouteData {
   }
 }
 
-/// Arguments class for SeeAllSongsRoute
+@TypedGoRoute<AjEpisodesRoute>(path: '/aj_episodes', name: 'aj_episodes_screen')
+class AjEpisodesRoute extends GoRouteData {
+  const AjEpisodesRoute();
 
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const AjEpisodesScreen();
+  }
+}
+
+@TypedGoRoute<AjEpisodeStreamRoute>(
+    path: '/aj_episode_stream', name: 'aj_episode_stream_screen')
+class AjEpisodeStreamRoute extends GoRouteData {
+  final AjEpisodeStreamArgs $extra;
+  const AjEpisodeStreamRoute({required this.$extra});
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return AjEpisodeStreamScreen(args: $extra);
+  }
+}
+
+/// Arguments class for SeeAllSongsRoute

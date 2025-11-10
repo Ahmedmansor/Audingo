@@ -5,6 +5,8 @@ import 'package:audingo/modules/home/presentation/cubits/filtered_content_cubit.
 import 'package:audingo/modules/home/presentation/cubits/home_cubit.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/settings/presentation/cubit/settings_cubit.dart';
+import 'package:audingo/modules/aj_hoge/presentation/cubits/aj_episodes_cubit.dart';
+import 'package:audingo/modules/aj_hoge/presentation/cubits/aj_episode_details_cubit.dart';
 import 'package:audingo/modules/theme/presentation/cubit/theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
@@ -18,4 +20,6 @@ List<SingleChildWidget> get providers => [
       BlocProvider(create: (_) => getIt<SettingsCubit>()),
       BlocProvider(create: (_) => getIt<ThemeCubit>()),
       BlocProvider(create: (_) => getIt<FilteredContentCubit>()),
+      BlocProvider(create: (_) => getIt<AjEpisodesCubit>()),
+      BlocProvider(create: (_) => getIt<AjEpisodeDetailsCubit>()),
     ];

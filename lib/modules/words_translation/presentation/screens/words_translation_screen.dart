@@ -5,6 +5,7 @@ import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/words_translation/presentation/widgets/word_translation_list_item.dart';
 import 'package:audingo/modules/words_translation/presentation/widgets/words_translation_bottom_nav_bar.dart';
+import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode_detail.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:audingo/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -19,14 +20,8 @@ class WordsTranslationArgs {
   final String? videoId;
   final String? subtitleFile;
   final String? songUrl;
-  final String? mainSubtitleFile;
-  final String? vocabSubtitleFile;
-  final String? msSubtitleFile;
-  final String? povSubtitleFile;
-  final String? mainSubtitleAudioFile;
-  final String? vocabSubtitleAudioFile;
-  final String? msSubtitleAudioFile;
-  final String? povSubtitleAudioFile;
+  // AJ Hoge episode detail - contains all sections with proper data
+  final AjEpisodeDetail? ajEpisodeDetail;
   const WordsTranslationArgs({
     required this.title,
     required this.words,
@@ -35,15 +30,7 @@ class WordsTranslationArgs {
     this.videoId,
     this.subtitleFile,
     this.songUrl,
-    // the AjHog
-    this.mainSubtitleFile,
-    this.vocabSubtitleFile,
-    this.msSubtitleFile,
-    this.povSubtitleFile,
-    this.mainSubtitleAudioFile,
-    this.vocabSubtitleAudioFile,
-    this.msSubtitleAudioFile,
-    this.povSubtitleAudioFile,
+    this.ajEpisodeDetail,
   });
 }
 
@@ -115,14 +102,7 @@ class _WordsTranslationScreenState extends State<WordsTranslationScreen> {
           videoId: widget.args.videoId,
           subtitleFile: widget.args.subtitleFile,
           songName: widget.args.songUrl,
-          mainSubtitleFile: widget.args.mainSubtitleFile,
-          vocabSubtitleFile: widget.args.vocabSubtitleFile,
-          msSubtitleFile: widget.args.msSubtitleFile,
-          povSubtitleFile: widget.args.povSubtitleFile,
-          mainSubtitleAudioFile: widget.args.mainSubtitleAudioFile,
-          vocabSubtitleAudioFile: widget.args.vocabSubtitleAudioFile,
-          msSubtitleAudioFile: widget.args.msSubtitleAudioFile,
-          povSubtitleAudioFile: widget.args.povSubtitleAudioFile,
+          ajEpisodeDetail: widget.args.ajEpisodeDetail,
         ),
         appBar: ScreenAppBar(
           widget.args.title,

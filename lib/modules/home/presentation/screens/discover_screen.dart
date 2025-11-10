@@ -16,18 +16,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-class DiscoverScreen extends StatelessWidget {
+class DiscoverScreen extends StatefulWidget {
   const DiscoverScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final homeCubit = context.read<HomeCubit>();
-    final singleEducationNavigateToCubit = QuizCubit.get(context);
+  State<DiscoverScreen> createState() => _DiscoverScreenState();
+}
 
-    // Load education items on first build
+class _DiscoverScreenState extends State<DiscoverScreen> {
+  bool _hasLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Load education items only once when screen is first created
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      homeCubit.loadEducationItems();
+      if (!_hasLoaded && mounted) {
+        _hasLoaded = true;
+        context.read<HomeCubit>().loadEducationItems();
+      }
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final singleEducationNavigateToCubit = QuizCubit.get(context);
 
     return Scaffold(
       appBar: ScreenAppBar(
@@ -67,9 +80,12 @@ class DiscoverScreen extends StatelessWidget {
                     text: Localization.keys.learnWithMusic,
                     educationItemsModel: educationItemsModel,
                   ),
-                  Gaps.dp32,
+                  Gaps.dp24,
                   // Listening Time Category Section
                   _ListeningTimeCategory(),
+                  Gaps.dp24,
+                  // AJ Hoge Lessons Section
+                  _AjHogeLessonsSection(),
                   Gaps.dp32,
                 ],
               ).animate().fadeIn(duration: 600.ms, curve: Curves.easeIn);
@@ -111,7 +127,7 @@ class DiscoverScreen extends StatelessWidget {
                     ),
                     Gaps.dp24,
                     ElevatedButton(
-                      onPressed: () => homeCubit.refresh(),
+                      onPressed: () => context.read<HomeCubit>().refresh(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         foregroundColor: AppColors.onPrimary,
@@ -268,6 +284,146 @@ class _ListeningTimeCategory extends StatelessWidget {
                           Text(
                             Localization.keys
                                 .practiceYourListeningSkillsWithAudioContent,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color:
+                                      AppColors.white.withValues(alpha: 0.95),
+                                  fontSize: 15,
+                                  height: 1.4,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Gaps.dp12,
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.white.withValues(alpha: 0.25),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withValues(alpha: 0.2),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.arrow_forward_ios,
+                        color: AppColors.white,
+                        size: 18,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Widget for AJ Hoge Lessons section
+class _AjHogeLessonsSection extends StatelessWidget {
+  const _AjHogeLessonsSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TitleAndSeeAllBarWidget(
+          title: 'AJ Hoge Lessons 📚',
+          onTap: () {
+            AjEpisodesRoute().push(context);
+          },
+        ),
+        Gaps.dp16,
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: 0.3),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+                spreadRadius: 0,
+              ),
+              BoxShadow(
+                color: AppColors.black.withValues(alpha: 0.3),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
+                spreadRadius: 0,
+              ),
+            ],
+          ),
+          child: Material(
+            color: AppColors.darkGreyLight,
+            borderRadius: BorderRadius.circular(20),
+            child: InkWell(
+              onTap: () {
+                AjEpisodesRoute().push(context);
+              },
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      AppColors.primary.withValues(alpha: 0.9),
+                      AppColors.primaryDark.withValues(alpha: 0.8),
+                    ],
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.white.withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withValues(alpha: 0.2),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.book,
+                        color: AppColors.white,
+                        size: 32,
+                      ),
+                    ),
+                    Gaps.dp20,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'AJ Hoge Lessons',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 22,
+                                  letterSpacing: 0.5,
+                                ),
+                          ),
+                          Gaps.dp8,
+                          Text(
+                            'Learn English with AJ Hoge\'s proven method',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

@@ -1,10 +1,11 @@
 import 'package:audingo/app/navigation/routes.dart';
 import 'package:audingo/app/theme/app_colors.dart';
-import 'package:audingo/common/widgets/buttons/custom_general_button.dart';
 import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/listen/presentation/screens/listen_screen.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/quiz/presentation/widgets/custom_quiz_button.dart';
+import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode_detail.dart';
+import 'package:audingo/modules/aj_hoge/presentation/screens/aj_episode_stream_screen.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,14 +20,7 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
     required this.subtitleFile,
     required this.songName,
     required this.title,
-    this.mainSubtitleAudioFile,
-    this.mainSubtitleFile,
-    this.vocabSubtitleFile,
-    this.msSubtitleFile,
-    this.povSubtitleFile,
-    this.vocabSubtitleAudioFile,
-    this.msSubtitleAudioFile,
-    this.povSubtitleAudioFile,
+    this.ajEpisodeDetail,
   });
 
   final QuizCubit cubit;
@@ -36,14 +30,7 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
   final String? videoId;
   final String? subtitleFile;
   final String? songName;
-  final String? mainSubtitleFile;
-  final String? vocabSubtitleFile;
-  final String? msSubtitleFile;
-  final String? povSubtitleFile;
-  final String? mainSubtitleAudioFile;
-  final String? vocabSubtitleAudioFile;
-  final String? msSubtitleAudioFile;
-  final String? povSubtitleAudioFile;
+  final AjEpisodeDetail? ajEpisodeDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -126,58 +113,24 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                       },
                     ),
                   ),
-                // if (videoId != null)
-                //   Expanded(
-                //     child: CustomGeneralButton(
-                //       textColor: Colors.black,
-                //       color: AppColors.primary,
-                //       // radius: 8,
-                //       // borderRadius: const BorderRadius.only(
-                //       //   topRight: Radius.circular(24),
-                //       // ),
-                //       title: 'Watch Video',
-                //       onPressed: () {
-                //         // NavigationUtils.goTo(
-                //         //     context,
-                //         //     YouTubePlayerScreen(
-                //         //       videoId: videoId!,
-                //         //     ));
 
-                //         // TODO: Implement hint sound
-                //         //  cubit.playHintSound();
-                //       },
-                //     ),
-                //   ),
-
-                // AJ Hog THe Effortless English
-                if (mainSubtitleAudioFile != null)
+                // AJ Hoge Stream Button
+                if (ajEpisodeDetail != null &&
+                    ajEpisodeDetail!.sections.isNotEmpty)
                   Expanded(
-                    child: CustomGeneralButton(
+                    child: CustomQuizButton(
                       textColor: Colors.black,
                       color: AppColors.primary,
-                      // radius: 8,
-                      // borderRadius: const BorderRadius.only(
-                      //   topRight: Radius.circular(24),
-                      // ),
-                      title: 'Stream',
-                      onPressed: () {
-                        // NavigationUtils.goTo(
-                        //   context,
-                        //   AjHogStreamView(
-                        //     title: title,
-                        //     mainSubtitleFile: mainSubtitleFile!,
-                        //     vocabSubtitleFile: vocabSubtitleFile!,
-                        //     msSubtitleFile: msSubtitleFile!,
-                        //     povSubtitleFile: povSubtitleFile,
-                        //     mainSubtitleAudioFile: mainSubtitleAudioFile!,
-                        //     vocabSubtitleAudioFile: vocabSubtitleAudioFile!,
-                        //     msSubtitleAudioFile: msSubtitleAudioFile!,
-                        //     povSubtitleAudioFile: povSubtitleAudioFile,
-                        //   ),
-                        // );
+                      borderRadius: const BorderRadius.only(
+                        topRight: Radius.circular(24),
+                      ),
+                      text: 'Stream',
+                      onTap: () {
+                        final streamArgs = AjEpisodeStreamArgs(
+                          episodeDetail: ajEpisodeDetail!,
+                        );
 
-                        // TODO: Implement hint sound
-                        // cubit.playHintSound();
+                        AjEpisodeStreamRoute($extra: streamArgs).push(context);
                       },
                     ),
                   ),

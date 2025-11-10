@@ -16,7 +16,8 @@ class ListenState with _$ListenState {
 
     // State flags
     @Default(false) bool isLoading,
+    @Default(false) bool isDownloading,
     @Default(false) bool hasError,
-    String? errorMessage,
+    ListenFailure? failure, // Use ListenFailure instead of errorMessage
   }) = _ListenState;
 }

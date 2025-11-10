@@ -44,7 +44,10 @@ class _GrammarButtonState extends State<GrammarButton>
   void initState() {
     super.initState();
     _activeStates.add(this);
+    _initializeAnimations();
+  }
 
+  void _initializeAnimations() {
     // Initialize bubble animation controller
     _bubbleAnimationController = AnimationController(
       vsync: this,
@@ -75,7 +78,7 @@ class _GrammarButtonState extends State<GrammarButton>
     );
 
     _iconColorAnimation = ColorTween(
-      begin: Colors.grey,
+      begin: AppColors.mediumGray,
       end: AppColors.mutedPurpleLavenderDarker,
     ).animate(
       CurvedAnimation(
@@ -340,7 +343,7 @@ class _GrammarButtonState extends State<GrammarButton>
       return Text(
         text,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 14,
         ),
         textAlign: TextAlign.right,
@@ -366,7 +369,7 @@ class _GrammarButtonState extends State<GrammarButton>
                   width: 6,
                   height: 6,
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.white,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -376,7 +379,7 @@ class _GrammarButtonState extends State<GrammarButton>
                 child: Text(
                   sentence.trim(),
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 14,
                   ),
                   textAlign: TextAlign.right,
@@ -442,8 +445,18 @@ class _GrammarButtonState extends State<GrammarButton>
 
   @override
   Widget build(BuildContext context) {
+    // Check if grammar note exists
+    final hasGrammarNote = widget.subtitle.grammarNote != null &&
+        widget.subtitle.grammarNote!.isNotEmpty;
+
+    // Use AppColors for theming
+    final defaultColor =
+        hasGrammarNote ? AppColors.mediumGray : AppColors.black;
+
     return GestureDetector(
-      onTap: _grammarNote != null ? _hideGrammarNote : _showGrammar,
+      onTap: hasGrammarNote
+          ? (_grammarNote != null ? _hideGrammarNote : _showGrammar)
+          : null, // Disable tap when no grammar note
       child: Container(
         key: _buttonKey,
         decoration: BoxDecoration(
@@ -456,7 +469,7 @@ class _GrammarButtonState extends State<GrammarButton>
               ImagePaths.icGrammar,
               color: _grammarNote != null
                   ? _iconColorAnimation.value
-                  : Colors.grey,
+                  : defaultColor,
               iconSize: 20,
             );
           },

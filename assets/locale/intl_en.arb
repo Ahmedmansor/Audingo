@@ -537,11 +537,25 @@
   "selectLevel": "Select Level",
   "noItemsFound": "No items found for {category} at level {levelTag}",
   "errorLoadingContent": "Error loading content",
-  "allSongs":"All Songs",
-  "noSongsAvailable":"No songs available",
-  "discover":"Discover",
-  "learnWithMusic":"Learn with Music 🎵",
-  "errorLoadingEducationItems":"Error loading education items",
-  "listeningTime":"Listening Time",
-  "practiceYourListeningSkillsWithAudioContent":"Practice your listening skills with audio content"
+  "allSongs": "All Songs",
+  "noSongsAvailable": "No songs available",
+  "discover": "Discover",
+  "learnWithMusic": "Learn with Music 🎵",
+  "errorLoadingEducationItems": "Error loading education items",
+  "listeningTime": "Listening Time",
+  "practiceYourListeningSkillsWithAudioContent": "Practice your listening skills with audio content",
+  "noInternet": "No internet",
+  "backOnline": "Back online",
+  "noSectionsAvailable": "No sections available",
+  "noAudioAvailable": "No audio available for {section}",
+  "@noAudioAvailable": {
+    "description": "Error message when audio is not available for a section",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "errorLoadingAjEpisodes": "Error loading AJ episodes",
+  "noAjEpisodesAvailable": "No AJ Hoge episodes available"
 }
