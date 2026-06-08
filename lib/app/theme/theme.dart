@@ -98,13 +98,21 @@ ThemeData lightTheme(BuildContext context) => ThemeData(
     );
 
 ThemeData darkTheme(BuildContext context) => ThemeData(
-      colorScheme: darkColorScheme,
+      // الحل السحري: بنخليه يبني الـ ColorScheme الغامق برمجياً
+      // بناءً على لون الـ primary بتاعك وبدون ما يحتاج لملف جينيريتيد
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.dark,
+        surface:
+            AppColors.darkGreyDarker, // هيستخدم الـ 0xFF1F1F1F اللي في ملفك
+        onSurface: AppColors.white,
+      ),
+      useMaterial3: true,
       textTheme: Theme.of(context).textTheme.apply(
             displayColor: AppColors.white,
             bodyColor: AppColors.white,
             fontFamily: AppFonts.inter,
           ),
-      useMaterial3: true,
       scaffoldBackgroundColor: AppColors.darkGreyDarker,
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -153,7 +161,6 @@ ThemeData darkTheme(BuildContext context) => ThemeData(
         space: 1,
       ),
     );
-
 BoxDecoration containerBoxDecoration(BuildContext context) => BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(5),

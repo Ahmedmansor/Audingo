@@ -22,55 +22,67 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupSize) => "${groupSize} أعضاء";
 
-  static String m1(number) => "اليوم ${number}";
+  static String m1(category) => "اختر مستواك لـ ${category}";
 
-  static String m2(days) => "منذ ${days} يوم";
+  static String m2(number) => "اليوم ${number}";
 
-  static String m3(title) => "تصفية مع ${title}";
+  static String m3(days) => "منذ ${days} يوم";
 
-  static String m4(title) => "تصفية حسب ${title} لمطابقة اهتماماتك";
+  static String m4(title) => "تصفية مع ${title}";
 
   static String m5(title) => "تصفية حسب ${title} لمطابقة اهتماماتك";
 
-  static String m6(name) => "مرحبا ${name}";
+  static String m6(title) => "تصفية حسب ${title} لمطابقة اهتماماتك";
 
-  static String m7(hours) => "منذ ${hours} ساعة";
+  static String m7(fontSize) => "حجم الخط ${fontSize}";
 
-  static String m8(joinedDate) => "انضم في ${joinedDate}";
+  static String m8(name) => "مرحبا ${name}";
 
-  static String m9(time) => "آخر تحديث: ${time}";
+  static String m9(hours) => "منذ ${hours} ساعة";
 
-  static String m10(email) => "سجّل الدخول باستخدام كلمة المرور إلى ${email}";
+  static String m10(joinedDate) => "انضم في ${joinedDate}";
 
-  static String m11(max, filterName) => "يمكنك اختيار ${max} ${filterName} فقط";
+  static String m11(time) => "آخر تحديث: ${time}";
 
-  static String m12(minutes) => "منذ ${minutes} دقيقة";
+  static String m12(email) => "سجّل الدخول باستخدام كلمة المرور إلى ${email}";
 
-  static String m13(items) =>
+  static String m13(max, filterName) => "يمكنك اختيار ${max} ${filterName} فقط";
+
+  static String m14(minutes) => "منذ ${minutes} دقيقة";
+
+  static String m15(section) => "لا يوجد صوت متاح لـ ${section}";
+
+  static String m16(items) =>
       "يبدو أنه لا توجد أي ${items} مدرجة حالياً. أنشئ ${items} جديدة للبدء!";
 
-  static String m14(items) => "لا توجد أي ${items} مدرجة";
+  static String m17(category, levelTag) =>
+      "لم يتم العثور على عناصر لـ ${category} على المستوى ${levelTag}";
 
-  static String m15(numberOfSessions) => "${numberOfSessions} حصص";
+  static String m18(items) => "لا توجد أي ${items} مدرجة";
 
-  static String m16(numberOfSpotsLeft) => "${numberOfSpotsLeft} أماكن شاغرة";
+  static String m19(numberOfSessions) => "${numberOfSessions} حصص";
 
-  static String m17(mobileNumber) =>
+  static String m20(numberOfSpotsLeft) => "${numberOfSpotsLeft} أماكن شاغرة";
+
+  static String m21(mobileNumber) =>
       "الرجاء إدخال الرمز الذي أرسلناه إلى رقم هاتفك عبر الرسائل القصيرة: +${mobileNumber}.";
 
-  static String m18(priceOfSessions) => "${priceOfSessions} جنيه";
+  static String m22(priceOfSessions) => "${priceOfSessions} جنيه";
 
-  static String m19(priceOfSessions) => "${priceOfSessions} جنيه";
+  static String m23(priceOfSessions) => "${priceOfSessions} جنيه";
 
-  static String m20(time) => "إعادة تقديم رمز في ${time}";
+  static String m24(currentQuestion, length) =>
+      "السؤال ${currentQuestion} من ${length}";
 
-  static String m21(title) => "ابحث عن ${title}";
+  static String m25(time) => "إعادة تقديم رمز في ${time}";
 
-  static String m22(sport) => "${sport} مدرب";
+  static String m26(title) => "ابحث عن ${title}";
 
-  static String m23(numberOfSpots) => "أماكن شاغرة";
+  static String m27(sport) => "${sport} مدرب";
 
-  static String m24(total) => "${total} جنيه";
+  static String m28(numberOfSpots) => "أماكن شاغرة";
+
+  static String m29(total) => "${total} جنيه";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -135,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحديث الفئات العمرية بنجاح",
     ),
     "ageOutOfRange": MessageLookupByLibrary.simpleMessage("العمر خارج النطاق"),
+    "allSongs": MessageLookupByLibrary.simpleMessage("كل الأغاني"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "هل لديك بالفعل حساب؟ ",
     ),
@@ -160,6 +173,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حدث خطأ غير متوقع:",
     ),
     "and": MessageLookupByLibrary.simpleMessage("And"),
+    "answer": MessageLookupByLibrary.simpleMessage("الإجابة"),
     "appLanguage": MessageLookupByLibrary.simpleMessage("لغة التطبيق"),
     "appSubtitle": MessageLookupByLibrary.simpleMessage("ربط الرياضيين"),
     "appTitle": MessageLookupByLibrary.simpleMessage("اودينجو"),
@@ -179,6 +193,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backIdImageSelected": MessageLookupByLibrary.simpleMessage(
       "تم اختيار صورة الهوية الخلفية",
     ),
+    "backOnline": MessageLookupByLibrary.simpleMessage("عودة الاتصال"),
     "birthDateFormatError": MessageLookupByLibrary.simpleMessage(
       "تنسيق التاريخ غير صالح. يرجى استخدام dd/MM/yyyy.",
     ),
@@ -229,6 +244,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "chooseYourGender": MessageLookupByLibrary.simpleMessage("اختر جنسك"),
     "chooseYourLanguage": MessageLookupByLibrary.simpleMessage("اختر لغتك"),
+    "chooseYourLevelForCategory": m1,
     "chooseYourPosition": MessageLookupByLibrary.simpleMessage("اختر موقعك"),
     "chooseYourRole": MessageLookupByLibrary.simpleMessage(
       "اختر دورك في عالم الرياضة، سواء كنت لاعبًا أو مدربًا أو مديرًا أو جزءًا من فريق الدعم.",
@@ -267,6 +283,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تأكيد كلمة مرور جديدة",
     ),
     "conflictDays": MessageLookupByLibrary.simpleMessage("الأيام المتعارضة"),
+    "congratulations": MessageLookupByLibrary.simpleMessage("تهاني!"),
     "cont": MessageLookupByLibrary.simpleMessage("يكمل"),
     "contactInfo": MessageLookupByLibrary.simpleMessage("بيانات التواصل"),
     "contactLinker": MessageLookupByLibrary.simpleMessage("رابط الاتصال"),
@@ -298,10 +315,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentPassword": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور الحالية",
     ),
+    "darkMode": MessageLookupByLibrary.simpleMessage("الوضع المظلم"),
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
-    "dayNumber": m1,
-    "daysAgo": m2,
+    "dayNumber": m2,
+    "daysAgo": m3,
     "ddmmyyyy": MessageLookupByLibrary.simpleMessage("يوم/شهر/سنة"),
+    "decrease": MessageLookupByLibrary.simpleMessage("انخفاض"),
+    "defaultText": MessageLookupByLibrary.simpleMessage("النص الافتراضي"),
     "degree": MessageLookupByLibrary.simpleMessage("درجة"),
     "delete": MessageLookupByLibrary.simpleMessage("يمسح"),
     "deleteCertificationSubTitle": MessageLookupByLibrary.simpleMessage(
@@ -340,6 +360,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "هل أظهر المدرب مهارات وخبرة قوية؟",
     ),
     "discardChanges": MessageLookupByLibrary.simpleMessage("تجاهل التغييرات"),
+    "discover": MessageLookupByLibrary.simpleMessage("اكتشف"),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟ "),
     "duplicatePhoneError": MessageLookupByLibrary.simpleMessage(
       "خطأ, الهاتف مكرر",
@@ -401,7 +422,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCalculatingPeriod": MessageLookupByLibrary.simpleMessage(
       "خطأ في حساب الفترة",
     ),
+    "errorLoadingAjEpisodes": MessageLookupByLibrary.simpleMessage(
+      "خطأ في تحميل حلقات AJ",
+    ),
+    "errorLoadingContent": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء تحميل المحتوى",
+    ),
+    "errorLoadingEducationItems": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء تحميل العناصر التعليمية",
+    ),
+    "errorLoadingSubtitles": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء تحميل الترجمة",
+    ),
     "exPatience": MessageLookupByLibrary.simpleMessage("مثال: الصبر"),
+    "examples": MessageLookupByLibrary.simpleMessage("أمثلة:"),
     "existingClass": MessageLookupByLibrary.simpleMessage("الفصل الموجود"),
     "existingClassSchedule": MessageLookupByLibrary.simpleMessage(
       "جدول الفصل الموجود",
@@ -487,9 +521,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "faqScreenTitle": MessageLookupByLibrary.simpleMessage("الأسئلة الشائعة"),
     "fieldIsRequired": MessageLookupByLibrary.simpleMessage("هذا الحقل مطلوب"),
     "fieldOfStudy": MessageLookupByLibrary.simpleMessage("مجال الدراسة"),
-    "filterWith": m3,
-    "filterWithMultiple": m4,
-    "filterWithSingle": m5,
+    "filterWith": m4,
+    "filterWithMultiple": m5,
+    "filterWithSingle": m6,
     "filters": MessageLookupByLibrary.simpleMessage("الفلاتر"),
     "finish": MessageLookupByLibrary.simpleMessage("إنهاء"),
     "finishSigningUp": MessageLookupByLibrary.simpleMessage("إكمال التسجيل"),
@@ -501,6 +535,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstWeekdayTime": MessageLookupByLibrary.simpleMessage(
       "وقت البدء لليوم الأول",
     ),
+    "fontSize": m7,
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "هل نسيت كلمة المرور؟ ",
     ),
@@ -516,14 +551,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "groupSize": MessageLookupByLibrary.simpleMessage("حجم المجموعة"),
     "groupType": MessageLookupByLibrary.simpleMessage("فصيلة"),
-    "hello": m6,
+    "hello": m8,
     "heyThere": MessageLookupByLibrary.simpleMessage("مرحبًا!"),
+    "hint": MessageLookupByLibrary.simpleMessage("تلميح"),
     "hintAge": MessageLookupByLibrary.simpleMessage("علي سبيل المثال: 25 سنه"),
     "hintEnterPassword": MessageLookupByLibrary.simpleMessage(
       "أدخل كلمة المرور",
     ),
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
-    "hoursAgo": m7,
+    "hoursAgo": m9,
     "howEffectiveWasYourSessionsAssComparedToYourExpectations":
         MessageLookupByLibrary.simpleMessage(
           "ما مدى فعالية جلساتك مقارنة بتوقعاتك؟",
@@ -547,6 +583,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectPassword": MessageLookupByLibrary.simpleMessage(
       "كلمة مرور غير صحيحة",
     ),
+    "increase": MessageLookupByLibrary.simpleMessage("زيادة"),
     "internetConnectionError": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من اتصال الشبكة والمحاولة مرة أخرى",
     ),
@@ -565,7 +602,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "issuingOrganization": MessageLookupByLibrary.simpleMessage(
       "المنظمة المصدرة",
     ),
-    "joinedAt": m8,
+    "joinedAt": m10,
     "justNow": MessageLookupByLibrary.simpleMessage("الآن"),
     "keepClass": MessageLookupByLibrary.simpleMessage("الاحتفاظ بالدورة"),
     "languageCode": MessageLookupByLibrary.simpleMessage("ar"),
@@ -573,7 +610,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "lastNameFieldHint": MessageLookupByLibrary.simpleMessage(
       "على سبيل المثال: نبيل",
     ),
-    "lastUpdate": m9,
+    "lastUpdate": m11,
+    "learnWithMusic": MessageLookupByLibrary.simpleMessage("تعلم بالموسيقى 🎵"),
     "level": MessageLookupByLibrary.simpleMessage("المستوى"),
     "limitedConnectionError": MessageLookupByLibrary.simpleMessage(
       "تم تقديم الكثير من الطلبات. ",
@@ -584,6 +622,8 @@ class MessageLookup extends MessageLookupByLibrary {
           "التواصل مع الرياضيين والمدربين والمحترفين في صناعة الرياضة.",
         ),
     "linked": MessageLookupByLibrary.simpleMessage("مرتبط"),
+    "listen": MessageLookupByLibrary.simpleMessage("استماع"),
+    "listeningTime": MessageLookupByLibrary.simpleMessage("وقت الاستماع"),
     "loading": MessageLookupByLibrary.simpleMessage("تحميل...."),
     "localeName": MessageLookupByLibrary.simpleMessage("العربية"),
     "location": MessageLookupByLibrary.simpleMessage("الموقع"),
@@ -607,7 +647,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginPasswordHint": MessageLookupByLibrary.simpleMessage(
       "أدخل كلمة المرور الخاصة بك",
     ),
-    "loginScreenDescription": m10,
+    "loginScreenDescription": m12,
     "loginSignUp": MessageLookupByLibrary.simpleMessage(
       "تسجيل الدخول / انشاء حساب",
     ),
@@ -618,9 +658,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "يبدو أن قسم خبراتك فارغ! لنُضف رحلتك ونُبرز ملفك الشخصي!",
         ),
-    "maxSelectionLimit": m11,
+    "maxSelectionLimit": m13,
     "members": MessageLookupByLibrary.simpleMessage("أفراد"),
-    "minutesAgo": m12,
+    "minutesAgo": m14,
     "missingUserDataError": MessageLookupByLibrary.simpleMessage(
       "خطأ, بيانات المستخدم مفقودة",
     ),
@@ -661,9 +701,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "newPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "noAjEpisodesAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد حلقات AJ Hoge متاحة",
+    ),
     "noAreasAvailableForSelectedCity": MessageLookupByLibrary.simpleMessage(
       "لا توجد مناطق متاحة للمدينة المختارة",
     ),
+    "noAudioAvailable": m15,
     "noCertificatesYet": MessageLookupByLibrary.simpleMessage(
       "لا توجد شهادات بعد! أضف شهادتك لعرض إنجازاتك.",
     ),
@@ -676,8 +720,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noImageSelectedToUpload": MessageLookupByLibrary.simpleMessage(
       "لم يتم تحديد صورة للتحميل.",
     ),
-    "noItemsDescription": m13,
-    "noItemsListed": m14,
+    "noInternet": MessageLookupByLibrary.simpleMessage("لا يوجد إنترنت"),
+    "noItemsDescription": m16,
+    "noItemsFound": m17,
+    "noItemsListed": m18,
     "noMatchesFound": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على مباريات للمرشحات الخاصة بك. ",
     ),
@@ -687,16 +733,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "noResultsFound": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على نتائج",
     ),
+    "noSectionsAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد أقسام متاحة",
+    ),
     "noSkillsAddedYet": MessageLookupByLibrary.simpleMessage(
       "لم تُضف أي مهارات بعد! لنُظهر مهاراتك المتميزة!",
+    ),
+    "noSongsAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد أغاني متاحة",
     ),
     "notExists": MessageLookupByLibrary.simpleMessage("العنصر غير موجود"),
     "notificationPermissions": MessageLookupByLibrary.simpleMessage(
       "أذونات الإخطار",
     ),
     "numberOfSessions": MessageLookupByLibrary.simpleMessage("عدد الحصص"),
-    "numberOfSessionsInt": m15,
-    "numberOfSpotsLeft": m16,
+    "numberOfSessionsInt": m19,
+    "numberOfSpotsLeft": m20,
     "ok": MessageLookupByLibrary.simpleMessage("نعم"),
     "oops": MessageLookupByLibrary.simpleMessage("اووبس"),
     "openOnMap": MessageLookupByLibrary.simpleMessage("افتح على الخريطة"),
@@ -763,7 +815,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseEnterClassPrice": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال سعر الدورة",
     ),
-    "pleaseEnterTheCodeSentSms": m17,
+    "pleaseEnterTheCodeSentSms": m21,
     "pleaseEnterValidMapLink": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال رابط صحيح لخرائط جوجل",
     ),
@@ -785,8 +837,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectStartDate": MessageLookupByLibrary.simpleMessage(
       "الرجاء تحديد تاريخ البدء",
     ),
+    "pleaseSelectThreeWordsAtLeast": MessageLookupByLibrary.simpleMessage(
+      "الرجاء اختيار 3 كلمات على الأقل",
+    ),
     "popular": MessageLookupByLibrary.simpleMessage("شائع"),
     "position": MessageLookupByLibrary.simpleMessage("موضع"),
+    "practiceYourListeningSkillsWithAudioContent":
+        MessageLookupByLibrary.simpleMessage(
+          "مارس مهارات الاستماع لديك باستخدام المحتوى الصوتي",
+        ),
     "present": MessageLookupByLibrary.simpleMessage("إلى الآن"),
     "priceHighSortTitle": MessageLookupByLibrary.simpleMessage(
       "السعر (من الأعلى إلى الأدنى)",
@@ -800,9 +859,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceLowToHigh": MessageLookupByLibrary.simpleMessage(
       "السعر (منخفض إلى مرتفع)",
     ),
-    "priceOfSessions": m18,
+    "priceOfSessions": m22,
     "pricePerSession": MessageLookupByLibrary.simpleMessage("السعر لكل حصة"),
-    "pricePerSessionEgp": m19,
+    "pricePerSessionEgp": m23,
     "profile": MessageLookupByLibrary.simpleMessage("حساب تعريفي"),
     "profileAttributesBirthdayHint": MessageLookupByLibrary.simpleMessage(
       "dd/MM/yyyy",
@@ -822,6 +881,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "punctualityAndProfessionalism": MessageLookupByLibrary.simpleMessage(
       "الالتزام بالمواعيد والاحترافية",
     ),
+    "questionNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "السؤال غير متاح",
+    ),
+    "questionOfLength": m24,
+    "quizCompleted": MessageLookupByLibrary.simpleMessage(
+      "🎉 اكتمل الاختبار! 🎉",
+    ),
     "rating": MessageLookupByLibrary.simpleMessage("التقييم"),
     "ratingHighSortTitle": MessageLookupByLibrary.simpleMessage(
       "التقييم (من الأعلى إلى الأدنى)",
@@ -840,13 +906,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "الفئات العمرية المطلوبة",
     ),
     "resend": MessageLookupByLibrary.simpleMessage("أرسل مرّة أخرى"),
-    "resendOtpCodeIn": m20,
+    "resendOtpCodeIn": m25,
     "reset": MessageLookupByLibrary.simpleMessage("إعادة ضبط"),
     "resetFilters": MessageLookupByLibrary.simpleMessage("إعادة ضبط الفلتر"),
     "resetPassword": MessageLookupByLibrary.simpleMessage(
       "إعادة تعيين كلمة المرور",
     ),
     "retake": MessageLookupByLibrary.simpleMessage("إعادة تصوير"),
+    "retry": MessageLookupByLibrary.simpleMessage("حاول مرة اخرى"),
     "retypePassword": MessageLookupByLibrary.simpleMessage(
       "أعد كتابة كلمة المرور",
     ),
@@ -861,7 +928,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("بحث"),
     "searchAgain": MessageLookupByLibrary.simpleMessage("ابحث مرة أخرى"),
-    "searchFor": m21,
+    "searchFor": m26,
     "secondWeekday": MessageLookupByLibrary.simpleMessage(
       "التوقيت الأول خلال أيام الأسبوع",
     ),
@@ -872,7 +939,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "seeMore": MessageLookupByLibrary.simpleMessage("مشاهدة المزيد"),
     "selectADate": MessageLookupByLibrary.simpleMessage("اختر تاريخًا"),
     "selectEndDate": MessageLookupByLibrary.simpleMessage("حدد تاريخ النهاية"),
+    "selectLevel": MessageLookupByLibrary.simpleMessage("أختر مستوى"),
     "selectStartDate": MessageLookupByLibrary.simpleMessage("حدد تاريخ البدء"),
+    "selectVoice": MessageLookupByLibrary.simpleMessage("اختر صوت"),
     "serviceFee": MessageLookupByLibrary.simpleMessage("رسوم الخدمة"),
     "sessionStartTime": MessageLookupByLibrary.simpleMessage("وقت بدء الحصة"),
     "sessionStartTimeSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -895,6 +964,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "showAllExperiences": MessageLookupByLibrary.simpleMessage(
       "عرض جميع التجارب",
     ),
+    "showAnswer": MessageLookupByLibrary.simpleMessage("إظهار الإجابة"),
     "showCredential": MessageLookupByLibrary.simpleMessage(
       "إظهار بيانات الاعتماد",
     ),
@@ -929,11 +999,12 @@ class MessageLookup extends MessageLookupByLibrary {
           "هناك خطأ ما. يرجى التحقق من اتصالك بالإنترنت وإعادة المحاولة لاحقا",
         ),
     "sort": MessageLookupByLibrary.simpleMessage("ترتيب"),
-    "sportCoach": m22,
+    "sportCoach": m27,
     "sports": MessageLookupByLibrary.simpleMessage("الرياضات"),
-    "spotsLeft": m23,
+    "spotsLeft": m28,
     "start": MessageLookupByLibrary.simpleMessage("بدء"),
     "startDate": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
+    "startQuiz": MessageLookupByLibrary.simpleMessage("ابدأ الاختبار"),
     "startsFrom": MessageLookupByLibrary.simpleMessage("يبدأ من"),
     "submit": MessageLookupByLibrary.simpleMessage("يُقدِّم"),
     "success": MessageLookupByLibrary.simpleMessage("نجاح"),
@@ -976,7 +1047,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "timeExample": MessageLookupByLibrary.simpleMessage("مثال: 8:00 PM"),
     "title": MessageLookupByLibrary.simpleMessage("عنوان"),
     "total": MessageLookupByLibrary.simpleMessage("إجمالي"),
-    "totalPrice": m24,
+    "totalPrice": m29,
     "tryAgain": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "unableToCancel": MessageLookupByLibrary.simpleMessage(
       "غير قادر على إلغاء",
@@ -1033,6 +1104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "viewProfile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "voices": MessageLookupByLibrary.simpleMessage("الأصوات"),
     "weWllBeHere": MessageLookupByLibrary.simpleMessage(
       "سنكون هنا عند العودة. ",
     ),

@@ -22,61 +22,73 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupSize) => "${groupSize} Members";
 
-  static String m25(amount) => "${amount} EGP";
+  static String m30(amount) => "${amount} EGP";
 
-  static String m26(place) => "Class at ${place}";
+  static String m1(category) => "Choose your level for ${category}";
 
-  static String m1(number) => "Day ${number}";
+  static String m31(place) => "Class at ${place}";
 
-  static String m2(days) => "${days} days ago";
+  static String m2(number) => "Day ${number}";
 
-  static String m3(title) => "Filter with ${title}";
+  static String m3(days) => "${days} days ago";
 
-  static String m4(title) =>
+  static String m4(title) => "Filter with ${title}";
+
+  static String m5(title) =>
       "Filter by one or multiple ${title} to match your interests.";
 
-  static String m5(title) => "Filter by ${title} to match your interests.";
+  static String m6(title) => "Filter by ${title} to match your interests.";
 
-  static String m6(name) => "Hello ${name}";
+  static String m7(fontSize) => "Font Size ${fontSize}";
 
-  static String m7(hours) => "${hours} hours ago";
+  static String m8(name) => "Hello ${name}";
 
-  static String m8(joinedDate) => "Joined at ${joinedDate}";
+  static String m9(hours) => "${hours} hours ago";
 
-  static String m9(time) => "Last Update: ${time}";
+  static String m10(joinedDate) => "Joined at ${joinedDate}";
 
-  static String m10(email) => "Log in with your password to ${email}";
+  static String m11(time) => "Last Update: ${time}";
 
-  static String m11(max, filterName) =>
+  static String m12(email) => "Log in with your password to ${email}";
+
+  static String m13(max, filterName) =>
       "Note: you can choose only ${max} ${filterName}";
 
-  static String m12(minutes) => "${minutes} minutes ago";
+  static String m14(minutes) => "${minutes} minutes ago";
 
-  static String m13(items) =>
+  static String m15(section) => "No audio available for ${section}";
+
+  static String m16(items) =>
       "It looks like there are no ${items} listed at the moment. Create a new ${items} to get started!";
 
-  static String m14(items) => "No ${items} Listed";
+  static String m17(category, levelTag) =>
+      "No items found for ${category} at level ${levelTag}";
 
-  static String m15(numberOfSessions) => "${numberOfSessions} Sessions";
+  static String m18(items) => "No ${items} Listed";
 
-  static String m16(numberOfSpotsLeft) => "${numberOfSpotsLeft} Spots left";
+  static String m19(numberOfSessions) => "${numberOfSessions} Sessions";
 
-  static String m17(mobileNumber) =>
+  static String m20(numberOfSpotsLeft) => "${numberOfSpotsLeft} Spots left";
+
+  static String m21(mobileNumber) =>
       "Please enter the code we’ve sent to your phone number via SMS: +${mobileNumber}.";
 
-  static String m18(priceOfSessions) => "${priceOfSessions} EGP";
+  static String m22(priceOfSessions) => "${priceOfSessions} EGP";
 
-  static String m19(priceOfSessions) => "${priceOfSessions} EGP";
+  static String m23(priceOfSessions) => "${priceOfSessions} EGP";
 
-  static String m20(time) => "Resend code in ${time}";
+  static String m24(currentQuestion, length) =>
+      "Question ${currentQuestion} of ${length}";
 
-  static String m21(title) => "Search for ${title}";
+  static String m25(time) => "Resend code in ${time}";
 
-  static String m22(sport) => "${sport} Coach";
+  static String m26(title) => "Search for ${title}";
 
-  static String m23(numberOfSpots) => "${numberOfSpots} Spots Left";
+  static String m27(sport) => "${sport} Coach";
 
-  static String m24(total) => "${total} EGP";
+  static String m28(numberOfSpots) => "${numberOfSpots} Spots Left";
+
+  static String m29(total) => "${total} EGP";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -142,10 +154,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Age Groups Updated Successfully",
     ),
     "ageOutOfRange": MessageLookupByLibrary.simpleMessage("Age Out Of Range"),
+    "allSongs": MessageLookupByLibrary.simpleMessage("All Songs"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account? ",
     ),
-    "amount": m25,
+    "amount": m30,
     "anErrorInDefiningLocating": MessageLookupByLibrary.simpleMessage(
       "An Error In Defining Locating",
     ),
@@ -170,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "An unexpected error occurred:",
     ),
     "and": MessageLookupByLibrary.simpleMessage("And"),
+    "answer": MessageLookupByLibrary.simpleMessage("Answer"),
     "appLanguage": MessageLookupByLibrary.simpleMessage("App Language"),
     "appSubtitle": MessageLookupByLibrary.simpleMessage(" Listen By Ears"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Audingo"),
@@ -190,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backIdImageSelected": MessageLookupByLibrary.simpleMessage(
       "Back ID image selected",
     ),
+    "backOnline": MessageLookupByLibrary.simpleMessage("Back online"),
     "birthDateFormatError": MessageLookupByLibrary.simpleMessage(
       "Invalid date format. Please use dd/MM/yyyy.",
     ),
@@ -247,6 +262,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseYourLanguage": MessageLookupByLibrary.simpleMessage(
       "Choose your language",
     ),
+    "chooseYourLevelForCategory": m1,
     "chooseYourPosition": MessageLookupByLibrary.simpleMessage(
       "Choose your Position",
     ),
@@ -259,7 +275,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cities": MessageLookupByLibrary.simpleMessage("Cities"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
     "cityHint": MessageLookupByLibrary.simpleMessage("EX: Cairo"),
-    "classAt": m26,
+    "classAt": m31,
     "classDetails": MessageLookupByLibrary.simpleMessage("Class Details"),
     "classListedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Class Listed Successfully!",
@@ -290,6 +306,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Confirm New Password",
     ),
     "conflictDays": MessageLookupByLibrary.simpleMessage("Conflict Days"),
+    "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
     "cont": MessageLookupByLibrary.simpleMessage("Continue"),
     "contactInfo": MessageLookupByLibrary.simpleMessage("Contact Info"),
     "contactLinker": MessageLookupByLibrary.simpleMessage("Contact Linker"),
@@ -323,10 +340,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cropImage": MessageLookupByLibrary.simpleMessage("Crop Image"),
     "currentPassword": MessageLookupByLibrary.simpleMessage("Current Password"),
+    "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("Date Of Birth"),
-    "dayNumber": m1,
-    "daysAgo": m2,
+    "dayNumber": m2,
+    "daysAgo": m3,
     "ddmmyyyy": MessageLookupByLibrary.simpleMessage("DD/MM/YYYY"),
+    "decrease": MessageLookupByLibrary.simpleMessage("Decrease"),
+    "defaultText": MessageLookupByLibrary.simpleMessage("DefaultText"),
     "degree": MessageLookupByLibrary.simpleMessage("Degree"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "deleteCertificationSubTitle": MessageLookupByLibrary.simpleMessage(
@@ -367,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Did the coach demonstrate strong skills and experience?",
     ),
     "discardChanges": MessageLookupByLibrary.simpleMessage("Discard Changes"),
+    "discover": MessageLookupByLibrary.simpleMessage("Discover"),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Didn\'t have an account? ",
     ),
@@ -430,7 +451,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCalculatingPeriod": MessageLookupByLibrary.simpleMessage(
       "Error Calculating Period",
     ),
+    "errorLoadingAjEpisodes": MessageLookupByLibrary.simpleMessage(
+      "Error loading AJ episodes",
+    ),
+    "errorLoadingContent": MessageLookupByLibrary.simpleMessage(
+      "Error loading content",
+    ),
+    "errorLoadingEducationItems": MessageLookupByLibrary.simpleMessage(
+      "Error loading education items",
+    ),
+    "errorLoadingSubtitles": MessageLookupByLibrary.simpleMessage(
+      "Error loading subtitles",
+    ),
     "exPatience": MessageLookupByLibrary.simpleMessage("EX:Patience"),
+    "examples": MessageLookupByLibrary.simpleMessage("Examples:"),
     "existingClass": MessageLookupByLibrary.simpleMessage("Existing Class"),
     "existingClassSchedule": MessageLookupByLibrary.simpleMessage(
       "Existing Class Schedule",
@@ -521,9 +555,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Field is required",
     ),
     "fieldOfStudy": MessageLookupByLibrary.simpleMessage("Field of Study"),
-    "filterWith": m3,
-    "filterWithMultiple": m4,
-    "filterWithSingle": m5,
+    "filterWith": m4,
+    "filterWithMultiple": m5,
+    "filterWithSingle": m6,
     "filters": MessageLookupByLibrary.simpleMessage("Filters"),
     "finish": MessageLookupByLibrary.simpleMessage("Finish"),
     "finishSigningUp": MessageLookupByLibrary.simpleMessage(
@@ -535,6 +569,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstWeekdayTime": MessageLookupByLibrary.simpleMessage(
       "First Weekday Time",
     ),
+    "fontSize": m7,
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "Forgot your password? ",
     ),
@@ -548,14 +583,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "gotoHomePage": MessageLookupByLibrary.simpleMessage("Go to Home Page"),
     "groupSize": MessageLookupByLibrary.simpleMessage("Group Size"),
     "groupType": MessageLookupByLibrary.simpleMessage("Group Type"),
-    "hello": m6,
+    "hello": m8,
     "heyThere": MessageLookupByLibrary.simpleMessage("Hey There!"),
+    "hint": MessageLookupByLibrary.simpleMessage("Hint"),
     "hintAge": MessageLookupByLibrary.simpleMessage("Ex:25"),
     "hintEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Hint Enter Password",
     ),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
-    "hoursAgo": m7,
+    "hoursAgo": m9,
     "howEffectiveWasYourSessionsAssComparedToYourExpectations":
         MessageLookupByLibrary.simpleMessage(
           "How effective was your sessions aas compared to your expectations?",
@@ -577,6 +613,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectPassword": MessageLookupByLibrary.simpleMessage(
       "Incorrect Password",
     ),
+    "increase": MessageLookupByLibrary.simpleMessage("Increase"),
     "internetConnectionError": MessageLookupByLibrary.simpleMessage(
       "Please check your network connection and try again",
     ),
@@ -595,13 +632,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "issuingOrganization": MessageLookupByLibrary.simpleMessage(
       "Issuing Organization",
     ),
-    "joinedAt": m8,
+    "joinedAt": m10,
     "justNow": MessageLookupByLibrary.simpleMessage("Just now"),
     "keepClass": MessageLookupByLibrary.simpleMessage("Keep Class"),
     "languageCode": MessageLookupByLibrary.simpleMessage("en"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "lastNameFieldHint": MessageLookupByLibrary.simpleMessage("ex: Nabil"),
-    "lastUpdate": m9,
+    "lastUpdate": m11,
+    "learnWithMusic": MessageLookupByLibrary.simpleMessage(
+      "Learn with Music 🎵",
+    ),
     "level": MessageLookupByLibrary.simpleMessage("Level"),
     "limitedConnectionError": MessageLookupByLibrary.simpleMessage(
       "Too many requests have been made. Please try again later",
@@ -612,6 +652,8 @@ class MessageLookup extends MessageLookupByLibrary {
           "Link with athletes, coaches, and professionals in the sports industry.",
         ),
     "linked": MessageLookupByLibrary.simpleMessage("Linked"),
+    "listen": MessageLookupByLibrary.simpleMessage("Listen"),
+    "listeningTime": MessageLookupByLibrary.simpleMessage("Listening Time"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading...."),
     "localeName": MessageLookupByLibrary.simpleMessage("English"),
     "location": MessageLookupByLibrary.simpleMessage("Location"),
@@ -637,7 +679,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginPasswordHint": MessageLookupByLibrary.simpleMessage(
       "enter your password",
     ),
-    "loginScreenDescription": m10,
+    "loginScreenDescription": m12,
     "loginSignUp": MessageLookupByLibrary.simpleMessage("Log in / Sign up"),
     "loginToContinue": MessageLookupByLibrary.simpleMessage(
       "Log in or sign up to book sessions with a coach.",
@@ -645,9 +687,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "looksLikeYourExperienceSectionIsEmpty": MessageLookupByLibrary.simpleMessage(
       "Looks like your experience section is empty! Let\'s add your journey and make your profile shine!",
     ),
-    "maxSelectionLimit": m11,
+    "maxSelectionLimit": m13,
     "members": MessageLookupByLibrary.simpleMessage("Members"),
-    "minutesAgo": m12,
+    "minutesAgo": m14,
     "missingUserDataError": MessageLookupByLibrary.simpleMessage(
       "Missing user data",
     ),
@@ -688,9 +730,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "noAjEpisodesAvailable": MessageLookupByLibrary.simpleMessage(
+      "No AJ Hoge episodes available",
+    ),
     "noAreasAvailableForSelectedCity": MessageLookupByLibrary.simpleMessage(
       "No areas available for selected city",
     ),
+    "noAudioAvailable": m15,
     "noCertificatesYet": MessageLookupByLibrary.simpleMessage(
       "No certificates yet! Add yours to showcase your achievements.",
     ),
@@ -701,8 +747,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noImageSelectedToUpload": MessageLookupByLibrary.simpleMessage(
       "No image selected to upload.",
     ),
-    "noItemsDescription": m13,
-    "noItemsListed": m14,
+    "noInternet": MessageLookupByLibrary.simpleMessage("No internet"),
+    "noItemsDescription": m16,
+    "noItemsFound": m17,
+    "noItemsListed": m18,
     "noMatchesFound": MessageLookupByLibrary.simpleMessage(
       "No matches found for your filters. Save this search to get notified about future results, or try searching again.",
     ),
@@ -710,8 +758,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "No matches found for your filters. Try searching again.",
     ),
     "noResultsFound": MessageLookupByLibrary.simpleMessage("NO RESULTS FOUND"),
+    "noSectionsAvailable": MessageLookupByLibrary.simpleMessage(
+      "No sections available",
+    ),
     "noSkillsAddedYet": MessageLookupByLibrary.simpleMessage(
       "No skills added yet! Let\'s show off what you\'re great at!",
+    ),
+    "noSongsAvailable": MessageLookupByLibrary.simpleMessage(
+      "No songs available",
     ),
     "notExists": MessageLookupByLibrary.simpleMessage("Item not exists"),
     "notPaid": MessageLookupByLibrary.simpleMessage("notPaid"),
@@ -721,8 +775,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "numberOfSessions": MessageLookupByLibrary.simpleMessage(
       "Number of Sessions",
     ),
-    "numberOfSessionsInt": m15,
-    "numberOfSpotsLeft": m16,
+    "numberOfSessionsInt": m19,
+    "numberOfSpotsLeft": m20,
     "ok": MessageLookupByLibrary.simpleMessage("Ok"),
     "oops": MessageLookupByLibrary.simpleMessage("Oops"),
     "openOnMap": MessageLookupByLibrary.simpleMessage("Open on map"),
@@ -792,7 +846,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseEnterClassPrice": MessageLookupByLibrary.simpleMessage(
       "Please enter class price",
     ),
-    "pleaseEnterTheCodeSentSms": m17,
+    "pleaseEnterTheCodeSentSms": m21,
     "pleaseEnterValidMapLink": MessageLookupByLibrary.simpleMessage(
       "Please put valid link for google map",
     ),
@@ -814,8 +868,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectStartDate": MessageLookupByLibrary.simpleMessage(
       "Please select start date",
     ),
+    "pleaseSelectThreeWordsAtLeast": MessageLookupByLibrary.simpleMessage(
+      "Please Select 3 Words at Least",
+    ),
     "popular": MessageLookupByLibrary.simpleMessage("Popular"),
     "position": MessageLookupByLibrary.simpleMessage("Position"),
+    "practiceYourListeningSkillsWithAudioContent":
+        MessageLookupByLibrary.simpleMessage(
+          "Practice your listening skills with audio content",
+        ),
     "present": MessageLookupByLibrary.simpleMessage("Present"),
     "priceHighSortTitle": MessageLookupByLibrary.simpleMessage(
       "Price (High to Low)",
@@ -829,11 +890,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceLowToHigh": MessageLookupByLibrary.simpleMessage(
       "Price (low to high)",
     ),
-    "priceOfSessions": m18,
+    "priceOfSessions": m22,
     "pricePerSession": MessageLookupByLibrary.simpleMessage(
       "Price per Session",
     ),
-    "pricePerSessionEgp": m19,
+    "pricePerSessionEgp": m23,
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileAttributesBirthdayHint": MessageLookupByLibrary.simpleMessage(
       "dd/MM/yyyy",
@@ -853,6 +914,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "punctualityAndProfessionalism": MessageLookupByLibrary.simpleMessage(
       "Punctuality & Professionalism",
     ),
+    "questionNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "Question not available",
+    ),
+    "questionOfLength": m24,
+    "quizCompleted": MessageLookupByLibrary.simpleMessage(
+      "🎉 Quiz Completed! 🎉",
+    ),
     "rating": MessageLookupByLibrary.simpleMessage("rating"),
     "ratingHighSortTitle": MessageLookupByLibrary.simpleMessage(
       "Rating (High to Low)",
@@ -871,11 +939,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Required Age Groups",
     ),
     "resend": MessageLookupByLibrary.simpleMessage("Resend"),
-    "resendOtpCodeIn": m20,
+    "resendOtpCodeIn": m25,
     "reset": MessageLookupByLibrary.simpleMessage("Reset"),
     "resetFilters": MessageLookupByLibrary.simpleMessage("Reset Filters"),
     "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
     "retake": MessageLookupByLibrary.simpleMessage("Retake"),
+    "retry": MessageLookupByLibrary.simpleMessage(" Retry"),
     "retypePassword": MessageLookupByLibrary.simpleMessage("Re-type Password"),
     "reviewDetails": MessageLookupByLibrary.simpleMessage("Review Details"),
     "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
@@ -888,7 +957,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "searchAgain": MessageLookupByLibrary.simpleMessage("Search Again"),
-    "searchFor": m21,
+    "searchFor": m26,
     "secondWeekday": MessageLookupByLibrary.simpleMessage("Second Weekday"),
     "secondWeekdayTime": MessageLookupByLibrary.simpleMessage(
       "Second Weekday Time",
@@ -897,9 +966,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "seeMore": MessageLookupByLibrary.simpleMessage("See more"),
     "selectADate": MessageLookupByLibrary.simpleMessage("Select a date"),
     "selectEndDate": MessageLookupByLibrary.simpleMessage("Select End Date"),
+    "selectLevel": MessageLookupByLibrary.simpleMessage("Select Level"),
     "selectStartDate": MessageLookupByLibrary.simpleMessage(
       "Select Start Date",
     ),
+    "selectVoice": MessageLookupByLibrary.simpleMessage("Select Voice"),
     "serviceFee": MessageLookupByLibrary.simpleMessage("Service Fee"),
     "sessionStartTime": MessageLookupByLibrary.simpleMessage(
       "Session Start Time",
@@ -926,6 +997,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "showAllExperiences": MessageLookupByLibrary.simpleMessage(
       "Show All Experiences",
     ),
+    "showAnswer": MessageLookupByLibrary.simpleMessage("Show Answer"),
     "showCredential": MessageLookupByLibrary.simpleMessage("show credential"),
     "showReviewDetails": MessageLookupByLibrary.simpleMessage(
       "Show review details",
@@ -958,11 +1030,12 @@ class MessageLookup extends MessageLookupByLibrary {
           "Something went wrong. Please check your internet connection and try again later",
         ),
     "sort": MessageLookupByLibrary.simpleMessage("Sort"),
-    "sportCoach": m22,
+    "sportCoach": m27,
     "sports": MessageLookupByLibrary.simpleMessage("Sports"),
-    "spotsLeft": m23,
+    "spotsLeft": m28,
     "start": MessageLookupByLibrary.simpleMessage("Start"),
     "startDate": MessageLookupByLibrary.simpleMessage("Start Date"),
+    "startQuiz": MessageLookupByLibrary.simpleMessage("Start Quiz"),
     "startsFrom": MessageLookupByLibrary.simpleMessage("Starts from"),
     "submit": MessageLookupByLibrary.simpleMessage("submit"),
     "success": MessageLookupByLibrary.simpleMessage("Success!"),
@@ -1007,7 +1080,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "timeExample": MessageLookupByLibrary.simpleMessage("EX: 8PM"),
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "total": MessageLookupByLibrary.simpleMessage("Total"),
-    "totalPrice": m24,
+    "totalPrice": m29,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Try Again"),
     "unableToCancel": MessageLookupByLibrary.simpleMessage("Unable to Cancel"),
     "unableToCancelSubTitle": MessageLookupByLibrary.simpleMessage(
@@ -1060,6 +1133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "viewAll": MessageLookupByLibrary.simpleMessage("View All"),
     "viewProfile": MessageLookupByLibrary.simpleMessage("View Profile"),
+    "voices": MessageLookupByLibrary.simpleMessage("Voices"),
     "weWllBeHere": MessageLookupByLibrary.simpleMessage(
       "We\'ll be here when you return. See you later!",
     ),

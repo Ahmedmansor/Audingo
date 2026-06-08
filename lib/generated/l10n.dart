@@ -4449,6 +4449,296 @@ class LocaleKeys {
       args: [],
     );
   }
+
+  /// `Hint`
+  String get hint {
+    return Intl.message('Hint', name: 'hint', desc: '', args: []);
+  }
+
+  /// `Show Answer`
+  String get showAnswer {
+    return Intl.message('Show Answer', name: 'showAnswer', desc: '', args: []);
+  }
+
+  /// `Answer`
+  String get answer {
+    return Intl.message('Answer', name: 'answer', desc: '', args: []);
+  }
+
+  /// `Question {currentQuestion} of {length}`
+  String questionOfLength(Object currentQuestion, Object length) {
+    return Intl.message(
+      'Question $currentQuestion of $length',
+      name: 'questionOfLength',
+      desc: '',
+      args: [currentQuestion, length],
+    );
+  }
+
+  /// `Question not available`
+  String get questionNotAvailable {
+    return Intl.message(
+      'Question not available',
+      name: 'questionNotAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Quiz`
+  String get startQuiz {
+    return Intl.message('Start Quiz', name: 'startQuiz', desc: '', args: []);
+  }
+
+  /// `Please Select 3 Words at Least`
+  String get pleaseSelectThreeWordsAtLeast {
+    return Intl.message(
+      'Please Select 3 Words at Least',
+      name: 'pleaseSelectThreeWordsAtLeast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listen`
+  String get listen {
+    return Intl.message('Listen', name: 'listen', desc: '', args: []);
+  }
+
+  /// `Congratulations!`
+  String get congratulations {
+    return Intl.message(
+      'Congratulations!',
+      name: 'congratulations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `🎉 Quiz Completed! 🎉`
+  String get quizCompleted {
+    return Intl.message(
+      '🎉 Quiz Completed! 🎉',
+      name: 'quizCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dark Mode`
+  String get darkMode {
+    return Intl.message('Dark Mode', name: 'darkMode', desc: '', args: []);
+  }
+
+  /// `Select Voice`
+  String get selectVoice {
+    return Intl.message(
+      'Select Voice',
+      name: 'selectVoice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voices`
+  String get voices {
+    return Intl.message('Voices', name: 'voices', desc: '', args: []);
+  }
+
+  /// `Increase`
+  String get increase {
+    return Intl.message('Increase', name: 'increase', desc: '', args: []);
+  }
+
+  /// `Decrease`
+  String get decrease {
+    return Intl.message('Decrease', name: 'decrease', desc: '', args: []);
+  }
+
+  /// `DefaultText`
+  String get defaultText {
+    return Intl.message('DefaultText', name: 'defaultText', desc: '', args: []);
+  }
+
+  /// `Font Size {fontSize}`
+  String fontSize(Object fontSize) {
+    return Intl.message(
+      'Font Size $fontSize',
+      name: 'fontSize',
+      desc: '',
+      args: [fontSize],
+    );
+  }
+
+  /// `Examples:`
+  String get examples {
+    return Intl.message('Examples:', name: 'examples', desc: '', args: []);
+  }
+
+  /// `Error loading subtitles`
+  String get errorLoadingSubtitles {
+    return Intl.message(
+      'Error loading subtitles',
+      name: 'errorLoadingSubtitles',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ` Retry`
+  String get retry {
+    return Intl.message(' Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `Choose your level for {category}`
+  String chooseYourLevelForCategory(Object category) {
+    return Intl.message(
+      'Choose your level for $category',
+      name: 'chooseYourLevelForCategory',
+      desc: '',
+      args: [category],
+    );
+  }
+
+  /// `Select Level`
+  String get selectLevel {
+    return Intl.message(
+      'Select Level',
+      name: 'selectLevel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No items found for {category} at level {levelTag}`
+  String noItemsFound(Object category, Object levelTag) {
+    return Intl.message(
+      'No items found for $category at level $levelTag',
+      name: 'noItemsFound',
+      desc: '',
+      args: [category, levelTag],
+    );
+  }
+
+  /// `Error loading content`
+  String get errorLoadingContent {
+    return Intl.message(
+      'Error loading content',
+      name: 'errorLoadingContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Songs`
+  String get allSongs {
+    return Intl.message('All Songs', name: 'allSongs', desc: '', args: []);
+  }
+
+  /// `No songs available`
+  String get noSongsAvailable {
+    return Intl.message(
+      'No songs available',
+      name: 'noSongsAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discover`
+  String get discover {
+    return Intl.message('Discover', name: 'discover', desc: '', args: []);
+  }
+
+  /// `Learn with Music 🎵`
+  String get learnWithMusic {
+    return Intl.message(
+      'Learn with Music 🎵',
+      name: 'learnWithMusic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error loading education items`
+  String get errorLoadingEducationItems {
+    return Intl.message(
+      'Error loading education items',
+      name: 'errorLoadingEducationItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listening Time`
+  String get listeningTime {
+    return Intl.message(
+      'Listening Time',
+      name: 'listeningTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Practice your listening skills with audio content`
+  String get practiceYourListeningSkillsWithAudioContent {
+    return Intl.message(
+      'Practice your listening skills with audio content',
+      name: 'practiceYourListeningSkillsWithAudioContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No internet`
+  String get noInternet {
+    return Intl.message('No internet', name: 'noInternet', desc: '', args: []);
+  }
+
+  /// `Back online`
+  String get backOnline {
+    return Intl.message('Back online', name: 'backOnline', desc: '', args: []);
+  }
+
+  /// `No sections available`
+  String get noSectionsAvailable {
+    return Intl.message(
+      'No sections available',
+      name: 'noSectionsAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No audio available for {section}`
+  String noAudioAvailable(String section) {
+    return Intl.message(
+      'No audio available for $section',
+      name: 'noAudioAvailable',
+      desc: 'Error message when audio is not available for a section',
+      args: [section],
+    );
+  }
+
+  /// `Error loading AJ episodes`
+  String get errorLoadingAjEpisodes {
+    return Intl.message(
+      'Error loading AJ episodes',
+      name: 'errorLoadingAjEpisodes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No AJ Hoge episodes available`
+  String get noAjEpisodesAvailable {
+    return Intl.message(
+      'No AJ Hoge episodes available',
+      name: 'noAjEpisodesAvailable',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<LocaleKeys> {
