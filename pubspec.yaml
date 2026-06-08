@@ -1,6 +1,6 @@
 name: audingo
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
@@ -10,7 +10,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  
   gap: ^3.0.1
   shared_preferences: ^2.2.3
   flutter_svg: ^2.0.10+1
@@ -39,7 +38,6 @@ dependencies:
   http_parser: ^4.0.2
   json_annotation: ^4.9.0
   crypto: ^3.0.5
-
 
   flutter_localizations:
     sdk: flutter
@@ -83,7 +81,6 @@ dependencies:
   scrollable_positioned_list: ^0.3.8
   connectivity_plus: ^6.0.5
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -113,7 +110,7 @@ flutter_intl:
   arb_dir: assets/locale
   class_name: LocaleKeys
   output-localization-file: app_localizations.dart
-  
+
 #flutter pub run flutter_launcher_icons:main
 flutter_icons:
   android: true
@@ -130,8 +127,6 @@ flutter:
     - assets/images/
     - assets/sounds/
     - assets/animation/
-    - assets/srts/
-    - assets/songs/
 
   fonts:
     - family: DaggerSquare
