@@ -7,6 +7,7 @@ import 'package:audingo/modules/home/domain/entity/education_item_model.dart';
 import 'package:audingo/modules/home/presentation/cubits/filtered_content_cubit.dart';
 import 'package:audingo/modules/home/presentation/cubits/filtered_content_state.dart';
 import 'package:audingo/modules/home/presentation/widgets/education_list_view_item.dart';
+import 'package:audingo/modules/home/presentation/widgets/listening_list_view_item.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/modules/words_translation/presentation/screens/words_translation_screen.dart';
 import 'package:audingo/resources/gaps.dart';
@@ -36,7 +37,9 @@ class FilteredContentScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: ScreenAppBar(
-        '$category - $levelTag',
+        category == 'listening_time'
+            ? 'Audio Clips - $levelTag'
+            : '$category - $levelTag',
       ),
       body: BlocBuilder<FilteredContentCubit, FilteredContentState>(
         builder: (context, state) {
@@ -104,36 +107,47 @@ class FilteredContentScreen extends StatelessWidget {
                   .map((item) => _convertToEducationItemModel(item))
                   .toList();
 
+              final isListening = category == 'listening_time';
+
               return ListView.builder(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 itemCount: educationItemsModel.length,
                 itemBuilder: (context, index) {
                   final item = educationItemsModel[index];
+                  void onItemTap() {
+                    // Convert EducationItemModel to WordsTranslationArgs
+                    final args = WordsTranslationArgs(
+                      title: item.title,
+                      words: item.words,
+                      allQuestionsList: item.questions,
+                      allAnswersList: item.answers,
+                      videoId: item.videoId,
+                      subtitleFile: item.subtitleFile,
+                      songUrl: item.songUrl,
+                    );
+
+                    // Navigate using GoRouter
+                    WordsTranslationRoute($extra: args).push(context);
+
+                    quizCubit.clearSelectedQuestions();
+                  }
+
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: EducationListViewItem(
-                      title: item.title,
-                      image: item.image,
-                      level: item.level,
-                      onTap: () {
-                        // Convert EducationItemModel to WordsTranslationArgs
-                        final args = WordsTranslationArgs(
-                          title: item.title,
-                          words: item.words,
-                          allQuestionsList: item.questions,
-                          allAnswersList: item.answers,
-                          videoId: item.videoId,
-                          subtitleFile: item.subtitleFile,
-                          songUrl: item.songUrl,
-                        );
-
-                        // Navigate using GoRouter
-                        WordsTranslationRoute($extra: args).push(context);
-
-                        quizCubit.clearSelectedQuestions();
-                      },
-                    ),
+                    child: isListening
+                        ? ListeningListViewItem(
+                            title: item.title,
+                            image: item.image,
+                            level: item.level,
+                            onTap: onItemTap,
+                          )
+                        : EducationListViewItem(
+                            title: item.title,
+                            image: item.image,
+                            level: item.level,
+                            onTap: onItemTap,
+                          ),
                   );
                 },
               ).animate().fadeIn(duration: 600.ms, curve: Curves.easeIn);

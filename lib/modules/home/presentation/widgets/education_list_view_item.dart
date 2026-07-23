@@ -1,5 +1,4 @@
 import 'package:audingo/app/theme/app_colors.dart';
-import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
 
 class EducationListViewItem extends StatelessWidget {
@@ -9,158 +8,173 @@ class EducationListViewItem extends StatelessWidget {
     required this.image,
     required this.onTap,
     required this.level,
+    this.width = 210,
   });
 
   final String title;
   final String image;
   final Map? level;
   final void Function()? onTap;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
+    // Parse title and artist from "Title - Artist" format if present
+    final parts = title.split(' - ');
+    final displayTitle = parts[0].trim();
+    final displayArtist = parts.length > 1 ? parts[1].trim() : 'English Song';
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(right: 16),
-        width: 280,
+        width: width,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.darkGreyDark, // Matching dark card background
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withValues(alpha: 0.15),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // 1:1 Aspect Ratio Container
-            AspectRatio(
-              aspectRatio: 1.0,
-              child: Stack(
-                clipBehavior: Clip.hardEdge,
-                children: [
-                  // Main image container with enhanced shadow
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey[700],
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withAlpha(77),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                          spreadRadius: 0,
+            // ── Top Row: Cover Image + Title & Artist ─────────────────────────
+            Row(
+              children: [
+                // Cover Image
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: AppColors.darkGreyLight,
+                    borderRadius: BorderRadius.circular(12),
+                    image: image.isNotEmpty
+                        ? DecorationImage(
+                            image: NetworkImage(image),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
+                  ),
+                  child: image.isEmpty
+                      ? const Icon(
+                          Icons.music_note_rounded,
+                          color: AppColors.white,
+                          size: 24,
+                        )
+                      : null,
+                ),
+                const SizedBox(width: 10),
+                // Title and Artist Column
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        displayTitle,
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.white,
                         ),
-                      ],
-                      image: image.isNotEmpty
-                          ? DecorationImage(
-                              image: NetworkImage(image),
-                              fit: BoxFit.cover,
-                            )
-                          : null,
-                    ),
-                  ),
-                  // Subtle gradient overlay for depth
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withAlpha(77),
-                          ],
-                          stops: const [0.6, 1.0],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        displayArtist,
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 11,
+                          color: AppColors.greyForText,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
+                    ],
                   ),
-                  // Vertical level indicators on the left side
-                  Positioned(
-                    left: 0,
-                    bottom: 0,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10, bottom: 10),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          LevelsOfTheAudio(
-                            alphabet: 'A1',
-                            level: level,
-                          ),
-                          Gaps.dp6,
-                          LevelsOfTheAudio(
-                            alphabet: 'A2',
-                            level: level,
-                          ),
-                          Gaps.dp6,
-                          LevelsOfTheAudio(
-                            alphabet: 'B1',
-                            level: level,
-                          ),
-                          Gaps.dp6,
-                          LevelsOfTheAudio(
-                            alphabet: 'B2',
-                            level: level,
-                          ),
-                          Gaps.dp6,
-                          LevelsOfTheAudio(
-                            alphabet: 'C1',
-                            level: level,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  // Enhanced Play button with glow effect
-                  Positioned(
-                    bottom: 16,
-                    right: 16,
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withAlpha(128),
-                            blurRadius: 16,
-                            spreadRadius: 2,
-                            offset: const Offset(0, 4),
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withAlpha(77),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.play_arrow_rounded,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            // ── Progress Header Label ─────────────────────────────────────────
+            const Text(
+              'Progress',
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.greyForText,
               ),
             ),
-            Gaps.dp12,
-            // White title with shadow for dark mood
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-                height: 1.3,
-                letterSpacing: 0.2,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withAlpha(128),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            const SizedBox(height: 8),
+            // ── Levels Progress Grid/Pairs ────────────────────────────────────
+            Column(
+              children: [
+                // Row 1: A1 & A2
+                Row(
+                  children: [
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'A1',
+                        percentage: level?['A1'] ?? '0%',
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'A2',
+                        percentage: level?['A2'] ?? '0%',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                // Row 2: B1 & B2
+                Row(
+                  children: [
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'B1',
+                        percentage: level?['B1'] ?? '0%',
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'B2',
+                        percentage: level?['B2'] ?? '0%',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                // Row 3: C1 & C2
+                Row(
+                  children: [
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'C1',
+                        percentage: level?['C1'] ?? '0%',
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: LevelProgressItem(
+                        label: 'C2',
+                        percentage: level?['C2'] ?? '0%',
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),
@@ -169,81 +183,73 @@ class EducationListViewItem extends StatelessWidget {
   }
 }
 
-class LevelsOfTheAudio extends StatelessWidget {
-  const LevelsOfTheAudio({
-    super.key,
-    required this.level,
-    required this.alphabet,
-  });
+class LevelProgressItem extends StatelessWidget {
+  final String label;
+  final dynamic percentage;
 
-  final Map? level;
-  final String alphabet;
+  const LevelProgressItem({
+    super.key,
+    required this.label,
+    required this.percentage,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final levelValue = level?[alphabet] ?? '';
-    if (levelValue.toString().isEmpty) {
-      return const SizedBox.shrink();
+    // Parse percentage to double
+    double progress = 0.0;
+    String displayPct = '0%';
+    if (percentage != null) {
+      final String pctStr = percentage.toString().trim();
+      displayPct = pctStr.contains('%') ? pctStr : '$pctStr%';
+      final cleanPercentage = pctStr.replaceAll('%', '').trim();
+      final parsed = double.tryParse(cleanPercentage);
+      if (parsed != null) {
+        progress = (parsed / 100.0).clamp(0.0, 1.0);
+      }
     }
 
-    return Container(
-      width: 55,
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppColors.primary.withAlpha(230),
-            AppColors.primary.withAlpha(179),
+    final hasProgress = progress > 0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: hasProgress ? AppColors.white : AppColors.greyForText,
+              ),
+            ),
+            Text(
+              displayPct,
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 10,
+                color: hasProgress ? AppColors.white.withValues(alpha: 0.8) : AppColors.greyForText,
+              ),
+            ),
           ],
         ),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: Colors.white.withAlpha(77),
-          width: 0.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(51),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            alphabet,
-            style: const TextStyle(
-              fontSize: 8,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 0.3,
-            ),
-          ),
-          Gaps.dp4,
-          Container(
-            width: 1,
-            height: 12,
-            decoration: BoxDecoration(
-              color: Colors.white.withAlpha(77),
-              borderRadius: BorderRadius.circular(0.5),
-            ),
-          ),
-          Gaps.dp4,
-          Flexible(
-            child: Text(
-              levelValue.toString(),
-              style: const TextStyle(
-                fontSize: 8,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+        const SizedBox(height: 4),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 6,
+            child: LinearProgressIndicator(
+              value: progress,
+              backgroundColor: AppColors.primary.withValues(alpha: 0.15),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                hasProgress ? AppColors.primary : AppColors.primary.withValues(alpha: 0.05),
               ),
-              overflow: TextOverflow.ellipsis,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

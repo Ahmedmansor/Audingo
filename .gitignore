@@ -48,3 +48,10 @@ app.*.map.json
 # Generated Flutter files (Freezed & Json Serializable)
 *.freezed.dart
 *.g.dart
+
+
+
+.env
+
+# Generated localization files
+lib/generated/

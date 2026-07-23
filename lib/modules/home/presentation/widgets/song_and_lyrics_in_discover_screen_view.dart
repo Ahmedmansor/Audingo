@@ -35,8 +35,8 @@ class SongsAndLyricsInDiscoverScreenView extends StatelessWidget {
         ),
         Gaps.dp16,
         SizedBox(
-          // Height for 1:1 aspect ratio items (280px width + title space ~60px)
-          height: 350,
+          // Height adjusted for the new compact education item card
+          height: 220,
           child: ListView.builder(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,

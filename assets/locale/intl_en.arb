@@ -557,5 +557,42 @@
     }
   },
   "errorLoadingAjEpisodes": "Error loading AJ episodes",
-  "noAjEpisodesAvailable": "No AJ Hoge episodes available"
+  "noAjEpisodesAvailable": "No AJ Hoge episodes available",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "dayStreak": "{count} Day Streak",
+  "@dayStreak": {
+    "description": "User daily streak count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchHint": "Search music, podcasts, stories...",
+  "listeningGoals": "Listening Goals",
+  "dailyProgress": "Daily Progress: {progress}%",
+  "@dailyProgress": {
+    "description": "Daily progress percentage",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "viewGoals": "View Goals",
+  "audioByLevel": "Audio by Level",
+  "levelA1": "Level A1",
+  "levelA2": "Level A2",
+  "levelB1": "Level B1",
+  "levelB2": "Level B2",
+  "beginnerClips": "Beginner Clips",
+  "elementaryClips": "Elementary Clips",
+  "intermediate": "Intermediate",
+  "upperIntermediate": "Upper Intermed.",
+  "ajHogeLessons": "AJ Hoge Lessons 📚",
+  "progressByLevel": "Progress by Level",
+  "listeningLesson": "Listening Lesson",
+  "audioBadge": "Audio"
 }

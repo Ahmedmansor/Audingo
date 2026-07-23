@@ -550,5 +550,42 @@
     }
   },
   "errorLoadingAjEpisodes": "خطأ في تحميل حلقات AJ",
-  "noAjEpisodesAvailable": "لا توجد حلقات AJ Hoge متاحة"
+  "noAjEpisodesAvailable": "لا توجد حلقات AJ Hoge متاحة",
+  "goodMorning": "صباح الخير",
+  "goodAfternoon": "مساء الخير",
+  "goodEvening": "مساء الخير",
+  "dayStreak": "{count} أيام متتالية",
+  "@dayStreak": {
+    "description": "عدد الأيام المتتالية للمستخدم",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchHint": "ابحث عن الموسيقى، البودكاست، القصص...",
+  "listeningGoals": "أهداف الاستماع",
+  "dailyProgress": "التقدم اليومي: {progress}%",
+  "@dailyProgress": {
+    "description": "نسبة التقدم اليومي",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "viewGoals": "عرض الأهداف",
+  "audioByLevel": "الصوتيات حسب المستوى",
+  "levelA1": "المستوى A1",
+  "levelA2": "المستوى A2",
+  "levelB1": "المستوى B1",
+  "levelB2": "المستوى B2",
+  "beginnerClips": "مقاطع للمبتدئين",
+  "elementaryClips": "مقاطع أساسية",
+  "intermediate": "متوسط",
+  "upperIntermediate": "فوق المتوسط",
+  "ajHogeLessons": "دروس AJ Hoge 📚",
+  "progressByLevel": "التقدم حسب المستوى",
+  "listeningLesson": "درس استماع",
+  "audioBadge": "صوتيات"
 }

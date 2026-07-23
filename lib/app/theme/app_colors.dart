@@ -132,4 +132,10 @@ abstract class AppColors {
   static const softMint = Color(0xFFE8E0E8); // Based on mutedPurpleLavenderSoft
   static const paleSlateGray = Color(0xFFBEBDBD);
   static const silverGray = Color(0xFFC3C3C3);
+
+  // Audio by Level Custom Dark Colors
+  static const audioByLevelGradientStart = Color(0xFF5D2400); // Dark glowing orange-brown
+  static const audioByLevelGradientEnd = Color(0xFF141414);   // Dark grey-black
+  static const audioByLevelShadow = Color(0x33000000);        // Subtle dark shadow
 }
+
