@@ -49,9 +49,11 @@ app.*.map.json
 *.freezed.dart
 *.g.dart
 
-
+/listening time
 
 .env
 
 # Generated localization files
 lib/generated/
+
+# scripts_python/

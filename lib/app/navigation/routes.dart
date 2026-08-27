@@ -53,10 +53,12 @@ class WordsTranslationRoute extends GoRouteData {
 
 @TypedGoRoute<QuizRoute>(path: '/quiz', name: 'quiz_screen')
 class QuizRoute extends GoRouteData {
-  const QuizRoute();
+  final QuizArgs? $extra;
+  const QuizRoute({this.$extra});
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => QuizScreen();
+  Widget build(BuildContext context, GoRouterState state) =>
+      QuizScreen(args: $extra);
 }
 
 @TypedGoRoute<SettingsRoute>(path: '/settings', name: 'settings_screen')

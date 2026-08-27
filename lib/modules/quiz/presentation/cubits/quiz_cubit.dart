@@ -8,69 +8,40 @@ import 'package:remove_diacritic/remove_diacritic.dart';
 import 'package:vibration/vibration.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:fimber/fimber.dart';
+import 'package:audingo/localization/localization.dart';
+import 'package:audingo/modules/quiz/domain/entities/quiz_word.dart';
+import 'package:audingo/modules/quiz/domain/usecases/get_episode_quiz_words_usecase.dart';
 
 part 'quiz_cubit.freezed.dart';
 part 'quiz_state.dart';
 
 @injectable
 class QuizCubit extends Cubit<QuizState> {
-  // Constants for better maintainability
   static const int _maxEmptyFields = 3;
   static const int _minEmptyFields = 1;
   static const int _vibrationDuration = 500;
 
-  QuizCubit()
-      : super(const QuizState(
-          selectedQuestions: [],
-          selectedAnswers: [],
-          currentQuestionIndex: 0,
-          separatedChars: [],
-          controllers: [],
-          emptyIndexes: [],
-          focusNodes: [],
-          isCorrect: false,
-          isIncorrect: false,
-          showAnswer: false,
-          isFinished: false,
-          currentLessonTitle: null,
-        ));
-
-  static QuizCubit get(context) => BlocProvider.of(context);
-
-  // Audio player
+  final GetEpisodeQuizWordsUseCase _getEpisodeQuizWordsUseCase;
   final AudioPlayer _audioPlayer = AudioPlayer();
 
-  // Simple flag-based approach - NO helper methods needed!
+  QuizCubit(this._getEpisodeQuizWordsUseCase) : super(const QuizState());
 
-  // Add user Questions in selectedQuestions list using check box
-  void updateValue(bool newValue, String word) {
-    List<String> newQuestions = List.from(state.selectedQuestions);
+  static QuizCubit get(BuildContext context) => BlocProvider.of<QuizCubit>(context);
 
-    if (newValue) {
-      // Check if word already exists to avoid duplicates
-      if (!newQuestions.contains(word)) {
-        newQuestions.add(word);
-        Fimber.d('Added word: "$word"');
-      }
-    } else {
-      newQuestions.remove(word);
-    }
-
-    // Simple state update - direct access to state properties
+  /// Load quiz words for an episode directly from the lightweight RPC query
+  Future<void> loadQuizForEpisode({
+    required String educationItemId,
+    String? title,
+    String? languageCode,
+    List<String>? selectedWords,
+  }) async {
     emit(state.copyWith(
-      selectedQuestions: newQuestions,
-      isCorrect: false,
-      isIncorrect: false,
-      showAnswer: false,
-      isFinished: false,
-    ));
-  }
-
-  // Clear selected questions
-  void clearSelectedQuestions() {
-    emit(QuizState(
-      selectedQuestions: [],
-      selectedAnswers: [],
+      isLoading: true,
+      hasError: false,
+      errorMessage: null,
+      currentEducationItemId: educationItemId,
+      currentLessonTitle: title,
+      quizWords: [],
       currentQuestionIndex: 0,
       separatedChars: [],
       controllers: [],
@@ -80,136 +51,113 @@ class QuizCubit extends Cubit<QuizState> {
       isIncorrect: false,
       showAnswer: false,
       isFinished: false,
-      currentLessonTitle: state.currentLessonTitle,
+      currentAnswer: null,
+      currentPrompt: null,
     ));
+
+    final result = await _getEpisodeQuizWordsUseCase(educationItemId);
+
+    result.fold(
+      (failure) {
+        Fimber.e('Failed to load quiz words: ${failure.message}');
+        emit(state.copyWith(
+          isLoading: false,
+          hasError: true,
+          errorMessage: failure.message,
+        ));
+      },
+      (words) {
+        List<QuizWord> filteredWords = words;
+        if (selectedWords != null && selectedWords.isNotEmpty) {
+          final selectedSet =
+              selectedWords.map((s) => s.toLowerCase().trim()).toSet();
+          filteredWords = words.where((w) {
+            final wordLower = w.word.toLowerCase().trim();
+            final arabicMeaning = w.getMeaning('ar').toLowerCase().trim();
+            return selectedSet.contains(wordLower) ||
+                selectedSet.contains(arabicMeaning) ||
+                selectedSet.any((sel) =>
+                    sel.isNotEmpty &&
+                    (wordLower == sel || arabicMeaning == sel));
+          }).toList();
+        }
+
+        Fimber.d(
+            'Loaded ${filteredWords.length} quiz words (out of ${words.length} total) for episode $educationItemId');
+        emit(state.copyWith(
+          isLoading: false,
+          hasError: false,
+          quizWords: filteredWords,
+          currentQuestionIndex: 0,
+        ));
+
+        if (filteredWords.isNotEmpty) {
+          prepareQuestion(languageCode: languageCode);
+        }
+      },
+    );
   }
 
-  // Check if lesson has changed and clear selected questions if needed
-  void checkAndClearIfLessonChanged(String lessonTitle) {
-    if (state.currentLessonTitle != null &&
-        state.currentLessonTitle != lessonTitle) {
-      // Lesson has changed, clear selected questions
-      Fimber.d(
-          'Lesson changed from "${state.currentLessonTitle}" to "$lessonTitle". Clearing selected questions.');
-      emit(QuizState(
-        selectedQuestions: [],
-        selectedAnswers: [],
-        currentQuestionIndex: 0,
-        separatedChars: [],
-        controllers: [],
-        emptyIndexes: [],
-        focusNodes: [],
-        isCorrect: false,
-        isIncorrect: false,
-        showAnswer: false,
-        isFinished: false,
-        currentLessonTitle: lessonTitle,
-      ));
-    } else {
-      // Update current lesson title only
-      emit(state.copyWith(currentLessonTitle: lessonTitle));
-    }
-  }
+  /// Prepare the current question (masking characters and setting the prompt)
+  void prepareString() => prepareQuestion();
 
-  // Get answers for selected questions
-  void getAnswersForSelectedQuestions({
-    required List<String> allQuestions,
-    required List<String> allAnswers,
-  }) {
-    if (state.selectedQuestions.isEmpty) {
-      Fimber.w('No questions selected for quiz');
+  void prepareQuestion({String? languageCode}) {
+    if (state.quizWords.isEmpty ||
+        state.currentQuestionIndex >= state.quizWords.length) {
+      Fimber.w('Cannot prepare question: quiz words empty or index out of bounds');
       return;
     }
 
-    List<String> newAnswers = [];
+    final currentWordObj = state.quizWords[state.currentQuestionIndex];
+    final originalString = currentWordObj.word;
+    final activeLanguage =
+        languageCode ?? Localization.locale.value.languageCode;
+    final prompt = currentWordObj.getMeaning(activeLanguage);
 
-    for (String question in state.selectedQuestions) {
-      int index = allQuestions.indexOf(question);
-      if (index != -1) {
-        String answer = allAnswers[index];
-        newAnswers.add(answer);
-      } else {
-        newAnswers.add("Answer not found");
-        Fimber.w('Answer not found for question: "$question"');
-      }
-    }
-
-    emit(state.copyWith(
-      selectedAnswers: newAnswers,
-      currentQuestionIndex: 0,
-      isCorrect: false,
-      isIncorrect: false,
-      showAnswer: false,
-      isFinished: false,
-    ));
-
-    if (newAnswers.isNotEmpty) {
-      prepareString();
-    }
-  }
-
-  // Prepare string for quiz
-  void prepareString() {
-    if (state.currentQuestionIndex >= state.selectedAnswers.length) {
-      Fimber.e('Question index out of bounds: ${state.currentQuestionIndex}');
-      return;
-    }
-
-    String originalString = state.selectedAnswers[state.currentQuestionIndex];
     if (originalString.isEmpty) {
-      Fimber.w(
-          'Empty answer string for question index: ${state.currentQuestionIndex}');
+      Fimber.w('Empty word for question index: ${state.currentQuestionIndex}');
       return;
     }
 
-    List<String> newSeparatedChars = originalString.split('');
+    final newSeparatedChars = originalString.split('');
+    final newControllers = List.generate(
+      newSeparatedChars.length,
+      (_) => TextEditingController(),
+    );
+    final newFocusNodes = List.generate(
+      newSeparatedChars.length,
+      (_) => FocusNode(),
+    );
 
-    List<TextEditingController> newControllers = List.generate(
-        newSeparatedChars.length, (index) => TextEditingController());
-
-    // focusNodes to go to the next field
-    List<FocusNode> newFocusNodes =
-        List.generate(newSeparatedChars.length, (index) => FocusNode());
-
-    // Count non-space characters to determine valid empty fields
-    int nonSpaceChars = newSeparatedChars.where((char) => char != ' ').length;
-
-    // Determine the number of empty indexes based on non-space characters
-    int numEmptyIndexes = min(_maxEmptyFields, nonSpaceChars - 1);
-    if (numEmptyIndexes <= 0) {
-      numEmptyIndexes = _minEmptyFields; // Ensure at least one empty field
-    }
-
-    // Generate random indexes to leave empty (excluding spaces)
-    Random random = Random();
-    List<int> newEmptyIndexes = [];
-    List<int> validIndexes = [];
-
-    // Create list of valid indexes (excluding spaces)
+    // Identify non-space character indices
+    final validIndexes = <int>[];
     for (int i = 0; i < newSeparatedChars.length; i++) {
       if (newSeparatedChars[i] != ' ') {
         validIndexes.add(i);
       }
     }
 
-    // Ensure we don't try to create more empty fields than valid characters
-    int actualEmptyFields = min(numEmptyIndexes, validIndexes.length);
+    // Determine number of empty slots (1 to 3)
+    int numEmptyIndexes = min(_maxEmptyFields, validIndexes.length - 1);
+    if (numEmptyIndexes <= 0) {
+      numEmptyIndexes = _minEmptyFields;
+    }
+    final actualEmptyFields = min(numEmptyIndexes, validIndexes.length);
 
+    final random = Random();
+    final newEmptyIndexes = <int>[];
     while (newEmptyIndexes.length < actualEmptyFields) {
-      int randomValidIndex = random.nextInt(validIndexes.length);
-      int originalIndex = validIndexes[randomValidIndex];
-
+      final randomValidIndex = random.nextInt(validIndexes.length);
+      final originalIndex = validIndexes[randomValidIndex];
       if (!newEmptyIndexes.contains(originalIndex)) {
         newEmptyIndexes.add(originalIndex);
       }
     }
-
-    // Sort empty indexes for better UX
     newEmptyIndexes.sort();
 
-    // Create new separated chars with empty spaces
-    List<String> finalSeparatedChars = List.from(newSeparatedChars);
-    for (int index in newEmptyIndexes) {
+    // Create separated chars with blanks for empty indexes
+    final finalSeparatedChars = List<String>.from(newSeparatedChars);
+    for (final index in newEmptyIndexes) {
       finalSeparatedChars[index] = '';
     }
 
@@ -218,6 +166,8 @@ class QuizCubit extends Cubit<QuizState> {
       controllers: newControllers,
       emptyIndexes: newEmptyIndexes,
       focusNodes: newFocusNodes,
+      currentAnswer: originalString,
+      currentPrompt: prompt,
       isCorrect: false,
       isIncorrect: false,
       showAnswer: false,
@@ -225,102 +175,70 @@ class QuizCubit extends Cubit<QuizState> {
     ));
   }
 
-  // Check answer
-  void checkAnswer() {
-    // Validate state before proceeding
+  /// Check the user's filled answer
+  void checkAnswer({String? languageCode}) {
     if (state.emptyIndexes.isEmpty || state.controllers.isEmpty) {
       Fimber.w('Cannot check answer: missing controllers or empty indexes');
       return;
     }
 
-    // Build user answer by combining filled characters + user input
-    String userAnswer = '';
+    final currentWordObj = state.quizWords[state.currentQuestionIndex];
+    final originalAnswer = currentWordObj.word;
+    final completeAnswer = List<String>.from(originalAnswer.split(''));
 
-    // First, get the original answer with filled characters
-    String originalAnswer = state.selectedAnswers[state.currentQuestionIndex];
-    List<String> originalChars = originalAnswer.split('');
-
-    // Create the complete answer by filling in user input
-    List<String> completeAnswer = List.from(originalChars);
-
-    // Fill in the empty indexes with user input
     for (int i = 0; i < state.emptyIndexes.length; i++) {
-      int emptyIndex = state.emptyIndexes[i];
+      final emptyIndex = state.emptyIndexes[i];
       if (emptyIndex < state.controllers.length) {
-        String userInput = state.controllers[emptyIndex].text;
-        completeAnswer[emptyIndex] = userInput;
+        completeAnswer[emptyIndex] = state.controllers[emptyIndex].text;
       }
     }
 
-    // Join the complete answer
-    userAnswer = completeAnswer.join('');
+    final userAnswer = completeAnswer.join('');
+    final normalizedUser = removeDiacritics(userAnswer.toLowerCase().trim());
+    final normalizedCorrect =
+        removeDiacritics(originalAnswer.toLowerCase().trim());
 
-    // Get correct answer
-    String correctAnswer = state.selectedAnswers[state.currentQuestionIndex];
-
-    // Normalize both answers for comparison
-    String normalizedUserAnswer =
-        removeDiacritics(userAnswer.toLowerCase().trim());
-    String normalizedCorrectAnswer =
-        removeDiacritics(correctAnswer.toLowerCase().trim());
-
-    if (normalizedUserAnswer == normalizedCorrectAnswer) {
-      // Correct answer
-      // _audioPlayer.play(AssetSource('sounds/correct_answer.mp3')); // TODO: Add audio file
-
+    if (normalizedUser == normalizedCorrect) {
       emit(state.copyWith(
         isCorrect: true,
         isIncorrect: false,
         showAnswer: false,
-        isFinished: false,
       ));
 
-      // Move to next question immediately
-      _moveToNextQuestion();
+      _moveToNextQuestion(languageCode: languageCode);
     } else {
-      // Incorrect answer
-      // _audioPlayer.play(AssetSource('sounds/wrong_answer.mp3')); // TODO: Add audio file
       Vibration.vibrate(duration: _vibrationDuration);
-
       emit(state.copyWith(
         isCorrect: false,
         isIncorrect: true,
         showAnswer: false,
-        isFinished: false,
       ));
     }
   }
 
-  // Show current answer
+  /// Show the current correct answer
   void showCurrentAnswer() {
-    if (state.currentQuestionIndex >= state.selectedAnswers.length) {
-      Fimber.w('Cannot show answer: question index out of bounds');
+    if (state.quizWords.isEmpty ||
+        state.currentQuestionIndex >= state.quizWords.length) {
       return;
     }
 
-    String correctAnswer = state.selectedAnswers[state.currentQuestionIndex];
-    if (correctAnswer.isEmpty) {
-      Fimber.w('Cannot show answer: empty answer string');
-      return;
-    }
-
+    final correctAnswer = state.quizWords[state.currentQuestionIndex].word;
     _audioPlayer.play(AssetSource('sounds/hintSound.mp3'));
 
     emit(state.copyWith(
       isCorrect: false,
       isIncorrect: false,
       showAnswer: true,
-      isFinished: false,
       currentAnswer: correctAnswer,
     ));
   }
 
-  // Move to next question
-  void _moveToNextQuestion() {
-    int nextIndex = state.currentQuestionIndex + 1;
+  /// Move to next question
+  void _moveToNextQuestion({String? languageCode}) {
+    final nextIndex = state.currentQuestionIndex + 1;
 
-    if (nextIndex < state.selectedAnswers.length) {
-      // Move to next question
+    if (nextIndex < state.quizWords.length) {
       emit(state.copyWith(
         currentQuestionIndex: nextIndex,
         isCorrect: false,
@@ -329,10 +247,8 @@ class QuizCubit extends Cubit<QuizState> {
         isFinished: false,
       ));
 
-      // Prepare string for next question
-      prepareString();
+      prepareQuestion(languageCode: languageCode);
     } else {
-      // Quiz finished
       emit(state.copyWith(
         isCorrect: false,
         isIncorrect: false,
@@ -342,11 +258,19 @@ class QuizCubit extends Cubit<QuizState> {
     }
   }
 
-  // Reset quiz
+  /// Update prompt when active language changes
+  void updateLanguage(String languageCode) {
+    if (state.quizWords.isNotEmpty &&
+        state.currentQuestionIndex < state.quizWords.length) {
+      final currentWordObj = state.quizWords[state.currentQuestionIndex];
+      final prompt = currentWordObj.getMeaning(languageCode);
+      emit(state.copyWith(currentPrompt: prompt));
+    }
+  }
+
+  /// Reset the quiz
   void resetQuiz() {
-    emit(QuizState(
-      selectedQuestions: state.selectedQuestions,
-      selectedAnswers: [],
+    emit(state.copyWith(
       currentQuestionIndex: 0,
       separatedChars: [],
       controllers: [],
@@ -356,12 +280,60 @@ class QuizCubit extends Cubit<QuizState> {
       isIncorrect: false,
       showAnswer: false,
       isFinished: false,
-      currentLessonTitle: state.currentLessonTitle,
+      currentAnswer: null,
+      currentPrompt: null,
     ));
+
+    if (state.quizWords.isNotEmpty) {
+      prepareQuestion();
+    }
+  }
+
+  /// Update selected question value (for checkbox toggle)
+  void updateValue(bool newValue, String word) {
+    final newQuestions = List<String>.from(state.selectedQuestions);
+    if (newValue) {
+      if (!newQuestions.contains(word)) {
+        newQuestions.add(word);
+      }
+    } else {
+      newQuestions.remove(word);
+    }
+    emit(state.copyWith(selectedQuestions: newQuestions));
+  }
+
+  /// Check and clear if lesson changed
+  void checkAndClearIfLessonChanged(String lessonTitle) {
+    if (state.currentLessonTitle != null &&
+        state.currentLessonTitle != lessonTitle) {
+      clearSelectedQuestions();
+      emit(state.copyWith(currentLessonTitle: lessonTitle));
+    } else {
+      emit(state.copyWith(currentLessonTitle: lessonTitle));
+    }
+  }
+
+  /// Clear selected questions / legacy reset
+  void clearSelectedQuestions() {
+    emit(const QuizState());
+  }
+
+  void _disposeControllersAndFocusNodes() {
+    for (final c in state.controllers) {
+      try {
+        c.dispose();
+      } catch (_) {}
+    }
+    for (final f in state.focusNodes) {
+      try {
+        f.dispose();
+      } catch (_) {}
+    }
   }
 
   @override
   Future<void> close() {
+    _disposeControllersAndFocusNodes();
     _audioPlayer.dispose();
     return super.close();
   }

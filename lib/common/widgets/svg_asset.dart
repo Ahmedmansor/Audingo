@@ -43,15 +43,6 @@ class SvgAsset extends StatelessWidget {
       placeholderBuilder: (context) => SizedBox(
         width: iconSize ?? 20,
         height: iconSize ?? 20,
-        child: const Center(
-          child: SizedBox(
-            width: 12,
-            height: 12,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-            ),
-          ),
-        ),
       ),
     );
   }

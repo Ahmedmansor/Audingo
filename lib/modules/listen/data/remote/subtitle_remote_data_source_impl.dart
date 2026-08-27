@@ -18,12 +18,14 @@ class SubtitleRemoteDataSourceImpl implements SubtitleRemoteDataSource {
   Result<List<SubtitleEntryDto>> getSubtitlesByEducationItemId(
       String educationItemId) async {
     try {
-      // Fetch subtitle entries with their vocabulary items
+      // Fetch subtitle entries with their vocabulary words
       final response = await _supabase
           .from('subtitle_entries')
           .select('''
             *,
-            vocabulary_items(*)
+            subtitle_words(
+              words(id, word, part_of_speech, pronunciation, difficulty, audio_url, translations)
+            )
           ''')
           .eq('education_item_id', educationItemId)
           .order('order_index', ascending: true);
@@ -38,54 +40,12 @@ class SubtitleRemoteDataSourceImpl implements SubtitleRemoteDataSource {
 
       for (final item in response as List) {
         try {
-          // Parse vocabulary items - can be List, Map, or null
-          List<VocabularyItemDto>? vocabItemsDto;
-          final vocabItemsData = item['vocabulary_items'];
-          if (vocabItemsData != null) {
-            if (vocabItemsData is List && vocabItemsData.isNotEmpty) {
-              vocabItemsDto = vocabItemsData
-                  .map((v) {
-                    try {
-                      return VocabularyItemDto.fromJson(
-                          v as Map<String, dynamic>);
-                    } catch (e) {
-                      Fimber.w('Error parsing vocabulary item: $e');
-                      return null;
-                    }
-                  })
-                  .whereType<VocabularyItemDto>()
-                  .toList();
-            } else if (vocabItemsData is Map) {
-              // Handle single vocabulary item
-              try {
-                vocabItemsDto = [
-                  VocabularyItemDto.fromJson(
-                      vocabItemsData as Map<String, dynamic>)
-                ];
-              } catch (e) {
-                Fimber.w('Error parsing single vocabulary item: $e');
-              }
-            }
+          if (item is Map<String, dynamic>) {
+            subtitleEntries.add(SubtitleEntryDto.fromJson(item));
           }
-
-          // Create subtitle entry DTO
-          final itemMap = item as Map<String, dynamic>;
-          subtitleEntries.add(SubtitleEntryDto(
-            id: itemMap['id'] as String,
-            educationItemId: itemMap['education_item_id'] as String,
-            startTime: itemMap['start_time'] as String,
-            endTime: itemMap['end_time'] as String,
-            englishLine: itemMap['english_line'] as String,
-            arabicTranslation: itemMap['arabic_translation'] as String?,
-            grammarNote: itemMap['grammar_note'] as String?,
-            culturalNote: itemMap['cultural_note'] as String?,
-            orderIndex: itemMap['order_index'] as int,
-            vocabularyItems: vocabItemsDto,
-          ));
         } catch (e, stackTrace) {
           Fimber.e('Error parsing subtitle entry: $e',
               ex: e, stacktrace: stackTrace);
-          // Continue with next entry instead of failing completely
         }
       }
 
@@ -101,7 +61,6 @@ class SubtitleRemoteDataSourceImpl implements SubtitleRemoteDataSource {
     } on PostgrestException catch (e, stackTrace) {
       Fimber.e('Database error loading subtitles: $e',
           ex: e, stacktrace: stackTrace);
-      // Use NetworkErrorDetector for clean network error detection
       final isNetworkError =
           NetworkErrorDetector.isNetworkPostgrestError(e.message);
       return Left(isNetworkError
@@ -110,7 +69,6 @@ class SubtitleRemoteDataSourceImpl implements SubtitleRemoteDataSource {
     } catch (e, stackTrace) {
       Fimber.e('Unexpected error loading subtitles from Supabase: $e',
           ex: e, stacktrace: stackTrace);
-      // Use NetworkErrorDetector for clean network error detection
       final isNetworkError = NetworkErrorDetector.isNetworkException(e) ||
           NetworkErrorDetector.isNetworkError(e.toString());
       return Left(isNetworkError
@@ -119,3 +77,4 @@ class SubtitleRemoteDataSourceImpl implements SubtitleRemoteDataSource {
     }
   }
 }
+

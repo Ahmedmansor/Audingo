@@ -29,11 +29,12 @@ class QuizWordDisplay extends StatelessWidget {
         final words = _groupCharactersByWords(state.separatedChars);
 
         return Wrap(
+          key: ValueKey('wrap_${state.currentQuestionIndex}_${state.currentAnswer}'),
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 12,
           runSpacing: 12,
-          children: words.map((word) => _buildWord(word)).toList(),
+          children: words.map((word) => _buildWord(word, state)).toList(),
         );
       },
     );
@@ -65,7 +66,7 @@ class QuizWordDisplay extends StatelessWidget {
     return words;
   }
 
-  Widget _buildWord(List<WordChar> wordChars) {
+  Widget _buildWord(List<WordChar> wordChars, QuizState state) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -74,6 +75,8 @@ class QuizWordDisplay extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: QuizFillableSlot(
+              key: ValueKey(
+                  'slot_${state.currentQuestionIndex}_${wordChar.index}'),
               cubit: cubit,
               index: wordChar.index,
               onMoveToNext: () => onMoveToNext(wordChar.index),
@@ -84,7 +87,11 @@ class QuizWordDisplay extends StatelessWidget {
         } else {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 1),
-            child: QuizKnownLetter(character: wordChar.char),
+            child: QuizKnownLetter(
+              key: ValueKey(
+                  'known_${state.currentQuestionIndex}_${wordChar.index}'),
+              character: wordChar.char,
+            ),
           );
         }
       }).toList(),

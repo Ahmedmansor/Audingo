@@ -14,7 +14,6 @@ class QuizProgressIndicator extends StatelessWidget {
     required this.cubit,
   });
 
-  // Threshold for switching between step indicator and linear progress bar
   static const int _maxStepsForIndicator = 15;
 
   @override
@@ -47,25 +46,26 @@ class QuizProgressIndicator extends StatelessWidget {
       ),
       child: BlocBuilder<QuizCubit, QuizState>(
         builder: (context, state) {
-          if (state.selectedQuestions.isEmpty) {
+          final totalQuestions = state.quizWords.isNotEmpty
+              ? state.quizWords.length
+              : state.selectedQuestions.length;
+
+          if (totalQuestions == 0) {
             return const SizedBox();
           }
 
-          final totalQuestions = state.selectedQuestions.length;
           final currentIndex = state.currentQuestionIndex;
           final progress = (currentIndex + 1) / totalQuestions;
 
           return Column(
             children: [
-              // Progress indicator - switch between step indicator and linear progress
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 child: totalQuestions <= _maxStepsForIndicator
-                    ? _buildStepIndicator(state)
+                    ? _buildStepIndicator(state, totalQuestions)
                     : _buildLinearProgressBar(progress),
               ),
               Gaps.dp12,
-              // Question counter with percentage
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 child: Row(
@@ -96,7 +96,7 @@ class QuizProgressIndicator extends StatelessWidget {
                         ),
                         child: Text(
                           '${(progress * 100).toStringAsFixed(0)}%',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -114,7 +114,7 @@ class QuizProgressIndicator extends StatelessWidget {
     );
   }
 
-  Widget _buildStepIndicator(QuizState state) {
+  Widget _buildStepIndicator(QuizState state, int totalQuestions) {
     return SizedBox(
       key: ValueKey(state.currentQuestionIndex),
       width: double.infinity,
@@ -123,10 +123,10 @@ class QuizProgressIndicator extends StatelessWidget {
         positiveColor: AppColors.primary,
         progressColor: AppColors.primary,
         height: 8,
-        list: state.selectedQuestions,
+        list: List.generate(totalQuestions, (i) => i.toString()),
         onChange: (i) {},
         page: state.currentQuestionIndex,
-        division: state.selectedQuestions.length,
+        division: totalQuestions,
       ),
     );
   }
@@ -134,7 +134,6 @@ class QuizProgressIndicator extends StatelessWidget {
   Widget _buildLinearProgressBar(double progress) {
     return Column(
       children: [
-        // Main progress bar
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: TweenAnimationBuilder<double>(
@@ -146,13 +145,12 @@ class QuizProgressIndicator extends StatelessWidget {
                 value: value,
                 minHeight: 10,
                 backgroundColor: AppColors.white.withAlpha(51),
-                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
               );
             },
           ),
         ),
         Gaps.dp8,
-        // Progress dots for visual feedback
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(

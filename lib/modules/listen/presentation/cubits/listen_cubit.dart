@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:fimber/fimber.dart';
 import 'package:injectable/injectable.dart';
+import 'package:audingo/core/constants/app_constants.dart';
 import 'package:audingo/core/error_handler/failure.dart';
 import '../../domain/usecases/get_subtitles_usecase.dart';
 import '../../domain/models/subtitle.dart';
@@ -51,13 +52,15 @@ class ListenCubit extends Cubit<ListenState> {
     required String educationItemId,
     String? title,
   }) async {
+    final resolvedSongUrl = AppConstants.resolveAudioUrl(songUrl) ?? songUrl;
+
     Fimber.d(
-        'ListenCubit[$_instanceId].initializeWithArgs called with songUrl: $songUrl, educationItemId: $educationItemId, playerId: ${_audioPlayer.playerId}');
+        'ListenCubit[$_instanceId].initializeWithArgs called with songUrl: $resolvedSongUrl, educationItemId: $educationItemId, playerId: ${_audioPlayer.playerId}');
 
     // Reset initialization state if already initialized with different data
-    if (_isInitialized && state.songUrl != songUrl) {
+    if (_isInitialized && state.songUrl != resolvedSongUrl) {
       Fimber.d(
-          'ListenCubit already initialized with different songUrl (${state.songUrl} -> $songUrl), resetting...');
+          'ListenCubit already initialized with different songUrl (${state.songUrl} -> $resolvedSongUrl), resetting...');
       // Stop and reset current audio
       try {
         await _audioPlayer.stop();
@@ -69,9 +72,9 @@ class ListenCubit extends Cubit<ListenState> {
     }
 
     // Prevent multiple initializations with the same data
-    if (_isInitialized && state.songUrl == songUrl) {
+    if (_isInitialized && state.songUrl == resolvedSongUrl) {
       Fimber.d(
-          'ListenCubit already initialized with same songUrl ($songUrl), skipping...');
+          'ListenCubit already initialized with same songUrl ($resolvedSongUrl), skipping...');
       return;
     }
 
@@ -119,7 +122,7 @@ class ListenCubit extends Cubit<ListenState> {
     });
 
     await loadSubtitles(
-        songUrl: songUrl, educationItemId: educationItemId, title: title);
+        songUrl: resolvedSongUrl, educationItemId: educationItemId, title: title);
   }
 
   /// Load subtitles from Supabase
@@ -128,6 +131,7 @@ class ListenCubit extends Cubit<ListenState> {
     required String educationItemId,
     String? title,
   }) async {
+    final resolvedSongUrl = AppConstants.resolveAudioUrl(songUrl) ?? songUrl;
     try {
       emit(state.copyWith(isLoading: true, hasError: false, failure: null));
 
@@ -153,7 +157,7 @@ class ListenCubit extends Cubit<ListenState> {
         (subtitles) {
           Fimber.d('Loaded ${subtitles.length} subtitle entries');
           emit(state.copyWith(
-            songUrl: songUrl,
+            songUrl: resolvedSongUrl,
             subtitles: subtitles,
             title: title,
             isLoading: false,
@@ -162,7 +166,7 @@ class ListenCubit extends Cubit<ListenState> {
           ));
 
           // Preload audio to get duration before playback starts
-          _preloadAudio(songUrl, emitDownloading: true);
+          _preloadAudio(resolvedSongUrl, emitDownloading: true);
         },
       );
     } catch (e, stackTrace) {
@@ -267,20 +271,22 @@ class ListenCubit extends Cubit<ListenState> {
         Fimber.w('Error stopping audio before preload: $e');
       }
 
+      final resolvedUrl = AppConstants.resolveAudioUrl(songUrl) ?? songUrl;
+
       Source source;
-      if (songUrl.startsWith('http')) {
+      if (resolvedUrl.startsWith('http')) {
         final cache = Cache();
-        final isCached = await cache.isCached(songUrl);
+        final isCached = await cache.isCached(resolvedUrl);
 
         if (!isCached && emitDownloading) {
           emit(state.copyWith(isDownloading: true));
         }
 
         try {
-          final cachedFile = await cache.load(songUrl);
+          final cachedFile = await cache.load(resolvedUrl);
           source = cachedFile != null
               ? DeviceFileSource(cachedFile.path)
-              : UrlSource(songUrl);
+              : UrlSource(resolvedUrl);
 
           if (emitDownloading) {
             emit(state.copyWith(isDownloading: false));
@@ -298,12 +304,12 @@ class ListenCubit extends Cubit<ListenState> {
           return; // Exit early, don't try to set source
         }
       } else {
-        source = AssetSource(songUrl);
+        source = AssetSource(resolvedUrl);
       }
 
       // Set source without playing to get duration
       await _audioPlayer.setSource(source);
-      _currentSourceUrl = songUrl; // Track the loaded source
+      _currentSourceUrl = resolvedUrl; // Track the loaded source
 
       // Wait a bit for duration to be available (onDurationChanged will fire)
       await Future.delayed(const Duration(milliseconds: 100));
@@ -331,29 +337,30 @@ class ListenCubit extends Cubit<ListenState> {
       emit(currentState.copyWith(isPlaying: false));
     } else {
       final songUrl = currentState.songUrl!;
+      final resolvedUrl = AppConstants.resolveAudioUrl(songUrl) ?? songUrl;
 
       // Check if the source is already loaded and matches the current songUrl
       // If so, we can safely resume from the current position
-      if (_currentSourceUrl == songUrl && _isInitialized) {
+      if (_currentSourceUrl == resolvedUrl && _isInitialized) {
         // Source is already loaded, just resume to preserve position
         Fimber.d(
-            'ListenCubit[$_instanceId] Resuming audio from current position: $songUrl');
+            'ListenCubit[$_instanceId] Resuming audio from current position: $resolvedUrl');
         await _audioPlayer.resume();
         emit(currentState.copyWith(isPlaying: true));
       } else {
         // Source is not loaded or different, need to load and play
         Source source;
-        if (songUrl.startsWith('http')) {
+        if (resolvedUrl.startsWith('http')) {
           final cache = Cache();
-          final isCached = await cache.isCached(songUrl);
+          final isCached = await cache.isCached(resolvedUrl);
           if (!isCached) {
             emit(state.copyWith(isDownloading: true));
           }
           try {
-            final cachedFile = await cache.load(songUrl);
+            final cachedFile = await cache.load(resolvedUrl);
             source = cachedFile != null
                 ? DeviceFileSource(cachedFile.path)
-                : UrlSource(songUrl);
+                : UrlSource(resolvedUrl);
             if (!isCached) {
               emit(state.copyWith(isDownloading: false));
             }
@@ -369,22 +376,22 @@ class ListenCubit extends Cubit<ListenState> {
             return; // Exit early, don't try to play
           }
         } else {
-          source = AssetSource(songUrl);
+          source = AssetSource(resolvedUrl);
         }
 
         // Stop any currently playing audio first
         try {
           await _audioPlayer.stop();
-          Fimber.d('Stopped audio player before playing new source: $songUrl');
+          Fimber.d('Stopped audio player before playing new source: $resolvedUrl');
         } catch (e) {
           Fimber.w('Error stopping audio before play: $e');
         }
 
         // Set the source and play
         Fimber.d(
-            'ListenCubit[$_instanceId] Playing audio source: $songUrl, playerId: ${_audioPlayer.playerId}');
+            'ListenCubit[$_instanceId] Playing audio source: $resolvedUrl, playerId: ${_audioPlayer.playerId}');
         await _audioPlayer.play(source);
-        _currentSourceUrl = songUrl; // Track the loaded source
+        _currentSourceUrl = resolvedUrl; // Track the loaded source
         emit(currentState.copyWith(isPlaying: true));
       }
     }

@@ -10,6 +10,7 @@ import 'package:audingo/modules/home/presentation/widgets/empty_space_for_the_na
 import 'package:audingo/modules/home/presentation/widgets/home_header_widget.dart';
 import 'package:audingo/modules/home/presentation/widgets/listening_goals_banner_widget.dart';
 import 'package:audingo/modules/home/presentation/widgets/song_and_lyrics_in_discover_screen_view.dart';
+import 'package:audingo/modules/aj_hoge/presentation/cubits/aj_episodes_cubit.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
 import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
@@ -29,14 +30,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   @override
   void initState() {
     super.initState();
-    // Load education items only once when screen is first created
+    // Load education items and AJ episodes when screen is first created
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_hasLoaded && mounted) {
         _hasLoaded = true;
         context.read<HomeCubit>().loadEducationItems();
+        context.read<AjEpisodesCubit>().fetchEpisodes();
       }
     });
   }
+
 
   @override
   Widget build(BuildContext context) {

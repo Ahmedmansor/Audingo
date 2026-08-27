@@ -80,6 +80,13 @@ import '../../modules/listen/domain/usecases/get_subtitles_usecase.dart'
 import '../../modules/listen/domain/usecases/get_subtitles_usecase_impl.dart'
     as _i104;
 import '../../modules/listen/presentation/cubits/listen_cubit.dart' as _i452;
+import '../../modules/quiz/data/remote/quiz_remote_data_source.dart' as _i511;
+import '../../modules/quiz/data/remote/quiz_remote_data_source_impl.dart'
+    as _i837;
+import '../../modules/quiz/data/repository/quiz_repository_impl.dart' as _i907;
+import '../../modules/quiz/domain/repository/quiz_repository.dart' as _i230;
+import '../../modules/quiz/domain/usecases/get_episode_quiz_words_usecase.dart'
+    as _i659;
 import '../../modules/quiz/presentation/cubits/quiz_cubit.dart' as _i265;
 import '../../modules/settings/data/local_data_source/settings_local_data_source.dart'
     as _i256;
@@ -146,7 +153,6 @@ Future<_i174.GetIt> init(
     preResolve: true,
   );
   gh.factory<_i636.LayoutCubit>(() => _i636.LayoutCubit());
-  gh.factory<_i265.QuizCubit>(() => _i265.QuizCubit());
   gh.singleton<_i268.AppPrefs>(() => _i268.AppPrefs());
   gh.singleton<_i650.AppConfig>(() => registerModule.appConfig);
   gh.singleton<_i1060.NetworkConfigInterface>(
@@ -181,6 +187,8 @@ Future<_i174.GetIt> init(
         gh<_i256.SettingsLocalDataSource>(),
         gh<_i202.TtsService>(),
       ));
+  gh.factory<_i511.QuizRemoteDataSource>(
+      () => _i837.QuizRemoteDataSourceImpl(gh<_i454.SupabaseClient>()));
   gh.factory<_i145.ImageUploadService>(
       () => _i145.ImageUploadService(gh<_i454.SupabaseClient>()));
   gh.factory<_i825.SubtitleRepository>(
@@ -205,6 +213,8 @@ Future<_i174.GetIt> init(
   gh.factory<_i209.GetEducationItemsByCategoryUseCase>(() =>
       _i807.GetEducationItemsByCategoryUseCaseImpl(
           gh<_i1012.EducationRepository>()));
+  gh.factory<_i230.QuizRepository>(
+      () => _i907.QuizRepositoryImpl(gh<_i511.QuizRemoteDataSource>()));
   gh.factory<_i1043.HomeCubit>(
       () => _i1043.HomeCubit(gh<_i741.GetEducationItemsUsecase>()));
   gh.factory<_i871.SetVoiceUsecase>(
@@ -223,6 +233,8 @@ Future<_i174.GetIt> init(
         gh<_i871.SetVoiceUsecase>(),
         gh<_i803.SettingsRepository>(),
       ));
+  gh.factory<_i659.GetEpisodeQuizWordsUseCase>(
+      () => _i659.GetEpisodeQuizWordsUseCase(gh<_i230.QuizRepository>()));
   gh.factory<_i657.AjEpisodesCubit>(
       () => _i657.AjEpisodesCubit(gh<_i820.GetAjEpisodesUsecase>()));
   gh.factory<_i762.FilteredContentCubit>(() => _i762.FilteredContentCubit(
@@ -235,6 +247,8 @@ Future<_i174.GetIt> init(
         gh<_i825.SubtitleRepository>(),
         gh<_i988.GetAjSectionSubtitlesUsecase>(),
       ));
+  gh.factory<_i265.QuizCubit>(
+      () => _i265.QuizCubit(gh<_i659.GetEpisodeQuizWordsUseCase>()));
   gh.factory<_i452.ListenCubit>(
       () => _i452.ListenCubit(gh<_i604.GetSubtitlesUsecase>()));
   return getIt;

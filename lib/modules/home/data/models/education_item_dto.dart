@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:audingo/core/constants/app_constants.dart';
 import 'package:audingo/modules/home/domain/entity/education_item.dart';
 
 part 'education_item_dto.g.dart';
@@ -7,8 +8,10 @@ part 'education_item_dto.g.dart';
 @JsonSerializable()
 class EducationItemDto {
   final String id;
+  final String? slug;
   final String title;
   final String? image;
+  @JsonKey(name: 'song_url')
   final String songUrl;
   @JsonKey(name: 'video_id')
   final String? videoId;
@@ -16,6 +19,7 @@ class EducationItemDto {
   final String? category;
   @JsonKey(name: 'level_tag')
   final String? levelTag;
+  final String? status;
   @JsonKey(name: 'vocabulary_words')
   final List<VocabularyWordDto>? vocabularyWords;
   @JsonKey(name: 'quiz_items')
@@ -23,6 +27,7 @@ class EducationItemDto {
 
   EducationItemDto({
     required this.id,
+    this.slug,
     required this.title,
     this.image,
     required this.songUrl,
@@ -30,6 +35,7 @@ class EducationItemDto {
     this.level,
     this.category,
     this.levelTag,
+    this.status,
     this.vocabularyWords,
     this.quizItems,
   });
@@ -48,7 +54,7 @@ class EducationItemDto {
       id: id,
       title: title,
       image: image,
-      songUrl: songUrl,
+      songUrl: AppConstants.resolveAudioUrl(songUrl) ?? songUrl,
       videoId: videoId,
       level: levelMap,
       category: category,
@@ -100,8 +106,36 @@ class QuizItemsDto {
     required this.answers,
   });
 
-  factory QuizItemsDto.fromJson(Map<String, dynamic> json) =>
-      _$QuizItemsDtoFromJson(json);
+  factory QuizItemsDto.fromJson(Map<String, dynamic> json) {
+    List<String> parsedQuestions = [];
+    List<String> parsedAnswers = [];
+
+    final rawQuestions = json['questions'];
+    if (rawQuestions is List) {
+      parsedQuestions = rawQuestions.map((e) => e.toString()).toList();
+    } else if (rawQuestions is Map) {
+      final arQuestions = rawQuestions['ar'] ?? rawQuestions.values.firstOrNull;
+      if (arQuestions is List) {
+        parsedQuestions = arQuestions.map((e) => e.toString()).toList();
+      }
+    }
+
+    final rawAnswers = json['answers'];
+    if (rawAnswers is List) {
+      parsedAnswers = rawAnswers.map((e) => e.toString()).toList();
+    } else if (rawAnswers is Map) {
+      final arAnswers = rawAnswers['ar'] ?? rawAnswers.values.firstOrNull;
+      if (arAnswers is List) {
+        parsedAnswers = arAnswers.map((e) => e.toString()).toList();
+      }
+    }
+
+    return QuizItemsDto(
+      questions: parsedQuestions,
+      answers: parsedAnswers,
+    );
+  }
 
   Map<String, dynamic> toJson() => _$QuizItemsDtoToJson(this);
 }
+

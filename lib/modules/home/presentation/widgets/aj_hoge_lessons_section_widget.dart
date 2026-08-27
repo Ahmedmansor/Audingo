@@ -1,20 +1,21 @@
 import 'package:audingo/app/navigation/routes.dart';
 import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/localization/localization.dart';
+import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode.dart';
+import 'package:audingo/modules/aj_hoge/presentation/cubits/aj_episodes_cubit.dart';
+import 'package:audingo/modules/aj_hoge/presentation/cubits/aj_episodes_state.dart';
 import 'package:audingo/modules/home/presentation/widgets/title_and_see_all_bar_widget.dart';
+import 'package:audingo/resources/gaps.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AjHogeLessonsSectionWidget extends StatelessWidget {
   const AjHogeLessonsSectionWidget({super.key});
 
-  static const _episodes = [
-    _EpisodeData('Effortless English: Intro', '1h48m'),
-    _EpisodeData('Powerful Speaking', '1h12m'),
-    _EpisodeData('The Deep End', '58m'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -23,49 +24,136 @@ class AjHogeLessonsSectionWidget extends StatelessWidget {
           onTap: () => AjEpisodesRoute().push(context),
         ),
         const SizedBox(height: 16),
-        // Episodes container card
-        Container(
-          decoration: BoxDecoration(
-            color: AppColors.darkGreyDark,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            children: [
-              for (int i = 0; i < _episodes.length; i++) ...[
-                _AjHogeLessonItemWidget(
-                  episode: _episodes[i],
-                  onTap: () => AjEpisodesRoute().push(context),
-                ),
-                if (i < _episodes.length - 1)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 74),
-                    child: Divider(
-                      color: AppColors.darkGreyLight.withValues(alpha: 0.4),
-                      height: 1,
-                    ),
+        BlocBuilder<AjEpisodesCubit, AjEpisodesState>(
+          builder: (context, state) {
+            return state.when(
+              initial: () => _buildLoadingWidget(),
+              loading: () => _buildLoadingWidget(),
+              error: (_) => _buildEmptyWidget(isArabic),
+              loaded: (episodes) {
+                if (episodes.isEmpty) {
+                  return _buildEmptyWidget(isArabic);
+                }
+
+                return Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.darkGreyDark,
+                    borderRadius: BorderRadius.circular(20),
                   ),
-              ],
-            ],
-          ),
+                  child: Column(
+                    children: [
+                      for (int i = 0; i < episodes.length; i++) ...[
+                        _AjHogeEpisodeItemWidget(
+                          episode: episodes[i],
+                          onTap: () => const AjEpisodesRoute().push(context),
+                        ),
+                        if (i < episodes.length - 1)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 74),
+                            child: Divider(
+                              color:
+                                  AppColors.darkGreyLight.withValues(alpha: 0.4),
+                              height: 1,
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            );
+          },
         ),
       ],
     );
   }
+
+  Widget _buildLoadingWidget() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 24),
+      decoration: BoxDecoration(
+        color: AppColors.darkGreyDark,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: const Center(
+        child: SizedBox(
+          width: 24,
+          height: 24,
+          child: CircularProgressIndicator(
+            color: AppColors.primary,
+            strokeWidth: 2,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyWidget(bool isArabic) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
+      decoration: BoxDecoration(
+        color: AppColors.darkGreyDark,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.darkGreyLight.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.darkGreyLight.withValues(alpha: 0.5),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.podcasts_rounded,
+              size: 30,
+              color: AppColors.mediumGray,
+            ),
+          ),
+          Gaps.dp12,
+          Text(
+            isArabic
+                ? 'لا توجد دروس متاحة حالياً'
+                : 'No AJ Hoge lessons available right now',
+            style: const TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: AppColors.white,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          Gaps.dp6,
+          Text(
+            isArabic
+                ? 'سيتم إضافة دروس ومحادثات جديدة قريباً'
+                : 'New lessons and stories will be added soon',
+            style: const TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 12,
+              color: AppColors.mediumGray,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _EpisodeData {
-  const _EpisodeData(this.title, this.duration);
-  final String title;
-  final String duration;
-}
-
-class _AjHogeLessonItemWidget extends StatelessWidget {
-  const _AjHogeLessonItemWidget({
+class _AjHogeEpisodeItemWidget extends StatelessWidget {
+  const _AjHogeEpisodeItemWidget({
     required this.episode,
     required this.onTap,
   });
 
-  final _EpisodeData episode;
+  final AjEpisode episode;
   final VoidCallback onTap;
 
   @override
@@ -93,7 +181,7 @@ class _AjHogeLessonItemWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 14),
-          // Title + duration
+          // Title + level tag
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,24 +198,26 @@ class _AjHogeLessonItemWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 5),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.access_time_rounded,
-                      size: 13,
-                      color: AppColors.mediumGray,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      episode.duration,
-                      style: const TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 12,
-                        color: AppColors.mediumGray,
+                if (episode.levelTag != null)
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.signal_cellular_alt_rounded,
+                        size: 13,
+                        color: AppColors.primary,
                       ),
-                    ),
-                  ],
-                ),
+                      const SizedBox(width: 4),
+                      Text(
+                        episode.levelTag!,
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 12,
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -160,3 +250,4 @@ class _AjHogeLessonItemWidget extends StatelessWidget {
     );
   }
 }
+

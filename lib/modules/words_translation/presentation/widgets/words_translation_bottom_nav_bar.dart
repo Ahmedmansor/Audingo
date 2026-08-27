@@ -3,6 +3,7 @@ import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/localization/localization.dart';
 import 'package:audingo/modules/listen/presentation/screens/listen_screen.dart';
 import 'package:audingo/modules/quiz/presentation/cubits/quiz_cubit.dart';
+import 'package:audingo/modules/quiz/presentation/screens/quiz_screen.dart';
 import 'package:audingo/modules/quiz/presentation/widgets/custom_quiz_button.dart';
 import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode_detail.dart';
 import 'package:audingo/modules/aj_hoge/presentation/screens/aj_episode_stream_screen.dart';
@@ -61,28 +62,30 @@ class WordsTranslationBottomNavBar extends StatelessWidget {
                         : BorderRadius.circular(8),
                     text: Localization.keys.startQuiz,
                     onTap: () {
-                      // Simple direct state access instead of complex state.when()
                       if (cubit.state.selectedQuestions.length < 3) {
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                           content: Text(
                             Localization.keys.pleaseSelectThreeWordsAtLeast,
                           ),
-                          duration: Duration(seconds: 2),
+                          duration: const Duration(seconds: 2),
                         ));
-                      } else {
-                        cubit.getAnswersForSelectedQuestions(
-                            allQuestions: allQuestionsList,
-                            allAnswers: allAnswersList);
-
-                        cubit.state.selectedQuestions.isEmpty ||
-                                cubit.state.selectedQuestions.length < 3
-                            ? null
-                            : QuizRoute().push(context);
-
-                        cubit.prepareString();
-                        // cubit.currentQuestionIndex = 0;
-                        // cubit.selectedAnswers = [];
+                        return;
                       }
+
+                      final educationItemId = subtitleFile != null
+                          ? (subtitleFile!.startsWith('supabase://')
+                              ? subtitleFile!.replaceFirst('supabase://', '')
+                              : subtitleFile!)
+                          : '';
+
+                      QuizRoute(
+                        $extra: QuizArgs(
+                          educationItemId: educationItemId,
+                          title: title,
+                          selectedWords:
+                              List<String>.from(cubit.state.selectedQuestions),
+                        ),
+                      ).push(context);
                     },
                   ),
                 ),

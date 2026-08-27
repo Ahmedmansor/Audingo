@@ -82,7 +82,10 @@ class _QuizFillableSlotState extends State<QuizFillableSlot>
   Widget build(BuildContext context) {
     return BlocBuilder<QuizCubit, QuizState>(
       builder: (context, state) {
-        if (state.controllers.isEmpty || state.focusNodes.isEmpty) {
+        if (state.controllers.isEmpty ||
+            state.focusNodes.isEmpty ||
+            widget.index >= state.controllers.length ||
+            widget.index >= state.focusNodes.length) {
           return const SizedBox();
         }
 
