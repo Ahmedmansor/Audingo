@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/home/domain/entity/education_item.dart';
 import 'package:audingo/modules/home/domain/repository/education_repository.dart';
 import 'package:audingo/modules/home/data/remote/education_remote_data_source.dart';

@@ -1,4 +1,4 @@
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/home/data/models/education_item_dto.dart';
 
 /// Remote data source interface for education items

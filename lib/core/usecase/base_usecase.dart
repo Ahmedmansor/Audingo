@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
+
 
 
 @immutable

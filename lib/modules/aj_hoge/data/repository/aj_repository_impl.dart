@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode.dart';
 import 'package:audingo/modules/aj_hoge/domain/entities/aj_episode_detail.dart';
 import 'package:audingo/modules/listen/domain/models/subtitle.dart';

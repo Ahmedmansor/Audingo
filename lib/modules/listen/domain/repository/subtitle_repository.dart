@@ -1,4 +1,4 @@
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/listen/domain/models/subtitle.dart';
 
 /// Repository interface for subtitle operations

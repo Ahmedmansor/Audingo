@@ -1,4 +1,4 @@
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/home/domain/entity/education_item.dart';
 import 'package:audingo/modules/home/domain/repository/education_repository.dart';
 import 'package:audingo/modules/home/domain/usecases/get_education_items_by_category_usecase.dart';

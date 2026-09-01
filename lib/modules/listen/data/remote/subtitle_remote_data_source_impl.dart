@@ -3,7 +3,7 @@ import 'package:fimber/fimber.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:audingo/core/error_handler/failure.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/core/utils/network_error_detector.dart';
 import 'package:audingo/modules/listen/data/models/subtitle_entry_dto.dart';
 import 'package:audingo/modules/listen/data/remote/subtitle_remote_data_source.dart';

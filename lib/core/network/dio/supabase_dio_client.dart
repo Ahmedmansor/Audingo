@@ -7,7 +7,7 @@ import 'package:audingo/core/network/config/network_config_interface.dart';
 import 'package:audingo/core/network/dio/exceptions/network_exception.dart';
 import 'package:audingo/core/network/dio/interceptors/auth_interceptor.dart';
 import 'package:audingo/core/network/dio/interceptors/logging_interceptor.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 
 @injectable
 class SupabaseDioClient {

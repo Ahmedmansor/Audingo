@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
 import 'package:audingo/core/error_handler/failure.dart';
 import 'package:audingo/core/network/dio/services/supabase_storage_bucket.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 @injectable

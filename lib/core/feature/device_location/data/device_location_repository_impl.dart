@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:audingo/core/feature/device_location/domain/device_location_repository.dart';
 import 'package:audingo/core/feature/device_location/failures/device_location_failures.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 
 @Injectable(as: DeviceLocationController)
 class DeviceLocationControllerImpl implements DeviceLocationController {

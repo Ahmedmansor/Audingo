@@ -1,4 +1,4 @@
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/listen/domain/models/subtitle.dart';
 import 'package:audingo/modules/aj_hoge/domain/repository/aj_repository.dart';
 import 'package:audingo/modules/aj_hoge/domain/usecases/get_aj_section_subtitles_usecase.dart';

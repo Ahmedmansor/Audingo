@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/core/error_handler/failure.dart';
 import 'package:audingo/core/utils/network_error_detector.dart';
 import 'package:audingo/modules/listen/domain/models/subtitle.dart';

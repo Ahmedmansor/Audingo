@@ -1,4 +1,4 @@
-import 'package:audingo/core/typedefs/base_usecase.dart';
+import 'package:audingo/core/typedefs/result.dart';
 import 'package:audingo/modules/quiz/data/models/quiz_word_dto.dart';
 
 abstract class QuizRemoteDataSource {

@@ -1,6 +1,7 @@
 import 'package:fimber/fimber.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:audingo/core/config/environment_config.dart';
 import 'package:audingo/core/config/environment_dev.dart';
 import 'package:audingo/core/config/environment_prod.dart';
@@ -50,6 +51,12 @@ class EnvironmentFactory {
 
   static Future<void> initialize() async {
     if (_instance != null) return;
+
+    try {
+      await dotenv.load(fileName: ".env");
+    } catch (e) {
+      Fimber.w('Could not load .env file: $e');
+    }
 
     String flavor;
     try {
