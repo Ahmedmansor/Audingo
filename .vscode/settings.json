@@ -1,3 +1,4 @@
 {
-  "cSpell.words": ["audingo", "fawry", "fuzzywuzzy", "hoge", "spinkit"]
+  "cSpell.words": ["audingo", "fawry", "fuzzywuzzy", "hoge", "spinkit"],
+  "deno.enable": true
 }

@@ -57,3 +57,13 @@ app.*.map.json
 lib/generated/
 
 # scripts_python/
+
+
+
+**/google-services.json
+**/GoogleService-Info.plist
+
+
+# Generated files
+*.g.dart
+*.config.dart

@@ -137,5 +137,16 @@ abstract class AppColors {
   static const audioByLevelGradientStart = Color(0xFF5D2400); // Dark glowing orange-brown
   static const audioByLevelGradientEnd = Color(0xFF141414);   // Dark grey-black
   static const audioByLevelShadow = Color(0x33000000);        // Subtle dark shadow
+
+  // Semantic UI Theme Aliases
+  static const darkThemeBg = Color(0xFF1F1F1F);
+  static const darkThemeSurface = Color(0xFF2A2A2A);
+  static const darkThemeSecondary = Color(0xFF333333);
+  static const darkThemeBorder = Color(0xFF4A4A4A);
+  static const lightThemeBg = Color(0xFFF7F8F3);
+  static const textGrey = Color(0xFF878787);
+  static const successColor = Color(0xFF68B866);
+  static const errorColor = Color(0xFFBA3B46);
 }
+
 

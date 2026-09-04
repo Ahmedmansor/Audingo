@@ -13,6 +13,7 @@ class Gaps {
   static const dp18 = Gap(Dimensions.dp18);
   static const dp20 = Gap(Dimensions.dp20);
   static const dp24 = Gap(Dimensions.dp24);
+  static const dp28 = Gap(Dimensions.dp28);
   static const dp32 = Gap(Dimensions.dp32);
   static const dp40 = Gap(Dimensions.dp40);
   static const dp48 = Gap(Dimensions.dp48);

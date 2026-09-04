@@ -52,4 +52,16 @@ abstract class AppRadius {
     bottomLeft: Radius.circular(Dimensions.dp12),
     bottomRight: Radius.circular(Dimensions.dp12),
   );
+
+  // Convenient radius aliases
+  static const BorderRadius r4 = dp4;
+  static const BorderRadius r8 = dp8;
+  static const BorderRadius r12 = dp12;
+  static const BorderRadius r15 = dp15;
+  static const BorderRadius r16 = dp16;
+  static const BorderRadius r20 = dp20;
+  static const BorderRadius r30 = dp30;
+  static const BorderRadius r32 = dp32;
+  static const BorderRadius r64 = dp64;
 }
+

@@ -1,4 +1,11 @@
 import 'package:audingo/core/di/di.dart';
+import 'package:audingo/modules/auth/presentation/screens/auth_splash_entry_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/create_new_password_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/forgot_password_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/login_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/onboarding/onboarding_flow_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/otp_entry_screen.dart';
+import 'package:audingo/modules/auth/presentation/screens/sign_up_screen.dart';
 import 'package:audingo/modules/bottom_nav_bar/presentation/screens/layout_screen_view.dart';
 import 'package:audingo/modules/home/presentation/cubits/filtered_content_cubit.dart';
 import 'package:audingo/modules/home/presentation/screens/filtered_content_screen.dart';
@@ -27,6 +34,105 @@ class SplashRoute extends GoRouteData {
     return const SplashScreen();
   }
 }
+
+@TypedGoRoute<AuthSplashEntryRoute>(
+    path: '/auth/splash', name: 'auth_splash_entry_screen')
+class AuthSplashEntryRoute extends GoRouteData {
+  static const path = '/auth/splash';
+  const AuthSplashEntryRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const AuthSplashEntryScreen();
+  }
+}
+
+@TypedGoRoute<LoginRoute>(path: '/auth/login', name: 'login_screen')
+class LoginRoute extends GoRouteData {
+  static const path = '/auth/login';
+  const LoginRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const LoginScreen();
+  }
+}
+
+@TypedGoRoute<SignUpRoute>(path: '/auth/signup', name: 'signup_screen')
+class SignUpRoute extends GoRouteData {
+  static const path = '/auth/signup';
+  const SignUpRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const SignUpScreen();
+  }
+}
+
+@TypedGoRoute<ForgotPasswordRoute>(
+    path: '/auth/forgot_password', name: 'forgot_password_screen')
+class ForgotPasswordRoute extends GoRouteData {
+  static const path = '/auth/forgot_password';
+  const ForgotPasswordRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const ForgotPasswordScreen();
+  }
+}
+
+@TypedGoRoute<OtpEntryRoute>(path: '/auth/otp', name: 'otp_entry_screen')
+class OtpEntryRoute extends GoRouteData {
+  final String email;
+  final bool isPasswordReset;
+
+  const OtpEntryRoute({
+    required this.email,
+    this.isPasswordReset = false,
+  });
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OtpEntryScreen(
+      email: email,
+      isPasswordReset: isPasswordReset,
+    );
+  }
+}
+
+
+@TypedGoRoute<CreateNewPasswordRoute>(
+    path: '/auth/new_password', name: 'create_new_password_screen')
+class CreateNewPasswordRoute extends GoRouteData {
+  final String email;
+  final String token;
+
+  const CreateNewPasswordRoute({
+    required this.email,
+    required this.token,
+  });
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return CreateNewPasswordScreen(
+      email: email,
+      token: token,
+    );
+  }
+}
+
+@TypedGoRoute<OnboardingFlowRoute>(
+    path: '/onboarding', name: 'onboarding_flow_screen')
+class OnboardingFlowRoute extends GoRouteData {
+  static const path = '/onboarding';
+  const OnboardingFlowRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const OnboardingFlowScreen();
+  }
+}
+
 
 @TypedGoRoute<LayoutRoute>(path: '/layout', name: 'layout_screen')
 class LayoutRoute extends GoRouteData {

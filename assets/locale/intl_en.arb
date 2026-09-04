@@ -594,5 +594,46 @@
   "ajHogeLessons": "AJ Hoge Lessons 📚",
   "progressByLevel": "Progress by Level",
   "listeningLesson": "Listening Lesson",
-  "audioBadge": "Audio"
-}
+  "audioBadge": "Audio",
+  "dailyStudyReminder": "Daily Study Reminder",
+  "dailyStudyReminderSubtitle": "Scheduled on-device daily alarm",
+  "scheduledTime": "Scheduled Time",
+  "changeTime": "Change Time",
+  "testNotificationInstant": "🔔 Test Notification Now (Instant)",
+  "alarmScheduledDaily": "Alarm scheduled daily at {time} ⏰",
+  "@alarmScheduledDaily": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationSentCheckTray": "Notification sent! Check your notification bar 🔔",
+  "studyReminderNotificationTitle": "Time for English practice! 🎧",
+  "studyReminderNotificationBody": "Test alert: Your daily study reminder is working 100% on Audingo.",
+  "codeValid15Minutes": "Code is valid for 15 minutes",
+  "didntReceiveCode": "Didn't receive the code? ",
+  "resendInTime": "Resend in {time}",
+  "@resendInTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "Resend Code",
+  "verifyCode": "Verify Code",
+  "newOtpSentToast": "New verification code sent to {email}",
+  "@newOtpSentToast": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyYourEmail": "Verify Your Email",
+  "pending": "Pending",
+  "verifyEmailBannerSubtitle": "Please verify your email address to unlock full access.",
+  "verifyNow": "Verify Now",
+  "expiresIn": "EXPIRES IN"
+}

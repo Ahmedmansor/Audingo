@@ -1,11 +1,13 @@
 import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/localization/localization.dart';
+import 'package:audingo/modules/auth/presentation/bloc/auth_bloc.dart';
 import 'package:audingo/modules/home/domain/entity/education_item.dart';
 import 'package:audingo/modules/home/domain/entity/education_item_model.dart';
 import 'package:audingo/modules/home/presentation/cubits/home_cubit.dart';
 import 'package:audingo/modules/home/presentation/cubits/home_state.dart';
 import 'package:audingo/modules/home/presentation/widgets/aj_hoge_lessons_section_widget.dart';
 import 'package:audingo/modules/home/presentation/widgets/audio_by_level_section_widget.dart';
+import 'package:audingo/modules/home/presentation/widgets/email_verification_flag_widget.dart';
 import 'package:audingo/modules/home/presentation/widgets/empty_space_for_the_nav_bar.dart';
 import 'package:audingo/modules/home/presentation/widgets/home_header_widget.dart';
 import 'package:audingo/modules/home/presentation/widgets/listening_goals_banner_widget.dart';
@@ -26,6 +28,7 @@ class DiscoverScreen extends StatefulWidget {
 
 class _DiscoverScreenState extends State<DiscoverScreen> {
   bool _hasLoaded = false;
+  bool _isVerificationBannerDismissed = false;
 
   @override
   void initState() {
@@ -40,10 +43,26 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
     final singleEducationNavigateToCubit = QuizCubit.get(context);
+    final authState = context.watch<AuthBloc>().state;
+    final authUser = authState.maybeWhen(
+      authenticated: (user, isNewUser, isCompleted) => user,
+      orElse: () => null,
+    );
+
+
+    final showVerificationBanner = authUser != null &&
+        !authUser.isGuest &&
+        !authUser.isEmailVerified &&
+        !_isVerificationBannerDismissed;
+
+    final userName = (authUser?.fullName != null &&
+            authUser!.fullName!.trim().isNotEmpty)
+        ? authUser.fullName!.trim().split(' ').first
+        : null;
+
 
     return Scaffold(
       body: SafeArea(
@@ -66,9 +85,22 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 return ListView(
                   padding: EdgeInsets.zero,
                   children: [
+                    // ── Email Verification Flag Widget ───────────────
+                    if (showVerificationBanner)
+                      EmailVerificationFlagWidget(
+                        email: authUser.email,
+                        createdAt: authUser.createdAt,
+                        onDismiss: () {
+                          setState(() {
+                            _isVerificationBannerDismissed = true;
+                          });
+                        },
+                      ),
+
                     // ── Custom Header (greeting · streak · logo · search · avatar) ─────
-                    const HomeHeaderWidget(),
+                    HomeHeaderWidget(userName: userName),
                     const SizedBox(height: 20),
+
 
                     // ── Listening Goals Banner ─────────────────────────
                     const Padding(

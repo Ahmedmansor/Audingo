@@ -72,13 +72,14 @@ modules/<feature>/
 
 | Module | Layers | Notes |
 |---|---|---|
+| `auth` | data / domain / presentation | Full clean arch, uses **AuthBloc (Events & States)** + Cubits, SharedPreferences caching, Supabase auth |
 | `home` | data / domain / presentation | Full clean arch |
 | `listen` | data / domain / presentation | Full clean arch, has `cache/` and `failure/` sub-layers |
 | `quiz` | data / domain / presentation | Full clean arch |
 | `settings` | data / domain / presentation | Full clean arch |
 | `aj_hoge` | data / domain / presentation | Full clean arch |
 | `bottom_nav_bar` | presentation only (assumed) | Layout/navigation shell |
-| `splash` | presentation only (assumed) | Splash screen |
+| `splash` | presentation only | Splash screen with Auth state routing |
 | `theme` | presentation only | Contains only `ThemeCubit` |
 | `words_translation` | presentation only | **No data/domain layers** — presentation only with screens + widgets |
 
@@ -86,20 +87,22 @@ modules/<feature>/
 
 ## 2. State Management
 
-**Primary:** `flutter_bloc` (Cubit pattern) — used across all features.
+**Primary:** `flutter_bloc` (Cubit pattern for standard features; **Bloc with Events & States** for Auth feature).
 
 ### Naming Patterns
 
 | Element | Pattern | Example |
 |---|---|---|
-| Cubit | `XxxCubit` | `HomeCubit`, `ListenCubit`, `QuizCubit`, `ThemeCubit` |
-| State | `XxxState` (Freezed union) | `HomeState`, `ListenState`, `QuizState`, `ThemeState` |
+| Bloc | `XxxBloc` | `AuthBloc` |
+| Cubit | `XxxCubit` | `HomeCubit`, `ListenCubit`, `QuizCubit`, `ResetPasswordCubit`, `OnboardingCubit` |
+| Event | `XxxEvent` (Freezed union) | `AuthEvent` |
+| State | `XxxState` (Freezed union) | `AuthState`, `HomeState`, `ResetPasswordState`, `OnboardingState` |
 | State variants | `XxxState.initial()`, `.loading()`, `.loaded(...)`, `.error(...)` | Standard across all modules |
 
-- States use **Freezed** sealed unions with `@freezed` annotation and `part '..._state.freezed.dart'`.
-- Cubits are annotated with `@injectable` for DI registration.
-- Common state shape: `initial | loading | loaded(data) | error(message)`.
-- No BLoC (Event-based) usage found — Cubit only throughout.
+- States and Events use **Freezed** sealed unions with `@freezed` annotation and `part '..._state.freezed.dart'`.
+- Blocs and Cubits are annotated with `@injectable` for DI registration.
+- Common state shape: `initial | loading | loaded/authenticated | error(message)`.
+
 
 ### Provider Wiring
 
@@ -219,6 +222,13 @@ A Dio-based networking layer exists in `core/network/` (`BaseRemoteService`, `Ne
 - Change locale: `Localization.changeLocale('ar')` or `Localization.changeLocale('en')`
 - RTL is handled implicitly by Flutter's `Directionality` widget when locale is `ar`.
 - The app uses `ValueListenableBuilder<Locale>` at the root to reactively rebuild on locale changes.
+
+### ⚠️ Golden Rule: Zero Hardcoded Text (Strict)
+- **NEVER hardcode static text strings directly in screens or widgets.**
+- Always declare the key in both `assets/locale/intl_en.arb` and `assets/locale/intl_ar.arb`.
+- Run `dart run intl_utils:generate` to regenerate `lib/generated/l10n.dart`.
+- Access strings strictly through `Localization.keys.<keyName>`.
+
 
 ---
 

@@ -1,28 +1,24 @@
 import 'package:audingo/app/theme/app_colors.dart';
 import 'package:audingo/common/widgets/svg_asset.dart';
 import 'package:audingo/localization/localization.dart';
+import 'package:audingo/modules/home/presentation/utils/greeting_helper.dart';
 import 'package:audingo/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 
 class HomeHeaderWidget extends StatelessWidget {
   const HomeHeaderWidget({
     super.key,
-    this.userName = 'Alex',
+    this.userName,
     this.streakDays = 5,
   });
 
-  final String userName;
+  final String? userName;
   final int streakDays;
-
-  String _getGreeting() {
-    final hour = DateTime.now().hour;
-    if (hour < 12) return Localization.keys.goodMorning;
-    if (hour < 17) return Localization.keys.goodAfternoon;
-    return Localization.keys.goodEvening;
-  }
 
   @override
   Widget build(BuildContext context) {
+    final greetingText = GreetingHelper.getGreetingWithUser(userName);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Column(
@@ -33,7 +29,7 @@ class HomeHeaderWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${_getGreeting()}, $userName',
+                greetingText,
                 style: const TextStyle(
                   fontFamily: 'DaggerSquare',
                   fontSize: 22,
@@ -42,6 +38,7 @@ class HomeHeaderWidget extends StatelessWidget {
                   letterSpacing: 0.4,
                 ),
               ),
+
               // Streak badge
               Container(
                 padding:

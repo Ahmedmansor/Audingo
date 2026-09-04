@@ -587,5 +587,46 @@
   "ajHogeLessons": "دروس AJ Hoge 📚",
   "progressByLevel": "التقدم حسب المستوى",
   "listeningLesson": "درس استماع",
-  "audioBadge": "صوتيات"
-}
+  "audioBadge": "صوتيات",
+  "dailyStudyReminder": "منبه الدراسة اليومي",
+  "dailyStudyReminderSubtitle": "منبه يومي مجدول على الهاتف",
+  "scheduledTime": "الوقت المجدول",
+  "changeTime": "تغيير الوقت",
+  "testNotificationInstant": "🔔 تجربة الإشعار الآن (فوري)",
+  "alarmScheduledDaily": "تم ضبط المنبه يومياً في {time} ⏰",
+  "@alarmScheduledDaily": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationSentCheckTray": "تم إرسال الإشعار! تفقد شريط الإشعارات 🔔",
+  "studyReminderNotificationTitle": "حان وقت دراسة الإنجليزية! 🎧",
+  "studyReminderNotificationBody": "تنبيه تجريبي: منبهك اليومي يعمل بنجاح 100% مع Audingo.",
+  "codeValid15Minutes": "الرمز صالح لمدة 15 دقيقة",
+  "didntReceiveCode": "لم يصلك الرمز؟ ",
+  "resendInTime": "إعادة الإرسال خلال {time}",
+  "@resendInTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "إعادة إرسال الرمز",
+  "verifyCode": "تأكيد الرمز",
+  "newOtpSentToast": "تم إرسال رمز تحقق جديد إلى {email}",
+  "@newOtpSentToast": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyYourEmail": "تأكيد البريد الإلكتروني",
+  "pending": "قيد الانتظار",
+  "verifyEmailBannerSubtitle": "يرجى تأكيد بريدك الإلكتروني للحصول على الوصول الكامل.",
+  "verifyNow": "تأكيد الآن",
+  "expiresIn": "ينتهي خلال"
+}
